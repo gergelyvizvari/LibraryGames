@@ -3,6 +3,7 @@ import { gameById } from '../../games/registry'
 import { makeGameT, useLocale } from '../../i18n'
 import { Glow } from '../../kit/Glow'
 import type { GameDef } from '../../kit/types'
+import closed from './art/book-closed.webp'
 import tall from './art/book-tall.webp'
 import wide from './art/book-wide.webp'
 
@@ -48,6 +49,9 @@ export function BookHome({ onPlay }: { onPlay: (id: string) => void }) {
   return (
     <div className={`book ${upright ? 'book-tall' : 'book-wide'}`}>
       <img className="book-art" src={upright ? tall : wide} alt="" draggable={false} />
+      {/* The same scene with the book still shut: it melts away as the book opens in a burst of light. */}
+      <img className="book-art book-shut" src={closed} alt="" draggable={false} />
+      <div className="book-burst" />
       <Glow at={{ x: 50, y: upright ? 72 : 78 }} />
       <div className="book-sky" key={page}>
         {shown.map((g, i) => {
