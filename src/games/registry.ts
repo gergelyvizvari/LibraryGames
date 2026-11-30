@@ -51,16 +51,17 @@ import rainbowMix from './rainbow-mix'
 import acornShop from './acorn-shop'
 import bridgeBuilder from './bridge-builder'
 import fireflyNight from './firefly-night'
+import feedMonsterLive from './feed-monster-live'
 
 // One line per game. New games go at the end.
 export const games: GameDef[] = [sequenceEcho, lightsOut, wordCatch, stroopClash, numberNinja, flashRead, pairRush, typeDefender,
   shapeSpin, whatNext, oddOne, blindMap, towerStack,
   gridGlow, molePop, anagramRace, simonSays, howMany, sentenceBuilder, letterPop, mazeDash, mirrorMatch, capitalMatch,
-  rhythmCopy, feedMonster, colorSort, animalSounds, rhymeTime, clockCatch, countryMap, ukMap, busyBees, continentSort, flagFriends, riverMountain, opposites, evenOdd, wordFamilies, numberLine, puppySpots, storyOrder, forestFeast, hedgehogPost, shadowMatch, lilyPads, balloonPop, pegasusPost, rainbowMix, acornShop, bridgeBuilder, fireflyNight]
+  rhythmCopy, feedMonster, colorSort, animalSounds, rhymeTime, clockCatch, countryMap, ukMap, busyBees, continentSort, flagFriends, riverMountain, opposites, evenOdd, wordFamilies, numberLine, puppySpots, storyOrder, forestFeast, hedgehogPost, shadowMatch, lilyPads, balloonPop, pegasusPost, rainbowMix, acornShop, bridgeBuilder, fireflyNight, feedMonsterLive]
 
 export const gameById = (id: string) => games.find((g) => g.meta.id === id)
 
-/** The games this device can play: games played with a keyboard are left out on phones and tablets. */
+/** The games this device can play: games played with a keyboard are left out on phones and tablets, and test versions everywhere. */
 export function shownGames(list: GameDef[] = games, touch = touchOnly()) {
-  return touch ? list.filter((g) => !g.meta.keyboard) : list
+  return list.filter((g) => !g.meta.preview && !(touch && g.meta.keyboard))
 }

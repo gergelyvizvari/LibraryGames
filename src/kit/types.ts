@@ -41,6 +41,8 @@ export interface GameMeta {
   keyboard?: boolean
   /** A small painting of the game's scene with its character (art/thumb.webp), shown on the card in the games list. */
   thumb?: string
+  /** A test version, played only through its link (#/play/<id>): left out of every list, the map and the daily pick. */
+  preview?: boolean
 }
 
 /** A sticker a player collects by finishing a stage of a scene game, shown as a painted stamp in the album. */
