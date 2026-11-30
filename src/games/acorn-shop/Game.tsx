@@ -25,8 +25,8 @@ type ViewId = 'wide' | 'tall'
 
 /** The paintings of the shop; the focus is the stall from its awning to the grass in front. */
 const VIEWS: PaintedView<ViewId>[] = [
-  { id: 'wide', painting: shop, world: { w: 1280, h: 800 }, focus: { x: 330, y: 180, w: 620, h: 540 }, ground: '#bcb225', sayAt: { x: 760, y: 250 } },
-  { id: 'tall', painting: shopTall, world: { w: 720, h: 1280 }, focus: { x: 100, y: 250, w: 520, h: 750 }, ground: '#d9b046', sayAt: { x: 420, y: 300 } },
+  { id: 'wide', painting: shop, world: { w: 1280, h: 800 }, focus: { x: 330, y: 170, w: 820, h: 570 }, ground: '#6f7a2a', sayAt: { x: 760, y: 250 } },
+  { id: 'tall', painting: shopTall, world: { w: 720, h: 1280 }, focus: { x: 40, y: 330, w: 640, h: 800 }, ground: '#6f7a2a', sayAt: { x: 420, y: 300 } },
 ]
 
 /** Where things stand in each painting. */
@@ -42,22 +42,22 @@ const SPOTS: Record<ViewId, {
   guest: { x: number; bottom: number; h: number }
 }> = {
   wide: {
-    counter: 452,
-    awning: 298,
-    keeper: { x: 648, bottom: 700, h: 410 },
-    snack: { x: 500, bottom: 474, h: 84 },
-    tag: { x: 398, y: 296 },
-    paid: { x: 560, y: 396, w: 340 },
-    guest: { x: 250, bottom: 712, h: 210 },
+    counter: 428,
+    awning: 243,
+    keeper: { x: 880, bottom: 676, h: 410 },
+    snack: { x: 700, bottom: 450, h: 84 },
+    tag: { x: 630, y: 241 },
+    paid: { x: 760, y: 372, w: 320 },
+    guest: { x: 470, bottom: 712, h: 210 },
   },
   tall: {
-    counter: 509,
-    awning: 320,
-    keeper: { x: 370, bottom: 760, h: 440 },
-    snack: { x: 205, bottom: 530, h: 92 },
-    tag: { x: 152, y: 318 },
-    paid: { x: 250, y: 453, w: 330 },
-    guest: { x: 150, bottom: 930, h: 240 },
+    counter: 660,
+    awning: 418,
+    keeper: { x: 400, bottom: 908, h: 440 },
+    snack: { x: 200, bottom: 682, h: 92 },
+    tag: { x: 130, y: 416 },
+    paid: { x: 250, y: 604, w: 330 },
+    guest: { x: 160, bottom: 1090, h: 240 },
   },
 }
 
