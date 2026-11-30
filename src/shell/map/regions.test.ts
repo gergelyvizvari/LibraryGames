@@ -9,9 +9,10 @@ describe('map regions', () => {
   })
 
   it('every game gets its own star on the map', () => {
+    const listed = games.filter((g) => !g.meta.preview)
     const placed = placeGames(games)
-    expect(placed.map((p) => p.game.meta.id).sort()).toEqual(games.map((g) => g.meta.id).sort())
-    expect(new Set(placed.map((p) => `${p.x},${p.y}`)).size).toBe(games.length)
+    expect(placed.map((p) => p.game.meta.id).sort()).toEqual(listed.map((g) => g.meta.id).sort())
+    expect(new Set(placed.map((p) => `${p.x},${p.y}`)).size).toBe(listed.length)
   })
 
   it('keeps stars inside the picture and apart from each other', () => {

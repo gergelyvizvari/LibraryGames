@@ -1926,6 +1926,36 @@ button.wm-pill:active, .wm-arrow:active, .scene-back:active { transform: transla
   .fml-cookie, .fml-ghost { width: 58px; }
 }
 
+/* Acorn Shop (live): the drawn, moving version */
+.asl { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; background: #8fd3f0; touch-action: none; }
+.asl-room { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.asl-svg { position: absolute; inset: 0; display: block; }
+.asl-room::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.14; mix-blend-mode: soft-light; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.asl-cloud { animation: fmlDrift 14s ease-in-out infinite alternate; }
+.asl-tag { animation: aslSwing 4s ease-in-out infinite; }
+.asl-price { font-family: var(--story); font-weight: 800; fill: #4a3357; }
+.asl-pop { transform-box: fill-box; transform-origin: center bottom; animation: fmlPop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.asl-paid { cursor: pointer; }
+.asl-drop { animation: aslDrop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.asl-wobble > g { animation: aslWobble 0.5s ease-in-out 2; }
+.asl-purse { display: flex; justify-content: center; align-items: flex-end; gap: clamp(6px, 2.5vw, 16px); padding: 8px 18px; border-radius: 999px; background: #e7c08a; box-shadow: inset 0 -6px 0 #c99a5e; }
+.asl-coin { width: clamp(58px, 17vw, 78px); padding: 0; background: none; border-radius: 50%; touch-action: none; -webkit-tap-highlight-color: transparent; animation: fmlBounceIn 0.5s backwards cubic-bezier(0.3, 1.6, 0.5, 1); }
+.asl-coin svg { display: block; width: 100%; }
+.asl-c1 { width: clamp(50px, 14vw, 64px); }
+.asl-c5 { width: clamp(66px, 19vw, 88px); }
+.asl-coin:nth-child(2) { animation-delay: 0.06s; }
+.asl-coin:nth-child(3) { animation-delay: 0.12s; }
+.asl-coin:nth-child(4) { animation-delay: 0.18s; }
+.asl-coin:nth-child(5) { animation-delay: 0.24s; }
+.asl-coin:focus-visible { outline: 3px solid #fffaf0; outline-offset: 2px; }
+.asl-gone { opacity: 0.2; }
+.asl-ghost { position: fixed; left: 0; top: 0; z-index: 20; width: clamp(58px, 17vw, 78px); pointer-events: none; filter: drop-shadow(0 8px 6px rgba(20, 10, 40, 0.35)); }
+.asl-ghost svg, .asl-snack-ghost svg { display: block; width: 100%; }
+.asl-snack-ghost { position: fixed; left: 0; top: 0; z-index: 19; width: 90px; pointer-events: none; }
+@keyframes aslSwing { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes aslDrop { from { transform: translateY(-40px) scale(1.2); opacity: 0.4; } }
+@keyframes aslWobble { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+
 /* ---------- The player's own monster at home ---------- */
 .pet-home { position: relative; height: 100dvh; overflow: hidden; background: #ffe7bd; color: var(--story-ink); user-select: none; -webkit-user-select: none; touch-action: none; }
 .pet-home::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.14; mix-blend-mode: soft-light; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
