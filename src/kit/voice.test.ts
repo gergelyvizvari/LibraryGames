@@ -15,3 +15,37 @@ describe('recorded voice lines', () => {
       for (const file of Object.values(lines)) expect(files, file).toContain(`/public/voice/${locale}/${file}`)
   })
 })
+
+describe('saying lines', () => {
+  it('finishes a started line, then says only the newest waiting one', async () => {
+    const { speak, stopSpeaking } = await import('./voice')
+    const played: FakeAudio[] = []
+    class FakeAudio extends EventTarget {
+      constructor(public src: string) {
+        super()
+        played.push(this)
+      }
+      play() {
+        return Promise.resolve()
+      }
+      pause() {}
+    }
+    const real = globalThis.Audio
+    globalThis.Audio = FakeAudio as unknown as typeof Audio
+    try {
+      const lines = Object.keys(VOICE_CLIPS.hu).slice(0, 3)
+      speak(lines[0], 'hu')
+      speak(lines[1], 'hu')
+      speak(lines[2], 'hu')
+      expect(played.map((a) => a.src)).toEqual([voiceClip(lines[0], 'hu')])
+      played[0].dispatchEvent(new Event('ended'))
+      expect(played.map((a) => a.src)).toEqual([voiceClip(lines[0], 'hu'), voiceClip(lines[2], 'hu')])
+      stopSpeaking()
+      speak(lines[1], 'hu')
+      expect(played.at(-1)?.src).toBe(voiceClip(lines[1], 'hu'))
+      stopSpeaking()
+    } finally {
+      globalThis.Audio = real
+    }
+  })
+})
