@@ -1,0 +1,46 @@
+import type { GameStrings } from '../../i18n'
+
+const strings: GameStrings = {
+  en: {
+    title: 'Feed the Monster (live)',
+    howTo: 'The monster is hungry for exactly the number on its belly. Drag number cookies into its mouth (or just tap them) until it is full. Too much and it will not eat it! Feed every monster to finish the stage.',
+    aliases: 'addition, number bonds, sums, adding up',
+    feed: 'I would like exactly {n}!',
+    more: 'Yum! {n} more!',
+    tooMuch: 'Too much! I only need {n}',
+    yum: 'Yum, I am full!',
+    smart: 'Clever, that was quick!',
+    stuck: 'Oops! Here comes a new monster.',
+    allFed: 'Every monster is full!',
+    fedOf: 'Monsters fed: {n} of {total}',
+    cookie: 'Cookie worth {n}',
+    listen: 'Hear it again',
+    'sticker.purple': 'Purple heart',
+    'sticker.cookie': 'Cookie',
+    'sticker.green': 'Cupcake',
+    'sticker.blue': 'Milk',
+    'sticker.teal': 'Doughnut',
+  },
+  hu: {
+    title: 'Etesd a szörnyet! (élő)',
+    howTo: 'A szörny pontosan annyit akar enni, amennyi a hasán áll. Húzd a számos sütiket a szájába (vagy csak koppints rájuk), amíg jóllakik. Ha túl sokat adsz, nem eszi meg! Etess meg minden szörnyet, és kész a szakasz.',
+    aliases: 'összeadás, számpárok, pótlás, számolás',
+    feed: 'Pontosan ennyit kérek: {n}!',
+    more: 'Nyami! Még {n} kell!',
+    tooMuch: 'Ez túl sok! Csak {n} kell',
+    yum: 'Nyami, jóllaktam!',
+    smart: 'Ügyes, ez gyors volt!',
+    stuck: 'Hoppá! Jön egy új szörny.',
+    allFed: 'Minden szörny jóllakott!',
+    fedOf: 'Jóllakott szörnyek: {n} / {total}',
+    cookie: 'Süti, ennyit ér: {n}',
+    listen: 'Mondd újra',
+    'sticker.purple': 'Lila szív',
+    'sticker.cookie': 'Keksz',
+    'sticker.green': 'Muffin',
+    'sticker.blue': 'Tej',
+    'sticker.teal': 'Fánk',
+  },
+}
+
+export default strings

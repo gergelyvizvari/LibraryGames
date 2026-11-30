@@ -6,7 +6,9 @@ import { FavButton } from './FavButton'
 import { useTimeouts } from './hooks'
 import { Icon } from './icon'
 import { OopsCard, gameComponent } from './lazyGame'
-import { awardSticker, gameProgress, isFavourite, loadProgress, recordRound, stickerCount, stickerLevel, toggleFavourite } from './progress'
+import { awardSticker, gameProgress, isFavourite, loadProgress, recordRound, stars, stickerCount, stickerLevel, toggleFavourite } from './progress'
+import { PetBadge } from './monster/PetBadge'
+import { loadPet, rewardStage } from './pet'
 import { randomSeed } from './random'
 import { Stamp, StickerGrid } from './StickerGrid'
 import { sound } from './sound'
@@ -37,7 +39,7 @@ export function SceneFrame({
     return { n: p.plays + 1, level: p.level, seed: seed ?? randomSeed() }
   })
   /** Set when the stage is finished: the index of the sticker just won, or null when the album is already full. */
-  const [end, setEnd] = useState<{ sticker: number | null } | null>(null)
+  const [end, setEnd] = useState<{ sticker: number | null; pet: ReturnType<typeof rewardStage> } | null>(null)
   const later = useTimeouts()
   const [fav, setFav] = useState(() => isFavourite(loadProgress(), id))
   /** The popup with all of the game's stickers, opened from the ending card. */
@@ -48,10 +50,12 @@ export function SceneFrame({
   const finish = (r: RoundResult) => {
     recordRound(id, game.meta.skill, r, new Date(), daily)
     const sticker = game.stickers?.length ? awardSticker(id, game.stickers.length, stage.level) : null
+    // Every finished stage sends stars to the player's own monster, and now and then a present.
+    const pet = rewardStage(stars(r.accuracy))
     // A moment to look at the finished scene before the card arrives.
     later(() => {
       sound.win()
-      setEnd({ sticker })
+      setEnd({ sticker, pet })
     }, 900)
   }
 
@@ -110,6 +114,7 @@ export function SceneFrame({
               )}
             </span>
           </EndCard>
+          <PetNews news={end.pet} />
           <div className="scene-end-actions">
             <button className="scene-btn" onClick={next} autoFocus>
               {t('scene.next', { n: stage.n + 1 })}
@@ -168,5 +173,35 @@ function KeyboardCard({ onAnyway, onHome }: { onAnyway: () => void; onHome: () =
         </button>
       </div>
     </div>
+  )
+}
+
+/** What the stage sent home: stars (and maybe a present) for the player's monster, or an invitation to adopt one. */
+function PetNews({ news }: { news: ReturnType<typeof rewardStage> }) {
+  const t = useT()
+  const visit = () => {
+    sound.tap()
+    location.hash = '/pet'
+  }
+  if (!news) {
+    // Not after the very first stage of all: the child plays a little before being offered a monster.
+    const played = Object.values(loadProgress().games).reduce((n, g) => n + g.plays, 0)
+    if (loadPet() || played < 2) return null
+    return (
+      <button className="scene-pet" onClick={visit}>
+        <PetBadge skin={0} className="scene-pet-face" />
+        <span className="scene-pet-text">{t('pet.adopt')}</span>
+      </button>
+    )
+  }
+  const { pet, present, grew } = news
+  return (
+    <button className={present ? 'scene-pet scene-pet-gift' : 'scene-pet'} onClick={visit}>
+      <PetBadge skin={pet.skin} className="scene-pet-face" />
+      <span className="scene-pet-text">
+        {present ? t('pet.gift', { name: pet.name }) : grew ? t('pet.grewEnd', { name: pet.name }) : t('pet.reward', { name: pet.name, n: news.stars })}
+        <span className="scene-pet-go">{t('pet.visit')} ›</span>
+      </span>
+    </button>
   )
 }

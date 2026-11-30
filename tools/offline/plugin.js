@@ -14,7 +14,12 @@ export function offline() {
     apply: 'build',
     generateBundle(_, bundle) {
       const built = Object.keys(bundle).map((name) => `/${name}`)
-      const shipped = readdirSync('public').filter((name) => !NOT_OFFLINE.includes(name))
+      // Recursive: the recorded voice lines live in folders (public/voice/<locale>/).
+      const shipped = readdirSync('public', { recursive: true, withFileTypes: true })
+        .filter((e) => e.isFile())
+        .map((e) => ({ dir: e.parentPath ?? e.path, name: e.name }))
+        .map((e) => `${e.dir.slice('public'.length + 1)}${e.dir === 'public' ? '' : '/'}${e.name}`)
+        .filter((name) => !NOT_OFFLINE.includes(name))
       // The page is written after this hook; it names the hashed entry files, so the list still changes with it.
       const files = [...new Set(['/index.html', ...built, ...shipped.map((name) => `/${name}`)])].sort()
       const hash = createHash('sha256').update(files.join('\n'))

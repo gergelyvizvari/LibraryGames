@@ -86,6 +86,8 @@ export interface Placed {
 export function placeGames(list: GameDef[]): Placed[] {
   const used = new Map<string, number>()
   return list.flatMap((game) => {
+    // Previews are opened by their link only: they take no star.
+    if (game.meta.preview) return []
     const region = regionOf(game.meta.skill)
     const n = used.get(region.id) ?? 0
     used.set(region.id, n + 1)

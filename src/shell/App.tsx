@@ -6,11 +6,13 @@ import { daySeed } from '../kit/random'
 import { Home } from './Home'
 import { WorldMap } from './map/WorldMap'
 import { nextGame } from './next'
+import { PetHome } from './pet/PetHome'
 import { Privacy } from './Privacy'
 import { Stickers } from './Stickers'
 
 // Tiny hash router: #/ is the list of all games (also at #/games, for old links), #/map the storybook map, #/play/<id>
-// plays a game, #/daily/<id> plays the daily challenge, #/stickers is the sticker album, #/privacy is for parents.
+// plays a game, #/daily/<id> plays the daily challenge, #/stickers is the sticker album, #/privacy is for parents,
+// #/pet is the player's own monster at home.
 // The list is the home screen: it is the easiest place to find a game; the map is one tap away.
 function parse(hash: string) {
   const [, mode, id] = hash.replace(/^#/, '').split('/')
@@ -52,7 +54,8 @@ export function App() {
   const play = (id: string, daily?: boolean) => go(`/${daily ? 'daily' : 'play'}/${id}`)
   // The map and scene games fill the window and never scroll; the games list and the album are as wide but scroll.
   const onMap = route.mode === 'map'
-  const full = game ? !!game.meta.scene : onMap
+  const onPet = route.mode === 'pet'
+  const full = game ? !!game.meta.scene : onMap || onPet
   const wide = !game && !onMap && route.mode !== 'privacy'
 
   return (
@@ -69,6 +72,8 @@ export function App() {
           />
         ) : route.mode === 'privacy' ? (
           <Privacy onHome={() => go('/')} />
+        ) : onPet ? (
+          <PetHome onHome={() => go(home.current)} onPlay={() => play('feed-monster-live')} />
         ) : route.mode === 'stickers' ? (
           <Stickers onHome={() => go(home.current)} onPlay={play} />
         ) : onMap ? (

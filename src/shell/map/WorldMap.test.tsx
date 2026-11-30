@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { games } from '../../games/registry'
+import { shownGames } from '../../games/registry'
 import { recordRound } from '../../kit/progress'
 import { WorldMap } from './WorldMap'
 
@@ -13,7 +13,7 @@ describe('WorldMap', () => {
   it('shows a star for every game and opens a game from its star', () => {
     const onPlay = vi.fn()
     render(<WorldMap onPlay={onPlay} onAllGames={() => {}} onStickers={() => {}} onLocale={() => {}} />)
-    expect(document.querySelectorAll('.wm-star')).toHaveLength(games.length)
+    expect(document.querySelectorAll('.wm-star')).toHaveLength(shownGames().length)
     fireEvent.click(screen.getByLabelText('Feed the Monster'))
     fireEvent.click(screen.getByText('Play!'))
     expect(onPlay).toHaveBeenCalledWith('feed-monster')

@@ -2,7 +2,7 @@ import { act, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { LocaleContext, locales, makeGameT } from '../i18n'
 import { skills } from '../kit/types'
-import { games } from './registry'
+import { games, shownGames } from './registry'
 
 // Every game must follow the contract in ADDING_A_GAME.md. These checks run for new games automatically.
 describe('game registry', () => {
@@ -39,6 +39,14 @@ describe('game registry', () => {
       expect(g.strings.hu?.[s.name]).toBeTruthy()
     }
     expect(new Set(g.stickers!.map((s) => s.name)).size).toBe(5)
+  })
+})
+
+describe('test versions', () => {
+  it('are left out of every list, but can still be opened by their link', () => {
+    const previews = games.filter((g) => g.meta.preview)
+    expect(previews.map((g) => g.meta.id)).toContain('feed-monster-live')
+    for (const touch of [true, false]) previews.forEach((g) => expect(shownGames(games, touch)).not.toContain(g))
   })
 })
 
