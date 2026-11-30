@@ -41,6 +41,15 @@ function mouthPath(o: number) {
   return `M${-w} ${y0} Q0 ${top} ${w} ${y0} Q0 ${bottom} ${-w} ${y0}Z`
 }
 
+/** How high the upper lip is at `x` for an opening of `o`: the fang hangs from there. */
+function upperLip(x: number, o: number) {
+  const w = 30 + 4 * o
+  const y0 = -124 + 6 * o
+  const top = y0 + 10 - 34 * o
+  const k = (x + w) / (2 * w)
+  return y0 + 2 * k * (1 - k) * (top - y0)
+}
+
 const line = (width: number, color = INK) => ({ fill: 'none', stroke: color, strokeWidth: width, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const })
 
 export interface MonsterApi {
@@ -88,6 +97,7 @@ export const LiveMonster = forwardRef<MonsterApi, { skin: Skin; need: number; en
   const mouth = useRef<SVGPathElement>(null)
   const mouthClip = useRef<SVGPathElement>(null)
   const tongue = useRef<SVGEllipseElement>(null)
+  const fang = useRef<SVGPathElement>(null)
   const arms = useRef<(SVGGElement | null)[]>([])
   const cheeks = useRef<(SVGEllipseElement | null)[]>([])
   const belly = useRef<SVGGElement>(null)
@@ -334,6 +344,8 @@ export const LiveMonster = forwardRef<MonsterApi, { skin: Skin; need: number; en
       mouth.current?.setAttribute('d', d)
       mouthClip.current?.setAttribute('d', d)
       tongue.current?.setAttribute('transform', `translate(0 ${open * 26})`)
+      const o = Math.min(1.1, open)
+      fang.current?.setAttribute('transform', `translate(0 ${upperLip(-9.5, o) - upperLip(-9.5, 0)})`)
 
       // Cheeks puff while chewing; the belly rounds out as it fills up.
       step(s.cheek, 120, 9, dt)
@@ -470,7 +482,7 @@ export const LiveMonster = forwardRef<MonsterApi, { skin: Skin; need: number; en
             <g clipPath="url(#fml-mouth)">
               <ellipse ref={tongue} cx="0" cy="-104" rx="17" ry="10" fill="#f08aa6" />
             </g>
-            <path d="M-13 -122 l7 11 l7 -12Z" fill="#fff" />
+            <path ref={fang} d="M-13.5 -118.5 l7.5 11 l7.5 -11Z" fill="#fff" />
             <ellipse ref={(el) => void (cheeks.current[0] = el)} cx="-64" cy="-132" rx="13" ry="12" fill="#f08aa6" opacity="0.7" style={{ transformBox: 'fill-box', transformOrigin: 'center' }} />
             <ellipse ref={(el) => void (cheeks.current[1] = el)} cx="64" cy="-132" rx="13" ry="12" fill="#f08aa6" opacity="0.7" style={{ transformBox: 'fill-box', transformOrigin: 'center' }} />
           </g>
