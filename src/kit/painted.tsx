@@ -4,6 +4,7 @@ import { useSize } from './hooks'
 import { StagePips } from './scene'
 import type { Stage } from './SceneShell'
 import { speak, stopSpeaking, voiceClip } from './voice'
+import { Glow } from './Glow'
 
 /**
  * A painted scene: one picture-book painting as the whole background, with the game's characters and things
@@ -131,6 +132,7 @@ export function PaintedScene<Id extends string>({
   tray,
   trayHeight = 120,
   className = '',
+  glow,
   children,
 }: {
   views: PaintedView<Id>[]
@@ -141,6 +143,8 @@ export function PaintedScene<Id extends string>({
   tray?: ReactNode
   trayHeight?: number
   className?: string
+  /** The storybook glow (warm breathing light and drifting sparkles), centred here in % of the screen. */
+  glow?: { x: number; y: number }
   /** Absolutely placed things in the chosen view's world units (see `worldStyle`). */
   children: (view: Id) => ReactNode
 }) {
@@ -165,6 +169,7 @@ export function PaintedScene<Id extends string>({
         <img className="ps-painting" src={painting} alt="" draggable={false} style={featherStyle(fit, world, size.w, size.h)} />
         {children(id)}
       </div>
+      {glow && <Glow at={glow} />}
       <StagePips done={stage.done} total={stage.total} label={t('scene.progress', { n: stage.done, total: stage.total })} />
       <p ref={taskRef} className={`ps-task${readOut.voiced ? ' ps-voiced' : ''}`} role="status" aria-live="polite" onClick={readOut.again}>
         {say}

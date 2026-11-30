@@ -1897,3 +1897,20 @@ button.wm-pill:active, .wm-arrow:active, .scene-back:active { transform: transla
   .scene-frame:has(.ps) .scene-pips { left: auto; right: calc(64px + env(safe-area-inset-right)); transform: none; }
   .ps-task { top: calc(14px + env(safe-area-inset-top)); left: calc(64px + env(safe-area-inset-left)); transform: none; max-width: min(520px, 100% - 360px); padding: 6px 16px; font-size: 1rem; }
 }
+
+/* Storybook glow over a painted scene (kit/Glow.tsx). */
+.glow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.glow-light { position: absolute; inset: 0; background: radial-gradient(circle at var(--glow-x) var(--glow-y), rgba(255, 222, 150, 0.45), rgba(255, 196, 120, 0.15) 35%, transparent 62%), radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(120, 60, 30, 0.28) 100%); mix-blend-mode: normal; animation: glowBreath 6s ease-in-out infinite; }
+.glow-spark { position: absolute; filter: drop-shadow(0 0 6px rgba(255, 214, 120, 1)) drop-shadow(0 0 2px #fff); opacity: 0; animation: glowDrift 9s linear infinite; }
+@keyframes glowBreath { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+@keyframes glowDrift {
+  0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; }
+  50% { transform: translate(8px, -40px) scale(1) rotate(45deg); opacity: 0.6; }
+  80% { opacity: 1; }
+  100% { transform: translate(-6px, -90px) scale(0.5) rotate(90deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow-light, .glow-spark { animation: none; }
+  .glow-spark { opacity: 0.7; }
+}

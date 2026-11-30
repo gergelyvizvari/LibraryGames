@@ -169,6 +169,7 @@ export default function AcornShop({ level, seed, t, onFinish }: GameProps) {
       say={say}
       stage={stage}
       className="acorn-shop"
+      glow={{ x: 55, y: 40 }}
       tray={
         <div className="as-purse">
           {purse.map(({ coin, i, gone }, n) => (
