@@ -1,9 +1,26 @@
 import { sound } from './sound'
+import { VOICE_CLIPS } from './voiceClips'
 
 /**
- * The monster's voice: the browser's own speech, in the player's language, a little higher and slower than usual.
- * A stand-in for recorded lines; silent when sound is off or the browser has no voice for the language.
+ * The monster's voice. Lines that were recorded (see voiceClips.ts) play from their files; any other line falls
+ * back to the browser's own speech, a little higher and slower than usual. Silent when sound is off.
  */
+let clip: HTMLAudioElement | null = null
+
+/** The recorded file for a line, if there is one. */
+export function voiceClip(text: string, locale: string) {
+  const file = VOICE_CLIPS[locale]?.[text.trim()]
+  return file ? `/voice/${locale}/${file}` : null
+}
+
+function playRecorded(url: string) {
+  if (typeof Audio === 'undefined') return false
+  stopSpeaking()
+  clip = new Audio(url)
+  void clip.play().catch(() => undefined)
+  return true
+}
+
 const LANG: Record<string, string> = { hu: 'hu-HU', en: 'en-GB' }
 
 function pickVoice(lang: string) {
@@ -13,8 +30,11 @@ function pickVoice(lang: string) {
 }
 
 export function speak(text: string, locale: string, force = false) {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return
+  if (typeof window === 'undefined') return
   if (sound.isMuted() && !force) return
+  const url = voiceClip(text, locale)
+  if (url && playRecorded(url)) return
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return
   const lang = LANG[locale] ?? 'en-GB'
   const voice = pickVoice(lang)
   // No voice for this language: better silent than the words read in another language's accent.
@@ -24,10 +44,14 @@ export function speak(text: string, locale: string, force = false) {
   if (voice) u.voice = voice
   u.pitch = 1.35
   u.rate = 0.92
-  window.speechSynthesis.cancel()
+  stopSpeaking()
   window.speechSynthesis.speak(u)
 }
 
 export function stopSpeaking() {
+  if (clip) {
+    clip.pause()
+    clip = null
+  }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel()
 }
