@@ -57,6 +57,8 @@ export default function FeedMonsterLive({ level, seed, t, onFinish }: GameProps)
   const stats = useRef({ score: 0, clean: 0, tries: 0, combo: 0 })
   const busy = useRef(false)
   const lastAction = useRef(0)
+  /** The hand has shown how at least once. */
+  const shown = useRef(false)
   const api = useRef<MonsterApi>(null)
   const ghost = useRef<HTMLDivElement>(null)
   const hand = useRef<HTMLDivElement>(null)
@@ -225,12 +227,13 @@ export default function FeedMonsterLive({ level, seed, t, onFinish }: GameProps)
     window.addEventListener('pointercancel', up)
   }
 
-  // Nobody has fed it for a while (or it is the very first monster): a hand shows how.
+  // The hand shows how once, on the very first monster, and again only when nobody has touched anything for a
+  // long while: a reminder, not a nag.
   useEffect(() => {
     lastAction.current = performance.now()
     const id = window.setInterval(() => {
       const quiet = performance.now() - lastAction.current
-      if (!busy.current && !held && !over && quiet > (fed === 0 && arrival === 0 ? 1800 : 7000)) setDemo(true)
+      if (!busy.current && !held && !over && quiet > (fed === 0 && arrival === 0 && !shown.current ? 1800 : 15000)) setDemo(true)
     }, 500)
     return () => window.clearInterval(id)
   }, [arrival, fed, held, over])
@@ -245,8 +248,11 @@ export default function FeedMonsterLive({ level, seed, t, onFinish }: GameProps)
     const from = centre(btn)
     let stop = () => {}
     let alive = true
+    // Twice in a row, then it waits.
+    let passes = 2
     const loop = () => {
-      if (!alive) return
+      if (!alive || passes-- <= 0) return
+      shown.current = true
       el.style.opacity = '1'
       stop = fly(
         el,
