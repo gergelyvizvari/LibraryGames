@@ -17,7 +17,12 @@ function playRecorded(url: string) {
   if (typeof Audio === 'undefined') return false
   stopSpeaking()
   clip = new Audio(url)
-  void clip.play().catch(() => undefined)
+  try {
+    // Some browsers (and test DOMs) return nothing here, others a promise that rejects when audio is blocked.
+    clip.play()?.catch(() => undefined)
+  } catch {
+    return false
+  }
   return true
 }
 
@@ -49,9 +54,11 @@ export function speak(text: string, locale: string, force = false) {
 }
 
 export function stopSpeaking() {
-  if (clip) {
-    clip.pause()
-    clip = null
+  try {
+    clip?.pause()
+  } catch {
+    // not playing
   }
+  clip = null
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel()
 }
