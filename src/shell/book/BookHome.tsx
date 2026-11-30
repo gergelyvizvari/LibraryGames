@@ -1,8 +1,10 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { gameById } from '../../games/registry'
-import { makeGameT, useLocale } from '../../i18n'
+import { makeGameT, useLocale, useT, type Locale } from '../../i18n'
 import { Glow } from '../../kit/Glow'
 import type { GameDef } from '../../kit/types'
+import { StickerIcon } from '../StickerIcon'
+import { Tools } from '../Tools'
 import closed from './art/book-closed.webp'
 import tall from './art/book-tall.webp'
 import wide from './art/book-wide.webp'
@@ -33,8 +35,18 @@ const SPOTS = {
  * The storybook home: a painted open book glowing at the bottom of the screen, and the games floating above it in
  * soap bubbles that rose out of its pages. A tap on a bubble opens the game.
  */
-export function BookHome({ onPlay }: { onPlay: (id: string) => void }) {
+export function BookHome({
+  onPlay,
+  onLocale,
+  onStickers,
+}: {
+  onPlay: (id: string) => void
+  onLocale: (locale: Locale) => void
+  onStickers: () => void
+  onAllGames: () => void
+}) {
   const locale = useLocale()
+  const t = useT()
   const [upright, setUpright] = useState(() => window.innerHeight >= window.innerWidth)
   const [page, setPage] = useState(0)
   useEffect(() => {
@@ -72,6 +84,12 @@ export function BookHome({ onPlay }: { onPlay: (id: string) => void }) {
             </button>
           )
         })}
+      </div>
+      <div className="book-top">
+        <button className="wm-tool" aria-label={t('stickers.title')} title={t('stickers.title')} onClick={onStickers}>
+          <StickerIcon />
+        </button>
+        <Tools onLocale={onLocale} />
       </div>
       <div className="book-pages">
         {Array.from({ length: pages }, (_, i) => (

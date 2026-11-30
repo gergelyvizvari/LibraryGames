@@ -10,7 +10,8 @@ import { nextGame } from './next'
 import { Privacy } from './Privacy'
 import { Stickers } from './Stickers'
 
-// Tiny hash router: #/ is the list of all games (also at #/games, for old links), #/map the storybook map, #/play/<id>
+// Tiny hash router: #/ is the storybook home (the open book with the games in bubbles), #/games the list of all
+// games, #/map the old storybook map, #/play/<id>
 // plays a game, #/daily/<id> plays the daily challenge, #/stickers is the sticker album, #/privacy is for parents.
 // The list is the home screen: it is the easiest place to find a game; the map is one tap away.
 function parse(hash: string) {
@@ -48,12 +49,12 @@ export function App() {
   }, [route])
   // Where "back" leads from a game or the album: the list or the map, whichever the player came from.
   const home = useRef('/')
-  if (!route.id && (route.mode === 'map' || route.mode === undefined || route.mode === '' || route.mode === 'games')) home.current = route.mode === 'map' ? '/map' : '/'
+  if (!route.id && (route.mode === 'map' || route.mode === undefined || route.mode === '' || route.mode === 'games')) home.current = route.mode === 'map' ? '/map' : route.mode === 'games' ? '/games' : '/'
   const left = before.current.id ? gameById(before.current.id)?.meta.id : undefined
   const play = (id: string, daily?: boolean) => go(`/${daily ? 'daily' : 'play'}/${id}`)
   // The map and scene games fill the window and never scroll; the games list and the album are as wide but scroll.
   const onMap = route.mode === 'map'
-  const onBook = !game && route.mode === 'book'
+  const onBook = !game && (route.mode === undefined || route.mode === '' || route.mode === 'book')
   const full = game ? !!game.meta.scene : onMap || onBook
   const wide = !game && !onMap && !onBook && route.mode !== 'privacy'
 
@@ -74,9 +75,9 @@ export function App() {
         ) : route.mode === 'stickers' ? (
           <Stickers onHome={() => go(home.current)} onPlay={play} />
         ) : onBook ? (
-          <BookHome onPlay={play} />
+          <BookHome onPlay={play} onLocale={changeLocale} onStickers={() => go('/stickers')} onAllGames={() => go('/games')} />
         ) : onMap ? (
-          <WorldMap onPlay={play} onAllGames={() => go('/')} onStickers={() => go('/stickers')} onLocale={changeLocale} from={left} />
+          <WorldMap onPlay={play} onAllGames={() => go('/games')} onStickers={() => go('/stickers')} onLocale={changeLocale} from={left} />
         ) : (
           <Home onPlay={play} onLocale={changeLocale} onMap={() => go('/map')} onStickers={() => go('/stickers')} />
         )}

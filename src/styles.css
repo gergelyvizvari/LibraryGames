@@ -1926,7 +1926,8 @@ button.wm-pill:active, .wm-arrow:active, .scene-back:active { transform: transla
 @keyframes bookBurst { 0%, 35% { opacity: 0; transform: scale(0.6); } 60% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: scale(1.3); } }
 .book-art:not(.book-shut) { animation: none; }
 .book-bubble { animation-delay: calc(1.9s + var(--i) * 0.14s); }
-.book-sky { position: absolute; z-index: 2; left: 0; right: 0; top: calc(8px + env(safe-area-inset-top)); bottom: 40%; }
+.book-top { position: absolute; z-index: 4; top: calc(10px + env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; animation: popIn 0.4s 2.2s both; }
+.book-sky { position: absolute; z-index: 2; left: 0; right: 0; top: calc(60px + env(safe-area-inset-top)); bottom: 40%; }
 .book-wide .book-sky { bottom: 30%; }
 .book-bubble { position: absolute; width: calc(min(36vw, 21vh) * var(--r)); aspect-ratio: 1; margin: 0; padding: 0; border: 0; background: none; transform: translate(-50%, -50%); cursor: pointer; animation: bubbleRise 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; animation-delay: calc(0.9s + var(--i) * 0.14s); -webkit-tap-highlight-color: transparent; }
 .book-wide .book-bubble { width: calc(min(17vw, 30vh) * var(--r)); }
@@ -1939,7 +1940,7 @@ button.wm-pill:active, .wm-arrow:active, .scene-back:active { transform: transla
 .book-glass::after { content: ''; position: absolute; z-index: 1; right: 12%; bottom: 10%; width: 22%; height: 10%; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 255, 255, 0.55), transparent 70%); transform: rotate(-30deg); }
 .book-bubble:active .book-glass { transform: scale(0.94); }
 .book-name { position: absolute; left: 50%; top: 96%; transform: translateX(-50%); width: max-content; max-width: 135%; line-height: 1.05; text-wrap: balance; color: #fff6dc; font-weight: 800; font-size: clamp(0.85rem, 2.1vh, 1.3rem); letter-spacing: 0.03em; text-align: center; text-shadow: 0 2px 3px rgba(60, 25, 40, 0.9), 0 0 10px rgba(60, 25, 40, 0.75); }
-.book-pages { position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 14px; }
+.book-pages { animation: popIn 0.4s 2.2s both; position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 14px; }
 .book-dot { width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 2px solid #fff6dc; background: rgba(255, 246, 220, 0.25); box-shadow: 0 0 10px rgba(255, 214, 130, 0.7); cursor: pointer; }
 .book-dot.on { background: #ffd66e; }
 @media (prefers-reduced-motion: reduce) { .book-art, .book-bubble, .book-float { animation: none; } .book-shut, .book-burst { display: none; } }
