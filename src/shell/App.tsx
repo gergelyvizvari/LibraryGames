@@ -5,6 +5,7 @@ import { GameFrame } from '../kit/GameFrame'
 import { daySeed } from '../kit/random'
 import { Home } from './Home'
 import { WorldMap } from './map/WorldMap'
+import { BookHome } from './book/BookHome'
 import { nextGame } from './next'
 import { Privacy } from './Privacy'
 import { Stickers } from './Stickers'
@@ -52,8 +53,9 @@ export function App() {
   const play = (id: string, daily?: boolean) => go(`/${daily ? 'daily' : 'play'}/${id}`)
   // The map and scene games fill the window and never scroll; the games list and the album are as wide but scroll.
   const onMap = route.mode === 'map'
-  const full = game ? !!game.meta.scene : onMap
-  const wide = !game && !onMap && route.mode !== 'privacy'
+  const onBook = !game && route.mode === 'book'
+  const full = game ? !!game.meta.scene : onMap || onBook
+  const wide = !game && !onMap && !onBook && route.mode !== 'privacy'
 
   return (
     <LocaleContext.Provider value={locale}>
@@ -71,6 +73,8 @@ export function App() {
           <Privacy onHome={() => go('/')} />
         ) : route.mode === 'stickers' ? (
           <Stickers onHome={() => go(home.current)} onPlay={play} />
+        ) : onBook ? (
+          <BookHome onPlay={play} />
         ) : onMap ? (
           <WorldMap onPlay={play} onAllGames={() => go('/')} onStickers={() => go('/stickers')} onLocale={changeLocale} from={left} />
         ) : (
