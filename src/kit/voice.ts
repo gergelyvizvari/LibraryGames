@@ -13,13 +13,31 @@ export function voiceClip(text: string, locale: string) {
   return file ? `/voice/${locale}/${file}` : null
 }
 
+/**
+ * A line the browser would not play yet: browsers hold back sound until the child first touches the page, so a line
+ * said as a game opens waits here and plays at that first touch (unless another line has been said by then).
+ */
+let waiting: HTMLAudioElement | null = null
+
+function playWaiting() {
+  const a = waiting
+  waiting = null
+  if (a && a === clip) a.play()?.catch(() => undefined)
+}
+
 function playRecorded(url: string) {
   if (typeof Audio === 'undefined') return false
   stopSpeaking()
-  clip = new Audio(url)
+  const a = new Audio(url)
+  clip = a
   try {
     // Some browsers (and test DOMs) return nothing here, others a promise that rejects when audio is blocked.
-    clip.play()?.catch(() => undefined)
+    a.play()?.catch((e: unknown) => {
+      if ((e as { name?: string })?.name !== 'NotAllowedError' || clip !== a) return
+      waiting = a
+      document.addEventListener('pointerdown', playWaiting, { once: true, capture: true })
+      document.addEventListener('keydown', playWaiting, { once: true, capture: true })
+    })
   } catch {
     return false
   }
@@ -60,5 +78,6 @@ export function stopSpeaking() {
     // not playing
   }
   clip = null
+  waiting = null
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel()
 }
