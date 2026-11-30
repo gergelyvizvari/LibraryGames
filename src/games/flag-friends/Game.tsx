@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useLocale } from '../../i18n'
 import { useTimeouts } from '../../kit/hooks'
 import { makeRng } from '../../kit/random'
@@ -24,13 +24,13 @@ type ViewId = 'wide' | 'tall'
 
 /** The festival meadow; the cards lie on the picnic blanket. */
 const VIEWS: PaintedView<ViewId>[] = [
-  { id: 'wide', painting: bg, world: { w: 1280, h: 800 }, focus: { x: 100, y: 60, w: 1180, h: 740 }, play: { x: 330, y: 250, w: 620, h: 540 }, ground: '#a19d39', sayAt: { x: 1030, y: 240 } },
+  { id: 'wide', painting: bg, world: { w: 1280, h: 800 }, focus: { x: 100, y: 60, w: 1180, h: 740 }, play: { x: 210, y: 240, w: 830, h: 550 }, ground: '#a19d39', sayAt: { x: 1030, y: 240 } },
   { id: 'tall', painting: bgTall, world: { w: 720, h: 1152 }, focus: { x: 0, y: 180, w: 720, h: 960 }, ground: '#9d9f2b', sayAt: { x: 360, y: 300 } },
 ]
 
 /** Where the play sits in each painting (its content zoomed to suit the painting's scale), and the character. */
 const SPOTS: Record<ViewId, { box: { x: number; y: number; w: number; h: number }; zoom: number; char: { x: number; bottom: number; h: number } }> = {
-  wide: { box: { x: 330, y: 250, w: 620, h: 540 }, zoom: 1, char: { x: 1150, bottom: 790, h: 280 } },
+  wide: { box: { x: 210, y: 240, w: 830, h: 550 }, zoom: 1, char: { x: 1150, bottom: 790, h: 280 } },
   tall: { box: { x: 30, y: 360, w: 600, h: 760 }, zoom: 1.3, char: { x: 620, bottom: 1140, h: 200 } },
 }
 
@@ -90,16 +90,17 @@ feel('happy')
     }, 850)
   }
 
-  const cols = cards.length <= 6 ? 3 : 4
   return (
     <PaintedScene views={VIEWS} say={peeking ? t('peek') : message || t('find')} stage={stage} className="flag-friends">
       {(view) => {
         const at = SPOTS[view]
+        // Names stay at least 15 px on the screen, so on the narrow painting the cards keep to 3 columns.
+        const cols = view === 'tall' || cards.length <= 6 ? 3 : 4
         return (
           <>
             <Cast faces={FACES} mood={mood} at={at.char} aspect={ASPECT} />
             {/* `zoom` scales the box's own position too, so it is given in zoomed units. */}
-            <div className="pb-box" style={{ left: at.box.x / at.zoom, top: at.box.y / at.zoom, width: at.box.w / at.zoom, height: at.box.h / at.zoom, zoom: at.zoom }}>
+            <div className="pb-box" style={{ left: at.box.x / at.zoom, top: at.box.y / at.zoom, width: at.box.w / at.zoom, height: at.box.h / at.zoom, zoom: at.zoom, '--pb-zoom': at.zoom } as CSSProperties}>
       <span className="ff-group">{t(`group.${board.group}`)}</span>
       <div className="ff-grid" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
         {cards.map((c: Card, i) => {
@@ -112,7 +113,7 @@ feel('happy')
               aria-label={up ? (c.kind === 'flag' ? `flag ${c.iso}` : countryNames[c.iso]) : `card ${i + 1}`}
             >
               <span className="ff-inner">
-                <span className={`ff-front ff-${c.kind}`}>{c.kind === 'flag' ? flag(c.iso) : countryNames[c.iso]}</span>
+                <span className={`ff-front ff-${c.kind}`} lang={locale}>{c.kind === 'flag' ? flag(c.iso) : countryNames[c.iso]}</span>
                 <span className="ff-back">?</span>
               </span>
             </button>

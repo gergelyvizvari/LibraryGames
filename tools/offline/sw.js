@@ -1,11 +1,34 @@
 // The offline worker. `vite.config.ts` fills in the two placeholders at build time and writes this to /sw.js.
-// It keeps a copy of the whole app (about 2 MB) on the device, so the games open without a connection.
+// It keeps a copy of the whole app (about 25 MB, mostly paintings) on the device, so the games open without a connection.
 const VERSION = '__VERSION__'
 const FILES = __FILES__
 const CACHE = `lg-${VERSION}`
 
+// Files under /assets/ have a fingerprint of their content in their name, so a file with the same name is the same
+// file. On an update those are copied over from the copy already on the device; only new or changed files are
+// downloaded (plus the few files without a fingerprint, such as the page and the icons).
+const fingerprinted = (url) => url.startsWith('/assets/')
+
+async function install() {
+  const cache = await caches.open(CACHE)
+  const older = (await caches.keys()).filter((key) => key.startsWith('lg-') && key !== CACHE)
+  const missing = []
+  await Promise.all(
+    FILES.map(async (url) => {
+      if (fingerprinted(url)) {
+        for (const key of older) {
+          const saved = await (await caches.open(key)).match(url)
+          if (saved) return cache.put(url, saved)
+        }
+      }
+      missing.push(url)
+    }),
+  )
+  await cache.addAll(missing.map((url) => new Request(url, { cache: 'reload' })))
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((url) => new Request(url, { cache: 'reload' })))))
+  event.waitUntil(install())
 })
 
 // A new version waits until every open copy of the old one is closed, so a running game never loses its files.

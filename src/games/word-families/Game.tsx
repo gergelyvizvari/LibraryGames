@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useLocale } from '../../i18n'
 import { useGameLoop, useLatest, useTimeouts } from '../../kit/hooks'
 import { makeRng } from '../../kit/random'
@@ -142,7 +142,7 @@ export default function WordFamilies({ level, seed, t, onFinish }: GameProps) {
           <>
             <Cast faces={FACES} mood={mood} at={at.char} aspect={ASPECT} />
             {/* `zoom` scales the box's own position too, so it is given in zoomed units. */}
-            <div className="pb-box" style={{ left: at.box.x / at.zoom, top: at.box.y / at.zoom, width: at.box.w / at.zoom, height: at.box.h / at.zoom, zoom: at.zoom }}>
+            <div className="pb-box" style={{ left: at.box.x / at.zoom, top: at.box.y / at.zoom, width: at.box.w / at.zoom, height: at.box.h / at.zoom, zoom: at.zoom, '--pb-zoom': at.zoom } as CSSProperties}>
       <div className="wf-belt">
         <div key={ride.id} className={`wf-card${doneClass}`} style={{ left: `${88 - ride.t * 76}%` }}>
           {pictures && <span className="wf-emoji"><Emoji e={ride.word.emoji} /></span>}
