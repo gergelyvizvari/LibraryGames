@@ -25,15 +25,23 @@ function playWaiting() {
   if (a && a === clip) a.play()?.catch(() => undefined)
 }
 
-function playRecorded(url: string) {
+function playRecorded(url: string, fallback: () => void) {
   if (typeof Audio === 'undefined') return false
   stopSpeaking()
   const a = new Audio(url)
   clip = a
+  // The file could not be loaded or played: say the line with the browser's voice instead of staying silent.
+  const failed = () => {
+    if (clip !== a) return
+    clip = null
+    fallback()
+  }
+  a.addEventListener?.('error', failed)
   try {
     // Some browsers (and test DOMs) return nothing here, others a promise that rejects when audio is blocked.
     a.play()?.catch((e: unknown) => {
-      if ((e as { name?: string })?.name !== 'NotAllowedError' || clip !== a) return
+      if (clip !== a) return
+      if ((e as { name?: string })?.name !== 'NotAllowedError') return failed()
       waiting = a
       document.addEventListener('pointerdown', playWaiting, { once: true, capture: true })
       document.addEventListener('keydown', playWaiting, { once: true, capture: true })
@@ -56,7 +64,12 @@ export function speak(text: string, locale: string, force = false) {
   if (typeof window === 'undefined') return
   if (sound.isMuted() && !force) return
   const url = voiceClip(text, locale)
-  if (url && playRecorded(url)) return
+  if (url && playRecorded(url, () => speakAloud(text, locale))) return
+  speakAloud(text, locale)
+}
+
+/** The browser's own speech, a little higher and slower than usual. */
+function speakAloud(text: string, locale: string) {
   if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return
   const lang = LANG[locale] ?? 'en-GB'
   const voice = pickVoice(lang)

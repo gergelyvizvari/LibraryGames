@@ -18,7 +18,7 @@ for name,(tone,ls) in B.items():
     starts=[0]+[e-0.06 for s,e in gaps]; ends=[s+0.12 for s,e in gaps]+[dur]
     for (shown,_),a,b in zip(ls,starts,ends):
         f=hashlib.sha1(shown.encode()).hexdigest()[:10]+'.mp3'
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',f'{a:.3f}','-to',f'{b:.3f}','-i',src,'-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,afade=t=out:st=0:d=0.001','-ac','1','-b:a','64k',f'{out}/{f}'],check=True)
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',f'{a:.3f}','-to',f'{b:.3f}','-i',src,'-af','silenceremove=start_periods=1:start_threshold=-45dB,afade=t=in:d=0.01,areverse,silenceremove=start_periods=1:start_threshold=-45dB,afade=t=in:d=0.02,areverse,afade=t=in:d=0.02','-ac','1','-b:a','64k',f'{out}/{f}'],check=True)
         manifest[shown]=f
 json.dump(manifest,open('manifest.json','w'),ensure_ascii=False,indent=1)
 print('ok',len(manifest),'bad',bad)

@@ -34,6 +34,15 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
+  // Sound files are asked for in pieces (a Range request); answer with just that piece, or some browsers stay silent.
+  const range = request.headers.get('range')
+  if (range) {
+    event.respondWith(
+      caches.match(request.url, { ignoreVary: true }).then((saved) => (saved ? partial(saved, range) : fetch(request))),
+    )
+    return
+  }
+
   // Everything else has its version in its name: the saved copy is always right.
   event.respondWith(
     caches.match(request, { ignoreVary: true }).then(
@@ -49,3 +58,27 @@ self.addEventListener('fetch', (event) => {
     ),
   )
 })
+
+/** The bytes a Range header asks for, cut from a saved file. */
+async function partial(saved, range) {
+  const body = await saved.blob()
+  const m = /bytes=(\d*)-(\d*)/.exec(range)
+  const size = body.size
+  let start = m && m[1] ? Number(m[1]) : 0
+  let end = m && m[2] ? Number(m[2]) : size - 1
+  if (m && !m[1] && m[2]) {
+    start = Math.max(0, size - Number(m[2]))
+    end = size - 1
+  }
+  end = Math.min(end, size - 1)
+  if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } })
+  return new Response(body.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': saved.headers.get('Content-Type') || 'application/octet-stream',
+      'Content-Range': `bytes ${start}-${end}/${size}`,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes',
+    },
+  })
+}
