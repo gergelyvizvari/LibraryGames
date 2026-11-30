@@ -6,7 +6,7 @@ B['more1']=('happy',[(f'Yum! {n} more!',f'Yum! {W[n]} more!') for n in range(1,1
 B['more2']=('happy',[(f'Yum! {n} more!',f'Yum! {W[n]} more!') for n in range(11,20)])
 B['much1']=('playful',[(f'Too much! I only need {n}',f'Too much! I only need {W[n]}!') for n in range(1,11)])
 B['much2']=('playful',[(f'Too much! I only need {n}',f'Too much! I only need {W[n]}!') for n in range(11,21)])
-B['game']=('excited',[(s,s) for s in ['Oops! Here comes a new monster.','Yum, I am full!','Clever! Big cookies filled it up fast!','Every monster is full!']])
+B['game']=('excited',[(s,s) for s in ['Oops! Here comes a new monster.','Yum, I am full!','Clever, that was quick!','Every monster is full!']])
 B['pet1']=('cheerful',[(s,s) for s in ['Pick a friend!','What shall we call me?','Yay, you’re here! Shall we play?','Open the present','I grew bigger!','A soft rug!','A cosy lamp!','A picture for the wall!','A plant!','A bouncy ball!']])
 B['pet2']=('excited',[(s,s) for s in ['A snug little bed!','Party flags!','A shelf of books!']+[f'Hello! I am {n}!' for n in ['Puff','Berry','Momo','Choco','Plum','Bean']]])
 if __name__=='__main__':
