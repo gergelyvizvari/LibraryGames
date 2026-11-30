@@ -1,4 +1,4 @@
-import { sound } from '../../kit/sound'
+import { sound } from './sound'
 
 /**
  * The monster's voice: the browser's own speech, in the player's language, a little higher and slower than usual.

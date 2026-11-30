@@ -1,5 +1,5 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
-import { INK, type Skin } from './Room'
+import { forwardRef, useEffect, useId, useImperativeHandle, useRef } from 'react'
+import { INK, type Skin } from './skins'
 
 /**
  * The monster, drawn from parts so every part moves on its own: it breathes, blinks, follows your finger with its
@@ -85,10 +85,21 @@ interface Particle {
   grav: number
 }
 
-export const LiveMonster = forwardRef<MonsterApi, { skin: Skin; need: number; enterFrom: number; onPoke: () => void }>(function LiveMonster(
+export const LiveMonster = forwardRef<
+  MonsterApi,
+  {
+    skin: Skin
+    /** The number on its belly; 0 shows a heart, left out shows a plain belly. */
+    need?: number
+    /** How far right (in its own units) it starts and hops in from; 0 stands still. */
+    enterFrom: number
+    onPoke: () => void
+  }
+>(function LiveMonster(
   { skin, need, enterFrom, onPoke },
   api,
 ) {
+  const uid = useId().replace(/:/g, '')
   const root = useRef<SVGGElement>(null)
   const body = useRef<SVGGElement>(null)
   const face = useRef<SVGGElement>(null)
@@ -432,7 +443,7 @@ export const LiveMonster = forwardRef<MonsterApi, { skin: Skin; need: number; en
           <g ref={belly}>
             <ellipse cx="0" cy="-66" rx="58" ry="54" fill={skin.belly} />
             <ellipse cx="-8" cy="-74" rx="44" ry="40" fill={skin.bellyLight} opacity="0.7" />
-            {need === 0 ? (
+            {need === undefined ? null : need === 0 ? (
               <path className="fml-pop" d="M0 -48 C-34 -74 -22 -100 0 -84 C22 -100 34 -74 0 -48Z" fill="#f08aa6" />
             ) : (
               <text key={need} className="fml-need fml-pop" x="0" y="-42" textAnchor="middle">
@@ -447,7 +458,7 @@ export const LiveMonster = forwardRef<MonsterApi, { skin: Skin; need: number; en
             <g ref={(el) => void (faces.current.open = el)}>
               {EYES.map((x, i) => (
                 <g key={x}>
-                  <clipPath id={`fml-eye-${i}`}>
+                  <clipPath id={`${uid}-eye-${i}`}>
                     <circle cx={x} cy={EYE_Y} r={EYE_R} />
                   </clipPath>
                   <circle cx={x} cy={EYE_Y} r={EYE_R} fill="#fff" />
@@ -456,7 +467,7 @@ export const LiveMonster = forwardRef<MonsterApi, { skin: Skin; need: number; en
                     <circle cx={x - 5} cy={EYE_Y - 7} r={EYE_R * 0.28} fill="#fff" />
                     <circle cx={x + 9} cy={EYE_Y + 9} r={EYE_R * 0.12} fill="#fff" />
                   </g>
-                  <g clipPath={`url(#fml-eye-${i})`}>
+                  <g clipPath={`url(#${uid}-eye-${i})`}>
                     <g transform={`translate(0 ${EYE_Y - EYE_R})`}>
                       <rect ref={(el) => void (lids.current[i] = el)} x={x - EYE_R - 2} y="0" width={EYE_R * 2 + 4} height={EYE_R * 2 + 2} fill={skin.body} />
                     </g>
@@ -475,11 +486,11 @@ export const LiveMonster = forwardRef<MonsterApi, { skin: Skin; need: number; en
               <path d="M-54 -176 l22 12 l-22 12 M54 -176 l-22 12 l22 12" {...line(6)} />
               <path d="M-12 -104 q12 34 24 0Z" fill="#f08aa6" stroke={INK} strokeWidth="3" />
             </g>
-            <clipPath id="fml-mouth">
+            <clipPath id={`${uid}-mouth`}>
               <path ref={mouthClip} d={mouthPath(0)} />
             </clipPath>
             <path ref={mouth} d={mouthPath(0)} fill={INK} />
-            <g clipPath="url(#fml-mouth)">
+            <g clipPath={`url(#${uid}-mouth)`}>
               <ellipse ref={tongue} cx="0" cy="-104" rx="17" ry="10" fill="#f08aa6" />
             </g>
             <path ref={fang} d="M-13.5 -118.5 l7.5 11 l7.5 -11Z" fill="#fff" />

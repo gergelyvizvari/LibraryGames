@@ -6,10 +6,10 @@ import { SceneTray, StagePips } from '../../kit/scene'
 import { sound, vibrate } from '../../kit/sound'
 import type { GameProps } from '../../kit/types'
 import { sceneLayout } from './layout'
-import { LiveMonster, type MonsterApi } from './LiveMonster'
+import { LiveMonster, type MonsterApi } from '../../kit/monster/LiveMonster'
 import { STAGE, canFinish, makeMonster, pointsFor } from './logic'
 import { Cookie, Room, skins } from './Room'
-import { speak, stopSpeaking } from './voice'
+import { speak, stopSpeaking } from '../../kit/voice'
 
 type Point = { x: number; y: number }
 
