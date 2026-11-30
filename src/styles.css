@@ -1983,3 +1983,12 @@ button.wm-pill:active, .wm-arrow:active, .scene-back:active { transform: transla
 @keyframes petShrink { to { transform: scale(0.2); opacity: 0; } }
 @keyframes petGlow { from { opacity: 0.7; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pet-gift, .pet-pop, .pet-cloud, .pet-glow { animation: none; } .pet-spot { transition: none; } }
+.scene-pet { display: flex; align-items: center; gap: 10px; margin: 10px auto auto; padding: 6px 18px 6px 6px; border-radius: 999px; background: var(--story-paper); color: var(--story-ink); text-align: left; box-shadow: 0 4px 10px rgba(20, 15, 50, 0.35); pointer-events: auto; animation: popIn 0.4s 0.5s backwards; }
+.scene-pet:active { transform: translateY(2px); }
+.scene-pet-face { flex: none; width: 52px; height: 52px; }
+.scene-pet-gift .scene-pet-face { animation: petWobble 2.4s ease-in-out infinite; }
+.scene-pet-text { display: grid; font-weight: 700; font-size: 1.05rem; line-height: 1.15; }
+.scene-pet-go { font-size: 0.9rem; color: #7c5ce0; }
+.book-pet { text-decoration: none; }
+.book-pet + .book-daily { margin-top: 12px; }
+.book-pet .wm-daily-go { background: #f2c14e; }

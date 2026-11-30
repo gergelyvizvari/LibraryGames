@@ -16,6 +16,8 @@ import { TeaCup } from './TeaCup'
 import { StickerIcon } from './StickerIcon'
 import { Tools } from './Tools'
 import { Emoji } from '../kit/stickers'
+import { PetBadge } from '../kit/monster/PetBadge'
+import { loadPet } from '../kit/pet'
 
 // A strip of the painted map behind each region's name.
 const bands = import.meta.glob<string>('./map/bands/*.webp', { eager: true, import: 'default' })
@@ -84,6 +86,7 @@ export function Home({
   onStickers: () => void
 }) {
   const t = useT()
+  const [pet] = useState(loadPet)
   const locale = useLocale()
   const [progress, setProgress] = useState(loadProgress)
   const daily = dailyGame()
@@ -272,6 +275,16 @@ export function Home({
           </section>
         ) : (
         <>
+        {!place && (
+        <a className="book-daily book-pet" href="#/pet">
+          <PetBadge skin={pet?.skin ?? 0} className="wm-daily-icon" />
+          <span className="wm-daily-text">
+            <b>{pet ? pet.name : t('pet.home')}</b>
+            <small>{pet ? (pet.fresh?.length ? t('pet.giftOpen') : t('pet.home')) : t('pet.adopt')}</small>
+          </span>
+          <span className="wm-daily-go">▶</span>
+        </a>
+        )}
         {!place && (
         <button className="book-daily" onClick={() => onPlay(daily.meta.id, true)}>
           <span className="wm-daily-icon">

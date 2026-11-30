@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as Reac
 import { useLocale, useT, type AppKey } from '../../i18n'
 import { LiveMonster, type MonsterApi } from '../../kit/monster/LiveMonster'
 import { skins } from '../../kit/monster/skins'
-import { adoptPet, givePresent, loadPet, nextGrowth, petScale, placePresent, type Pet, type Present } from '../../kit/pet'
+import { adoptPet, givePresent, loadPet, markShown, nextGrowth, petScale, sizeOf, placePresent, type Pet, type Present } from '../../kit/pet'
 import { sound } from '../../kit/sound'
 import { speak, stopSpeaking } from '../../kit/voice'
 import { FURNITURE } from './furniture'
@@ -72,7 +72,12 @@ export function PetHome({ onHome, onPlay }: { onHome: () => void; onPlay: () => 
   useEffect(() => {
     const id = window.setTimeout(() => {
       if (step === 'pick') talk(t('pet.choose'), true)
-      else if (pet?.fresh?.length) talk(t('pet.giftOpen'), true)
+      else if (pet && sizeOf(pet.stars) > (pet.shown ?? 0)) {
+        // It grew while the child was out playing: a little celebration first.
+        markShown()
+        talk(t('pet.grew'))
+        api.current?.happy()
+      } else if (pet?.fresh?.length) talk(t('pet.giftOpen'), true)
       else talk(t('pet.welcome2'))
     }, 500)
     return () => {

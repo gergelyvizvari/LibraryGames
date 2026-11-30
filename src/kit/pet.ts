@@ -16,6 +16,8 @@ export interface Pet {
   placed: Record<string, { x: number; y: number }>
   /** Presents not looked at yet: they wait in the box with a ribbon. */
   fresh?: string[]
+  /** The size the child last saw it at home, so the room can celebrate when it has grown since. */
+  shown?: number
 }
 
 const KEY = 'lg.pet.v1'
@@ -91,6 +93,30 @@ export function givePresent(): Present | null {
   pet.fresh = [...(pet.fresh ?? []), next]
   save(pet)
   return next
+}
+
+/** A present comes home with every this many stars. */
+export const PRESENT_EVERY = 4
+
+/**
+ * A finished stage in any game: the monster gets its stars, and a present whenever the stars pass the next
+ * multiple of PRESENT_EVERY. Null when the child has no monster yet.
+ */
+export function rewardStage(n: number) {
+  const before = loadPet()
+  if (!before) return null
+  const crossed = Math.floor((before.stars + n) / PRESENT_EVERY) > Math.floor(before.stars / PRESENT_EVERY)
+  const got = giveStars(n)
+  const present = crossed ? givePresent() : null
+  return { pet: loadPet() ?? got!.pet, grew: !!got?.grew, present, stars: n }
+}
+
+/** Remembers the size the child has now seen at home. */
+export function markShown() {
+  const pet = loadPet()
+  if (!pet) return
+  pet.shown = sizeOf(pet.stars)
+  save(pet)
 }
 
 export function placePresent(id: string, at: { x: number; y: number }) {
