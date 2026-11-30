@@ -1,8 +1,9 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { useT } from '../i18n'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useLocale, useT } from '../i18n'
 import { useSize } from './hooks'
 import { StagePips } from './scene'
 import type { Stage } from './SceneShell'
+import { speak, stopSpeaking, voiceClip } from './voice'
 
 /**
  * A painted scene: one picture-book painting as the whole background, with the game's characters and things
@@ -153,6 +154,7 @@ export function PaintedScene<Id extends string>({
   const top = taskBottom ? taskBottom + GAP : taskRoom(size.h)
   const bottom = tray ? Math.max(trayHeight, trayTall ? trayTall + GAP : 0) : 0
   const fit = fitPainting(size.w, size.h, world, focus, bottom, top, play)
+  const readOut = useReadOut(taskRef)
   return (
     <div ref={ref} className={`scene ps ps-${id} ${className}`} style={{ background: ground }}>
       <Backdrop painting={painting} world={world} fit={fit} w={size.w} h={size.h} />
@@ -164,7 +166,7 @@ export function PaintedScene<Id extends string>({
         {children(id)}
       </div>
       <StagePips done={stage.done} total={stage.total} label={t('scene.progress', { n: stage.done, total: stage.total })} />
-      <p ref={taskRef} className="ps-task" role="status" aria-live="polite">
+      <p ref={taskRef} className={`ps-task${readOut.voiced ? ' ps-voiced' : ''}`} role="status" aria-live="polite" onClick={readOut.again}>
         {say}
       </p>
       {tray && (
@@ -174,6 +176,31 @@ export function PaintedScene<Id extends string>({
       )}
     </div>
   )
+}
+
+/**
+ * Reads the task strip out loud whenever its words change, in the recorded voice. Only lines that were recorded are
+ * said (the browser's own voice sounds harsh to children), so a new line simply stays quiet until it is recorded.
+ * Tapping the strip says it again. Leaving the game stops the voice.
+ */
+function useReadOut(ref: { current: HTMLElement | null }) {
+  const locale = useLocale()
+  const said = useRef('')
+  const [voiced, setVoiced] = useState(false)
+  useEffect(() => {
+    const text = ref.current?.textContent?.trim() ?? ''
+    if (text === said.current) return
+    said.current = text
+    const has = !!text && !!voiceClip(text, locale)
+    setVoiced(has)
+    if (has) speak(text, locale)
+  })
+  useEffect(() => () => stopSpeaking(), [])
+  const again = () => {
+    const text = said.current
+    if (text && voiceClip(text, locale)) speak(text, locale, true)
+  }
+  return { voiced, again }
 }
 
 /** The edges of the screen the painting does not reach, as -1 (before it), 0 or 1 (after it) on each axis. */

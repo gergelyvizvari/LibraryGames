@@ -1892,6 +1892,7 @@ button.wm-pill:active, .wm-arrow:active, .scene-back:active { transform: transla
 /* The task of a painted scene: one line on a paper strip under the progress pips, always in the same place. */
 .ps-task { position: absolute; z-index: 3; top: calc(64px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: max-content; max-width: min(560px, 100% - 24px); margin: 0; padding: 8px 20px; border-radius: 16px; background: var(--story-paper); box-shadow: 0 3px 6px rgba(20, 15, 50, 0.3); font-weight: 700; font-size: 1.15rem; line-height: 1.2; text-align: center; text-wrap: balance; pointer-events: none; animation: popIn 0.25s; }
 .scene-frame:has(.scene-end) .ps-task { visibility: hidden; }
+.ps-task.ps-voiced { pointer-events: auto; cursor: pointer; }
 @media (max-height: 499px) {
   .scene-frame:has(.ps) .scene-pips { left: auto; right: calc(64px + env(safe-area-inset-right)); transform: none; }
   .ps-task { top: calc(14px + env(safe-area-inset-top)); left: calc(64px + env(safe-area-inset-left)); transform: none; max-width: min(520px, 100% - 360px); padding: 6px 16px; font-size: 1rem; }
