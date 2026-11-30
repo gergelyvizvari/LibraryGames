@@ -158,7 +158,7 @@ export function PaintedScene<Id extends string>({
       <Backdrop painting={painting} world={world} fit={fit} w={size.w} h={size.h} />
       <div
         className="ps-world"
-        style={{ width: world.w, height: world.h, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.s})` }}
+        style={{ width: world.w, height: world.h, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.s})`, '--ps-s': fit.s } as CSSProperties}
       >
         <img className="ps-painting" src={painting} alt="" draggable={false} style={featherStyle(fit, world, size.w, size.h)} />
         {children(id)}
@@ -255,5 +255,5 @@ function Backdrop({ painting, world, fit, w, h }: { painting: string; world: { w
 /** Places a game's play box (`.pb-box`) at `box` in world units, its content drawn `zoom` times bigger. A transform,
  * not CSS `zoom`, so container-query units inside (a map's `.map-stage`) measure the same in every browser. */
 export function pbBoxStyle(box: Box, zoom: number): CSSProperties {
-  return { left: box.x, top: box.y, width: box.w / zoom, height: box.h / zoom, transform: `scale(${zoom})`, transformOrigin: '0 0' }
+  return { left: box.x, top: box.y, width: box.w / zoom, height: box.h / zoom, transform: `scale(${zoom})`, transformOrigin: '0 0', '--pb-zoom': zoom } as CSSProperties
 }
