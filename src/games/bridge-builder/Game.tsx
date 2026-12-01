@@ -144,7 +144,7 @@ export default function BridgeBuilder({ level, seed, t, onFinish }: GameProps) {
   const ghost = tried && task.planks[tried.plank]
 
   return (
-    <PaintedScene views={VIEWS} say={say} stage={stage} className="bridge-builder">
+    <PaintedScene views={VIEWS} say={say} stage={stage} className="bridge-builder" glow={{ x: 50, y: 34 }}>
       {(view) => {
         const { k, bridge, meadow } = BOX[view]
         // The planks share the meadow's height: as roomy as it allows, never further apart than ROW.

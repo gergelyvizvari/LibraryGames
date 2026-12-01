@@ -104,7 +104,7 @@ export default function HowMany({ level, seed, t, onFinish }: GameProps) {
       views={VIEWS}
       say={phase === 'show' ? t('look') : phase === 'guess' ? t('howMany') : message}
       stage={stage}
-      className="how-many"
+      className="how-many" glow={{ x: 50, y: 34 }}
       trayHeight={100}
       tray={
         <div className="hm-options">

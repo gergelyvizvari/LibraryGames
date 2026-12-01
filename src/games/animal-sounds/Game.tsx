@@ -146,7 +146,7 @@ export default function AnimalSounds({ level, seed, t, onFinish }: GameProps) {
       views={VIEWS}
       say={<Emoji e={message} />}
       stage={stage}
-      className="animal-sounds"
+      className="animal-sounds" glow={{ x: 50, y: 34 }}
       trayHeight={110}
       tray={
         <div className="an-tray">

@@ -115,7 +115,7 @@ export default function StoryOrder({ level, seed, t, onFinish }: GameProps) {
   const say = done ? t('theEnd') : wrong !== null ? t('notYet') : t(askKey(round.placed, total))
   const face: Face = done ? 'happy' : wrong !== null ? 'sad' : blink ? 'blink' : 'idle'
   return (
-    <PaintedScene views={VIEWS} say={say} stage={stage} className="story-order">
+    <PaintedScene views={VIEWS} say={say} stage={stage} className="story-order" glow={{ x: 50, y: 34 }}>
       {(view) => {
         const at = SPOTS[view]
         return (

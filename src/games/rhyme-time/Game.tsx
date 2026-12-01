@@ -79,7 +79,7 @@ export default function RhymeTime({ level, seed, t, onFinish }: GameProps) {
   }
 
   return (
-    <PaintedScene views={VIEWS} say={message} stage={stage} className="rhyme-time">
+    <PaintedScene views={VIEWS} say={message} stage={stage} className="rhyme-time" glow={{ x: 50, y: 34 }}>
       {(view) => {
         const at = SPOTS[view]
         return (

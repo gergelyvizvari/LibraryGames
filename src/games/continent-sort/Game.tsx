@@ -180,7 +180,7 @@ export default function ContinentSort({ level, seed, t, onFinish }: GameProps) {
 
   return (
     <>
-    <PaintedScene views={VIEWS} say={q ? hint() : ' '} stage={{ done: Math.min(index + (solved ? 1 : 0), questions.length), total: questions.length, over: !q }} className="continent-sort">
+    <PaintedScene views={VIEWS} say={q ? hint() : ' '} stage={{ done: Math.min(index + (solved ? 1 : 0), questions.length), total: questions.length, over: !q }} className="continent-sort" glow={{ x: 50, y: 34 }}>
       {(view) => {
         const at = SPOTS[view]
         return (

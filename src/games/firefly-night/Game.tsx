@@ -113,7 +113,7 @@ export default function FireflyNight({ level, seed, t, onFinish }: GameProps) {
 
   const face: Face = stage.over || cheer > 0 ? 'happy' : asleep !== null ? 'sad' : blink ? 'blink' : 'idle'
   return (
-    <PaintedScene views={VIEWS} say={say} stage={stage} className="firefly-night">
+    <PaintedScene views={VIEWS} say={say} stage={stage} className="firefly-night" glow={{ x: 50, y: 34 }}>
       {(view) => {
         const at = SPOTS[view]
         const jarW = (at.jar.h * 183) / 252

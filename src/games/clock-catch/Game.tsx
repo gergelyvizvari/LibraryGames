@@ -113,7 +113,7 @@ export default function ClockCatch({ level, seed, t, onFinish }: GameProps) {
       views={VIEWS}
       say={message || (flip ? t('findClock', { time: label(q.answer) }) : t('whatTime'))}
       stage={stage}
-      className="clock-catch"
+      className="clock-catch" glow={{ x: 50, y: 34 }}
       trayHeight={flip ? 130 : 110}
       tray={
         <div ref={ref} className={flip ? 'cc-clocks' : `cc-options cc-options-${q.options.length}`}>

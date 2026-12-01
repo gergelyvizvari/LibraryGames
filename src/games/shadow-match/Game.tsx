@@ -87,7 +87,7 @@ export default function ShadowMatch({ level, seed, t, onFinish }: GameProps) {
   const say = solved ? t('yes') : wrong ? t('no') : turned ? t('turned') : t('say')
   const face: Face = solved ? 'happy' : wrong ? 'sad' : blink ? 'blink' : 'idle'
   return (
-    <PaintedScene views={VIEWS} say={say} stage={stage} className="shadow-match">
+    <PaintedScene views={VIEWS} say={say} stage={stage} className="shadow-match" glow={{ x: 50, y: 34 }}>
       {(view) => {
         const at = SPOTS[view]
         const n = task.choices.length

@@ -94,7 +94,7 @@ export default function PairRush({ level, seed, t, onFinish }: GameProps) {
   const rows = Math.ceil(cards.length / cols)
   const face: Face = mood ?? (blink ? 'blink' : 'idle')
   return (
-    <PaintedScene views={VIEWS} say={t('say')} stage={stage} className="pair-rush">
+    <PaintedScene views={VIEWS} say={t('say')} stage={stage} className="pair-rush" glow={{ x: 50, y: 34 }}>
       {(view) => {
         const at = SPOTS[view]
         // As big as the box allows, cards 3 : 4, with a gap of a tenth of a card.
