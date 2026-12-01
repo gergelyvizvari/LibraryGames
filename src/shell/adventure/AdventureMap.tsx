@@ -288,7 +288,11 @@ export function AdventureMap({
 
   const openLocation = useCallback((loc: LocationId, autoSelect?: boolean) => {
     sound.tap()
+    // The place already on screen: nothing changes, the chosen activity and any reward stay as they are.
+    if (loc === view && autoSelect === undefined) return
     stopSpeaking()
+    // A reward belongs to the place where it was earned: moving on retires it, so it never shows elsewhere.
+    if (litActivity && litActivity.location !== loc) setRewardDismissed(true)
     setViewRaw(loc)
     // In quest mode (or when explicitly requested), auto-select the next incomplete activity
     const shouldAutoSelect = autoSelect ?? mode === 'quest'
@@ -296,7 +300,7 @@ export function AdventureMap({
     const act = nextAct?.game ?? null
     setSelectedActivityRaw(act)
     persistNav(nav.current.mode, loc, act)
-  }, [mode, chapter, persistNav])
+  }, [mode, chapter, persistNav, view, litActivity])
 
   const backToWorld = useCallback(() => {
     sound.tap()
@@ -454,6 +458,8 @@ export function AdventureMap({
             }
           }}
           screen={screen}
+          onPlace={(loc) => openLocation(loc)}
+          onAllGames={() => setChooserOpen(true)}
         />
       )}
 
@@ -523,23 +529,7 @@ export function AdventureMap({
 
       {/* Navigation strip: compact 5-place strip above the note on world view */}
       {view === 'world' && !finale && (
-        <nav className="adv-nav-strip" aria-label={t('adventure.allActivities')}>
-          {LOCATIONS.map((loc) => {
-            const prog = locationProgress(chapter, loc.id)
-            const complete = locationComplete(chapter, loc.id)
-            return (
-              <button
-                key={loc.id}
-                className={`adv-nav-btn${complete ? ' complete' : ''}${loc.id === sugLoc && !all ? ' suggested' : ''}`}
-                onClick={() => openLocation(loc.id)}
-                aria-label={`${t(locKey(loc.id))} (${t('adventure.prepCount', { n: prog })})`}
-              >
-                <span className="adv-nav-disc"><LocationPicto loc={loc.id} /></span>
-                <span className="adv-nav-pips" aria-hidden>{[0, 1, 2, 3].map((i) => <ProgressPip key={i} on={i < prog} />)}</span>
-              </button>
-            )
-          })}
-        </nav>
+        <PlaceStrip chapter={chapter} t={t} current={null} suggested={all ? null : sugLoc} onPick={(loc) => openLocation(loc)} />
       )}
 
       {/* All-games chooser: grouped by location */}
@@ -574,6 +564,47 @@ export function AdventureMap({
   )
 }
 
+// --- The five places: on the world view and inside every visit, to go straight from one place to another ---
+
+function PlaceStrip({
+  chapter,
+  t,
+  current,
+  suggested,
+  onPick,
+  inline = false,
+}: {
+  chapter: Chapter
+  t: ReturnType<typeof useT>
+  current: LocationId | null
+  suggested: LocationId | null
+  onPick: (loc: LocationId) => void
+  inline?: boolean
+}) {
+  return (
+    <nav className={`adv-nav-strip${inline ? ' adv-nav-inline' : ''}`} aria-label={t('adventure.allActivities')}>
+      {LOCATIONS.map((loc) => {
+        const prog = locationProgress(chapter, loc.id)
+        const complete = locationComplete(chapter, loc.id)
+        const here = loc.id === current
+        return (
+          <button
+            key={loc.id}
+            className={`adv-nav-btn${complete ? ' complete' : ''}${loc.id === suggested ? ' suggested' : ''}${here ? ' current' : ''}`}
+            onClick={() => onPick(loc.id)}
+            aria-current={here ? 'location' : undefined}
+            aria-label={`${t(locKey(loc.id))} (${t('adventure.prepCount', { n: prog })})`}
+            title={t(locKey(loc.id))}
+          >
+            <span className="adv-nav-disc"><LocationPicto loc={loc.id} /></span>
+            <span className="adv-nav-pips" aria-hidden>{[0, 1, 2, 3].map((i) => <ProgressPip key={i} on={i < prog} />)}</span>
+          </button>
+        )
+      })}
+    </nav>
+  )
+}
+
 // --- Location visit: a painted close-up with activity prop hotspots ---
 
 function LocationVisit({
@@ -589,6 +620,8 @@ function LocationVisit({
   showReward,
   onDismissReward,
   screen,
+  onPlace,
+  onAllGames,
 }: {
   location: LocationId
   chapter: Chapter
@@ -602,6 +635,8 @@ function LocationVisit({
   showReward: boolean
   onDismissReward: () => void
   screen: { w: number; h: number }
+  onPlace: (loc: LocationId) => void
+  onAllGames: () => void
 }) {
   const activities = activitiesAt(location)
   const prog = locationProgress(chapter, location)
@@ -610,12 +645,34 @@ function LocationVisit({
   const locName = t(locKey(location))
   const bgImage = LOCATION_IMAGES[location]
   const litActivity = lit ? activities.find((a) => a.game === lit) : undefined
+  // Only a reward earned HERE holds back this place's request; one from another place never does.
+  const rewardHere = showReward && !!litActivity
 
   // If a selected activity exists, show its request parchment
   const selAct = selectedActivity ? activities.find((a) => a.game === selectedActivity) : null
 
+  // The parchments sit just above the bottom bar, whose height changes with the screen and the language.
+  const visitRef = useRef<HTMLDivElement>(null)
+  const barRef = useRef<HTMLDivElement>(null)
+  const [barH, setBarH] = useState(0)
+  useLayoutEffect(() => {
+    const bar = barRef.current
+    const box = visitRef.current
+    if (!bar || !box) return
+    const set = () => {
+      const h = Math.round(bar.getBoundingClientRect().height)
+      box.style.setProperty('--bar-h', `${h}px`)
+      setBarH(h)
+    }
+    set()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(set)
+    ro.observe(bar)
+    return () => ro.disconnect()
+  }, [])
+
   // --- Bounded 4:3 painting stage so markers align with the actual painting ---
-  const stage = fitVisit(screen.w, screen.h, TOP)
+  const stage = fitVisit(screen.w, screen.h, TOP, barH)
 
   // --- Fox walks between ground-contact positions on the close-up painting ---
   const sceneDefault = SCENE_FOX_DEFAULT[location]
@@ -671,7 +728,7 @@ function LocationVisit({
   }, [selectedActivity])
 
   return (
-    <div className="adv-visit" role="region" aria-label={locName}>
+    <div className="adv-visit" role="region" aria-label={locName} ref={visitRef}>
       {/* Blurred backdrop fills the dark area around the painting on portrait screens */}
       <img className="adv-visit-blur" src={bgImage} alt="" draggable={false} />
 
@@ -753,7 +810,7 @@ function LocationVisit({
       </div>
 
       {/* Reward toast for newly completed activity */}
-      {showReward && litActivity && (
+      {rewardHere && litActivity && (
         <div className="adv-reward" role="alert">
           <p className="adv-reward-text">{t(rewardKey(litActivity))}</p>
           <button className="adv-reward-ok" onClick={onDismissReward}>
@@ -763,7 +820,7 @@ function LocationVisit({
       )}
 
       {/* Activity request parchment (when a prop is selected) */}
-      {selAct && !showReward && (
+      {selAct && !rewardHere && (
         <div className="adv-request" role="status">
           <p className="adv-request-line">{t(lineKey(selAct))}</p>
           <div className="adv-request-actions">
@@ -780,8 +837,18 @@ function LocationVisit({
         </div>
       )}
 
-      {/* Bottom bar: location name, progress, secondary activity list */}
-      <div className="adv-visit-bar">
+      {/* Bottom bar: the five places (go straight to another one), all games, then this place's activities */}
+      <div className="adv-visit-bar" ref={barRef}>
+        <div className="adv-visit-places">
+          <PlaceStrip chapter={chapter} t={t} current={location} suggested={null} onPick={onPlace} inline />
+          <button className="adv-visit-all" onClick={() => { sound.tap(); onAllGames() }} aria-label={t('adventure.allGames')} title={t('adventure.allGames')}>
+            <svg viewBox="0 0 24 24" aria-hidden focusable="false">
+              <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" />
+              <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" />
+            </svg>
+            <span className="adv-visit-all-label">{t('adventure.allGames')}</span>
+          </button>
+        </div>
         <div className="adv-visit-head">
           <span className="adv-location-icon"><LocationPicto loc={location} /></span>
           <h2 className="adv-location-name">{locName}</h2>

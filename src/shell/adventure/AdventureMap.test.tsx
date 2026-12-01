@@ -274,3 +274,69 @@ describe('isolated review storage: no real localStorage writes', () => {
     }
   })
 })
+
+describe('going straight from one place to another', () => {
+  const nav = (storage: ReturnType<typeof memStorage>) => JSON.parse([...storage._store.entries()].find(([k]) => k.includes('nav'))?.[1] ?? '{}')
+
+  it('every visit shows the five places and All games; A → B needs no Back, keeps the mode and shows B', () => {
+    const { storage } = setup({ completed: [], finaleSeen: false }, { mode: 'quest', location: 'village', activity: 'hedgehog-post' })
+    expect(document.querySelectorAll('.adv-visit .adv-nav-btn')).toHaveLength(5)
+    expect(document.querySelector('.adv-visit .adv-nav-btn[aria-current="location"]')).toBeTruthy()
+    expect(document.querySelector('.adv-visit-all')).toBeTruthy()
+    const village = document.querySelector('.adv-visit')!.getAttribute('aria-label')!
+    // The places are in order: village, market, meadow, river, hill.
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('.adv-visit .adv-nav-btn')]
+    fireEvent.click(buttons[1])
+    const now = document.querySelector('.adv-visit')!.getAttribute('aria-label')
+    expect(now).not.toBe(village)
+    expect(buttons.length).toBe(5)
+    expect(document.querySelectorAll('.adv-visit .adv-nav-btn')[1].getAttribute('aria-current')).toBe('location')
+    // Quest mode is kept, so the market's next activity is chosen, and saved.
+    expect(nav(storage).mode).toBe('quest')
+    expect(nav(storage).location).toBe('market')
+    const first = ACTIVITIES.find((a) => a.location === 'market')!.game
+    expect(nav(storage).activity).toBe(first)
+    expect(document.querySelector('.adv-request')).toBeTruthy()
+  })
+
+  it('in free play the new place opens with nothing chosen', () => {
+    const { storage } = setup({ completed: [], finaleSeen: false }, { mode: 'explore', location: 'village', activity: null })
+    fireEvent.click(document.querySelectorAll('.adv-visit .adv-nav-btn')[2])
+    expect(nav(storage)).toMatchObject({ mode: 'explore', location: 'meadow', activity: null })
+    expect(document.querySelector('.adv-request')).toBeNull()
+  })
+
+  it('tapping the current place keeps the chosen activity', () => {
+    const { storage } = setup({ completed: [], finaleSeen: false }, { mode: 'explore', location: 'village', activity: 'story-order' })
+    fireEvent.click(document.querySelector('.adv-visit .adv-nav-btn[aria-current="location"]')!)
+    expect(nav(storage).activity).toBe('story-order')
+    expect(document.querySelector('.adv-prop-selected')?.getAttribute('title')).toBe('Story Order')
+  })
+
+  it("a reward earned at the market never shows on the hill, nor holds back the hill's request", () => {
+    const storage = memStorage()
+    _resetForTest()
+    _setStorageForReview(storage)
+    saveChapter({ completed: ['acorn-shop', 'color-sort'], finaleSeen: false })
+    saveNav({ mode: 'quest', location: 'market', activity: 'how-many' })
+    recordMission('how-many')
+    render(
+      <LocaleContext.Provider value="en">
+        <AdventureMap onPlay={() => {}} onBook={() => {}} onLocale={() => {}} />
+      </LocaleContext.Provider>,
+    )
+    expect(document.querySelector('.adv-reward')).toBeTruthy()
+    fireEvent.click(document.querySelectorAll('.adv-visit .adv-nav-btn')[4])
+    expect(document.querySelector('.adv-reward')).toBeNull()
+    expect(document.querySelector('.adv-request')).toBeTruthy()
+    // Back at the market, the retired reward does not come again.
+    fireEvent.click(document.querySelectorAll('.adv-visit .adv-nav-btn')[1])
+    expect(document.querySelector('.adv-reward')).toBeNull()
+  })
+
+  it('All games opens the chooser from inside a visit', () => {
+    setup({ completed: [], finaleSeen: false }, { mode: 'quest', location: 'river', activity: null })
+    fireEvent.click(document.querySelector('.adv-visit-all')!)
+    expect(screen.getByRole('dialog')).toBeTruthy()
+  })
+})

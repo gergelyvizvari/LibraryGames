@@ -60,10 +60,16 @@ export interface VisitFit {
   y: number
 }
 
-/** Fits a 4:3 location painting inside the available screen space below the top bar. */
-export function fitVisit(sw: number, sh: number, topBar = 70): VisitFit {
+/** How far down the painting its lowest activity marker reaches (in parts of its height, marker disc included). */
+const LOWEST_MARKER = 0.79
+
+/**
+ * Fits a 4:3 location painting inside the available screen space below the top bar. The bottom bar (`bottomBar`
+ * pixels) may cover the painting's lower edge, but never an activity marker: the painting shrinks when it would.
+ */
+export function fitVisit(sw: number, sh: number, topBar = 70, bottomBar = 0): VisitFit {
   const aw = sw
-  const ah = Math.max(100, sh - topBar)
+  const ah = Math.max(100, Math.min(sh - topBar, bottomBar > 0 ? (sh - bottomBar - topBar) / LOWEST_MARKER : Infinity))
   const ratio = ART.w / ART.h
   let pw: number, ph: number
   if (aw / ah > ratio) {
