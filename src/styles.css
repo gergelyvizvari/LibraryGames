@@ -2070,6 +2070,12 @@ button.wm-pill:active, .wm-arrow:active, .scene-back:active { transform: transla
 .adv-visit { position: absolute; inset: 0; z-index: 4; overflow: hidden; background: #1a0e1a; animation: fadeIn 0.3s both; }
 .adv-visit-blur { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; object-position: center 40%; filter: blur(24px) brightness(0.45); pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .adv-visit-stage { position: absolute; z-index: 1; }
+/* Upright phones: the painting slides sideways inside its own strip (a swipe; the activity buttons scroll it too). */
+.adv-visit-pan { position: absolute; z-index: 1; left: 0; right: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.adv-visit-pan::-webkit-scrollbar { display: none; }
+.adv-visit-pan .adv-visit-stage { position: relative; }
+/* The chosen activity sits low in the painting: its card moves up into the sky, so the activity stays in sight. */
+.adv-visit .adv-request.adv-request-top { bottom: auto; top: calc(78px + env(safe-area-inset-top)); }
 .adv-visit-bg { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 
 /* Earned decoration overlays on location close-ups */
@@ -2224,6 +2230,9 @@ button.wm-pill:active, .wm-arrow:active, .scene-back:active { transform: transla
 .adv-request-actions { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .adv-request-actions .adv-request-play { flex: 0 1 auto; min-width: 160px; }
 @media (max-width: 430px) {
+  /* One row of activity chips that slides sideways, so the painting keeps more of the screen. */
+  .adv-visit-activities { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px 2px; }
+  .adv-visit-activities::-webkit-scrollbar { display: none; }
   .adv-visit-places { gap: 4px; }
   .adv-nav-inline .adv-nav-btn { min-width: 46px; padding: 3px 2px; }
   .adv-visit-all { padding: 0; width: 48px; }

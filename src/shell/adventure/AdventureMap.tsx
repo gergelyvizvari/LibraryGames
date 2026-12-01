@@ -37,7 +37,7 @@ import {
   type LocationId,
   type NavMode,
 } from './chapter'
-import { ART, fitForest, fitVisit } from './fit'
+import { ART, fitForest, fitVisitUpright, fitVisit } from './fit'
 import { ForestLights } from './ForestLights'
 import { FoxGuide } from './FoxGuide'
 import { CheckMark, LocationPicto, ProgressPip } from './pictograms'
@@ -672,7 +672,23 @@ function LocationVisit({
   }, [])
 
   // --- Bounded 4:3 painting stage so markers align with the actual painting ---
-  const stage = fitVisit(screen.w, screen.h, TOP, barH)
+  // An upright phone shows the painting at the full height between the top bar and the bottom bar, wider than the
+  // screen: it slides sideways, and follows the chosen activity, so no space is left empty and nothing is too small.
+  const upright = screen.h > screen.w * 1.05
+  const stage = upright ? fitVisitUpright(screen.w, screen.h, TOP, barH) : fitVisit(screen.w, screen.h, TOP, barH)
+  const panRef = useRef<HTMLDivElement>(null)
+  const focusGame = selectedActivity ?? next?.game ?? null
+  useLayoutEffect(() => {
+    const pan = panRef.current
+    if (!pan || !upright) return
+    const anchor = focusGame ? ACTIVITY_ANCHORS[focusGame] : undefined
+    const x = anchor ? anchor.x / 100 : 0.5
+    const left = Math.max(0, Math.min(stage.w - screen.w, x * stage.w - screen.w / 2))
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+    if (typeof pan.scrollTo === 'function') pan.scrollTo({ left, behavior: reduced || !pan.dataset.ready ? 'auto' : 'smooth' })
+    else pan.scrollLeft = left
+    pan.dataset.ready = '1'
+  }, [upright, focusGame, stage.w, screen.w])
 
   // --- Fox walks between ground-contact positions on the close-up painting ---
   const sceneDefault = SCENE_FOX_DEFAULT[location]
@@ -733,7 +749,8 @@ function LocationVisit({
       <img className="adv-visit-blur" src={bgImage} alt="" draggable={false} />
 
       {/* Bounded 4:3 painting stage — image, markers, and fox share the same coordinate space */}
-      <div className="adv-visit-stage" style={{ width: stage.w, height: stage.h, left: stage.x, top: stage.y }}>
+      <div className={upright ? 'adv-visit-pan' : 'adv-visit-frame'} ref={panRef} style={upright ? { top: stage.y, height: stage.h } : undefined}>
+      <div className="adv-visit-stage" style={{ width: stage.w, height: stage.h, left: stage.x, top: upright ? 0 : stage.y }}>
         <img className="adv-visit-bg" src={bgImage} alt="" draggable={false} />
 
         {/* Earned activity decoration overlays (SVGs from Codex, 1448×1086 canvases) */}
@@ -808,6 +825,7 @@ function LocationVisit({
           label={t('adventure.foxSays', { line: selAct ? t(lineKey(selAct)) : next ? t(lineKey(next)) : t('adventure.locationDone') })}
         />
       </div>
+      </div>
 
       {/* Reward toast for newly completed activity */}
       {rewardHere && litActivity && (
@@ -821,7 +839,7 @@ function LocationVisit({
 
       {/* Activity request parchment (when a prop is selected) */}
       {selAct && !rewardHere && (
-        <div className="adv-request" role="status">
+        <div className={`adv-request${upright && (ACTIVITY_ANCHORS[selAct.game]?.y ?? 0) > 50 ? ' adv-request-top' : ''}`} role="status">
           <p className="adv-request-line">{t(lineKey(selAct))}</p>
           <div className="adv-request-actions">
             <button className="adv-listen adv-request-listen" onClick={() => { sound.tap(); stopSpeaking(); speak(t(lineKey(selAct)), locale) }} aria-label={t('adventure.listen')} title={t('adventure.listen')}>

@@ -79,3 +79,16 @@ export function fitVisit(sw: number, sh: number, topBar = 70, bottomBar = 0): Vi
   }
   return { w: pw, h: ph, x: (sw - pw) / 2, y: topBar }
 }
+
+/**
+ * Upright phones: the painting takes the full height between the top bar and the bottom bar (never shorter than 60%
+ * of the screen width's 4:3 height, so it stays readable before the bar is measured) and is as wide as that height
+ * asks. When it is wider than the screen it slides sideways; when narrower (a very tall bar) it is centred.
+ */
+export function fitVisitUpright(sw: number, sh: number, topBar = 70, bottomBar = 0): VisitFit {
+  const ratio = ART.w / ART.h
+  const room = sh - topBar - bottomBar
+  const h = Math.max(sw / ratio, room)
+  const w = h * ratio
+  return { w, h, x: w < sw ? (sw - w) / 2 : 0, y: topBar }
+}
