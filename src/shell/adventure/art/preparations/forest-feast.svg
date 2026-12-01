@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1448" height="1086" viewBox="0 0 1448 1086" fill="none">
+<defs>
+<linearGradient id="paper" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff2c7"/><stop offset=".48" stop-color="#edc77c"/><stop offset="1" stop-color="#ba7737"/></linearGradient>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78a18a"/><stop offset=".38" stop-color="#397c70"/><stop offset="1" stop-color="#1f4d4d"/></linearGradient>
+<linearGradient id="rose" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#edab87"/><stop offset=".5" stop-color="#c56a63"/><stop offset="1" stop-color="#874b4d"/></linearGradient>
+<radialGradient id="warm"><stop stop-color="#fff5c5" stop-opacity=".7"/><stop offset=".28" stop-color="#ffd889" stop-opacity=".34"/><stop offset="1" stop-color="#ffc96d" stop-opacity="0"/></radialGradient>
+<linearGradient id="wax" x2=".3" y2="1"><stop stop-color="#fff2c3"/><stop offset=".7" stop-color="#e2bf79"/><stop offset="1" stop-color="#ac6f38"/></linearGradient>
+<filter id="shade" x="-.5" y="-.5" width="2" height="2"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#493321" flood-opacity=".28"/></filter>
+</defs>
+<circle cx="354" cy="717" r="115" fill="url(#warm)"/><g transform="translate(310 708) scale(1)" filter="url(#shade)"><ellipse cy="4" rx="11" ry="4" fill="#98703f"/><path d="M-7 0V-31Q0-34 7-31V0Q0 4-7 0" fill="url(#wax)" stroke="#b58b51" stroke-width="1.2"/><path d="M0-35Q-9-43 0-54Q9-44 0-35" fill="#ffe8a3"/><path d="M0-39Q-3-43 0-48" stroke="#fffbe2" fill="none" stroke-width="2"/></g><g transform="translate(351 716) scale(0.7)" filter="url(#shade)"><ellipse cy="4" rx="11" ry="4" fill="#98703f"/><path d="M-7 0V-31Q0-34 7-31V0Q0 4-7 0" fill="url(#wax)" stroke="#b58b51" stroke-width="1.2"/><path d="M0-35Q-9-43 0-54Q9-44 0-35" fill="#ffe8a3"/><path d="M0-39Q-3-43 0-48" stroke="#fffbe2" fill="none" stroke-width="2"/></g><g transform="translate(384 704) scale(0.85)" filter="url(#shade)"><ellipse cy="4" rx="11" ry="4" fill="#98703f"/><path d="M-7 0V-31Q0-34 7-31V0Q0 4-7 0" fill="url(#wax)" stroke="#b58b51" stroke-width="1.2"/><path d="M0-35Q-9-43 0-54Q9-44 0-35" fill="#ffe8a3"/><path d="M0-39Q-3-43 0-48" stroke="#fffbe2" fill="none" stroke-width="2"/></g>
+</svg>

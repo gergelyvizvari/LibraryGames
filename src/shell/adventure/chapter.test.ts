@@ -1,68 +1,263 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { games } from '../../games/registry'
-import { CHAPTER_KEY, MISSIONS, clearJustLit, completeMission, finished, fresh, loadChapter, missionState, nextMission, parseChapter, peekJustLit, recordMission, saveChapter } from './chapter'
-import { ART, FOCUS, fitForest } from './fit'
+import {
+  ACTIVITIES,
+  ACTIVITY_ANCHORS,
+  CHAPTER_KEY,
+  LOCATIONS,
+  _resetForTest,
+  activitiesAt,
+  clearJustLit,
+  completeActivity,
+  finished,
+  foxRoute,
+  fresh,
+  isCompleted,
+  loadChapter,
+  loadNav,
+  locationComplete,
+  locationProgress,
+  nextAtLocation,
+  nextSuggested,
+  parseChapter,
+  peekJustLit,
+  recordMission,
+  saveChapter,
+  saveNav,
+  suggestedLocation,
+} from './chapter'
+import { ART, FOCUS, fitForest, fitVisit } from './fit'
 
 afterEach(() => {
   localStorage.clear()
-  clearJustLit()
+  _resetForTest()
 })
 
-describe('the Lantern Festival chapter', () => {
-  it('has six missions, each an existing scene game, in the approved order', () => {
-    expect(MISSIONS.map((m) => m.game)).toEqual(['hedgehog-post', 'acorn-shop', 'rainbow-mix', 'bridge-builder', 'forest-feast', 'firefly-night'])
-    MISSIONS.forEach((m) => expect(games.find((g) => g.meta.id === m.game)?.meta.scene, m.game).toBe(true))
+describe('the Lantern Festival adventure (twenty activities)', () => {
+  it('has twenty activities across five locations, each an existing registered game', () => {
+    expect(ACTIVITIES).toHaveLength(20)
+    const ids = ACTIVITIES.map((a) => a.game)
+    // No duplicates.
+    expect(new Set(ids).size).toBe(20)
+    // Every activity refers to a registered game.
+    for (const a of ACTIVITIES) {
+      expect(games.find((g) => g.meta.id === a.game), `missing game: ${a.game}`).toBeDefined()
+    }
   })
 
-  it('starts with only the post office open', () => {
+  it('assigns exactly four activities to each of five locations', () => {
+    expect(LOCATIONS).toHaveLength(5)
+    for (const loc of LOCATIONS) {
+      const acts = activitiesAt(loc.id)
+      expect(acts, loc.id).toHaveLength(4)
+      for (const a of acts) expect(a.location).toBe(loc.id)
+    }
+  })
+
+  it('follows the approved twenty-game catalogue order', () => {
+    expect(ACTIVITIES.map((a) => a.game)).toEqual([
+      'hedgehog-post', 'story-order', 'opposites', 'word-families',
+      'acorn-shop', 'color-sort', 'how-many', 'even-odd',
+      'rainbow-mix', 'busy-bees', 'balloon-pop', 'rhythm-copy',
+      'bridge-builder', 'lily-pads', 'shadow-match', 'maze-dash',
+      'forest-feast', 'animal-sounds', 'clock-catch', 'firefly-night',
+    ])
+  })
+
+  it('has activity anchors for all twenty activities', () => {
+    for (const a of ACTIVITIES) {
+      const anchor = ACTIVITY_ANCHORS[a.game]
+      expect(anchor, `missing anchor: ${a.game}`).toBeDefined()
+      expect(anchor.x).toBeGreaterThan(0)
+      expect(anchor.y).toBeGreaterThan(0)
+      expect(anchor.x).toBeLessThanOrEqual(100)
+      expect(anchor.y).toBeLessThanOrEqual(100)
+    }
+  })
+
+  it('has fox positions with perspective height for all locations', () => {
+    for (const loc of LOCATIONS) {
+      expect(loc.fox.h).toBeGreaterThan(0)
+      expect(loc.fox.h).toBeLessThanOrEqual(30)
+    }
+  })
+
+  it('starts fresh with nothing completed', () => {
     const c = fresh()
-    expect(nextMission(c)?.game).toBe('hedgehog-post')
-    expect(MISSIONS.map((m) => missionState(c, m.game))).toEqual(['next', 'later', 'later', 'later', 'later', 'later'])
+    expect(c.completed).toEqual([])
+    expect(c.finaleSeen).toBe(false)
+    expect(finished(c)).toBe(false)
+    expect(nextSuggested(c)?.game).toBe('hedgehog-post')
+    expect(suggestedLocation(c)).toBe('village')
   })
 
-  it('plays from the first mission to the finale, one leaf per mission', () => {
+  it('plays from the first to the last activity, one at a time', () => {
     let c = fresh()
-    MISSIONS.forEach((m, i) => {
+    for (const a of ACTIVITIES) {
       expect(finished(c)).toBe(false)
-      expect(nextMission(c)).toBe(m)
-      c = completeMission(c, m.game)
-      expect(c.done).toBe(i + 1)
-    })
+      c = completeActivity(c, a.game)
+      expect(isCompleted(c, a.game)).toBe(true)
+    }
     expect(finished(c)).toBe(true)
-    expect(nextMission(c)).toBeUndefined()
-    expect(MISSIONS.every((m) => missionState(c, m.game) === 'done')).toBe(true)
+    expect(c.completed).toHaveLength(20)
+    expect(nextSuggested(c)).toBeUndefined()
   })
 
-  it('never gives a second leaf for playing a finished mission again', () => {
-    let c = completeMission(completeMission(fresh(), 'hedgehog-post'), 'acorn-shop')
-    const again = completeMission(c, 'hedgehog-post')
+  it('never duplicates a completed activity', () => {
+    let c = completeActivity(fresh(), 'hedgehog-post')
+    expect(c.completed).toHaveLength(1)
+    c = completeActivity(c, 'hedgehog-post')
+    expect(c.completed).toHaveLength(1)
+    const again = completeActivity(c, 'hedgehog-post')
     expect(again).toBe(c)
-    expect(again.done).toBe(2)
-    c = completeMission(c, 'acorn-shop')
-    expect(c.done).toBe(2)
   })
 
-  it('a later mission (opened by its link) does not skip ahead', () => {
-    const c = completeMission(fresh(), 'firefly-night')
-    expect(c.done).toBe(0)
-    expect(completeMission(c, 'puppy-spots').done).toBe(0)
+  it('allows any activity to be completed in any order (free choice)', () => {
+    let c = fresh()
+    c = completeActivity(c, 'firefly-night')
+    expect(isCompleted(c, 'firefly-night')).toBe(true)
+    expect(nextSuggested(c)?.game).toBe('hedgehog-post')
+    c = completeActivity(c, 'acorn-shop')
+    expect(isCompleted(c, 'acorn-shop')).toBe(true)
+    expect(c.completed).toHaveLength(2)
   })
 
-  it('survives a reload, under its own versioned key', () => {
+  it('ignores games that are not part of the adventure', () => {
+    const c = completeActivity(fresh(), 'puppy-spots')
+    expect(c.completed).toHaveLength(0)
+    const c2 = completeActivity(fresh(), 'nonexistent-game')
+    expect(c2.completed).toHaveLength(0)
+  })
+
+  it('tracks location progress: 0 to 4', () => {
+    let c = fresh()
+    expect(locationProgress(c, 'village')).toBe(0)
+    expect(locationComplete(c, 'village')).toBe(false)
+    c = completeActivity(c, 'hedgehog-post')
+    expect(locationProgress(c, 'village')).toBe(1)
+    c = completeActivity(c, 'story-order')
+    c = completeActivity(c, 'opposites')
+    c = completeActivity(c, 'word-families')
+    expect(locationProgress(c, 'village')).toBe(4)
+    expect(locationComplete(c, 'village')).toBe(true)
+    expect(locationProgress(c, 'market')).toBe(0)
+  })
+
+  it('suggests the next activity within a location', () => {
+    let c = fresh()
+    expect(nextAtLocation(c, 'village')?.game).toBe('hedgehog-post')
+    c = completeActivity(c, 'hedgehog-post')
+    expect(nextAtLocation(c, 'village')?.game).toBe('story-order')
+    c = completeActivity(c, 'story-order')
+    c = completeActivity(c, 'opposites')
+    c = completeActivity(c, 'word-families')
+    expect(nextAtLocation(c, 'village')).toBeUndefined()
+  })
+})
+
+describe('fox travel waypoints', () => {
+  it('returns empty for same location', () => {
+    expect(foxRoute('village', 'village')).toEqual([])
+  })
+
+  it('routes from village to river through the bridge', () => {
+    const route = foxRoute('village', 'river')
+    expect(route.length).toBeGreaterThanOrEqual(3)
+    // All waypoints should have valid coordinates
+    for (const wp of route) {
+      expect(wp.x).toBeGreaterThan(0)
+      expect(wp.y).toBeGreaterThan(0)
+    }
+  })
+
+  it('routes market to meadow through shared junction without detouring through river', () => {
+    const route = foxRoute('market', 'meadow')
+    // Should NOT contain the river hub position (58.7, 47.9)
+    const hasRiverHub = route.some((wp) => wp.x === 58.7 && wp.y === 47.9)
+    expect(hasRiverHub).toBe(false)
+    expect(route.length).toBe(3) // market tail, junction, meadow tail
+  })
+
+  it('routes village to market through the river hub', () => {
+    const route = foxRoute('village', 'market')
+    // Should contain the river hub position since these branches don't share a prefix
+    const hasRiverHub = route.some((wp) => wp.x === 58.7 && wp.y === 47.9)
+    expect(hasRiverHub).toBe(true)
+    expect(route.length).toBe(10)
+  })
+
+  it('routes from river hub to hill with one waypoint', () => {
+    const route = foxRoute('river', 'hill')
+    expect(route.length).toBe(1)
+  })
+
+  it('produces the reverse route in reverse order', () => {
+    const ab = foxRoute('village', 'market')
+    const ba = foxRoute('market', 'village')
+    expect(ba).toEqual([...ab].reverse())
+  })
+})
+
+describe('persistence and migration', () => {
+  it('survives a reload under the versioned key (v2)', () => {
     recordMission('hedgehog-post')
     recordMission('acorn-shop')
-    expect(JSON.parse(localStorage.getItem(CHAPTER_KEY)!)).toEqual({ v: 1, done: 2, finaleSeen: false })
-    expect(loadChapter()).toEqual({ done: 2, finaleSeen: false })
+    const raw = JSON.parse(localStorage.getItem(CHAPTER_KEY)!)
+    expect(raw.v).toBe(2)
+    expect(raw.completed).toEqual(['hedgehog-post', 'acorn-shop'])
+    expect(raw.finaleSeen).toBe(false)
+    expect(loadChapter().completed).toEqual(['hedgehog-post', 'acorn-shop'])
   })
 
-  it('leaving a game early changes nothing: only a finished stage is recorded', () => {
-    // Leaving is simply never calling recordMission; the stored chapter is untouched.
-    saveChapter({ done: 1, finaleSeen: false })
-    expect(loadChapter().done).toBe(1)
+  it('migrates a v1 save (six sequential missions) to v2 set-based', () => {
+    const c = parseChapter(JSON.stringify({ v: 1, done: 3, finaleSeen: false }))
+    expect(c.completed).toEqual(['hedgehog-post', 'acorn-shop', 'rainbow-mix'])
+    expect(c.finaleSeen).toBe(false)
+    const full = parseChapter(JSON.stringify({ v: 1, done: 6, finaleSeen: true }))
+    expect(full.completed).toEqual(['hedgehog-post', 'acorn-shop', 'rainbow-mix', 'bridge-builder', 'forest-feast', 'firefly-night'])
+    expect(full.finaleSeen).toBe(false)
+  })
+
+  it('migrates v1 edge cases', () => {
+    expect(parseChapter(JSON.stringify({ v: 1, done: 0 }))).toEqual(fresh())
+    expect(parseChapter(JSON.stringify({ v: 1, done: 99 })).completed).toHaveLength(6)
+    expect(parseChapter(JSON.stringify({ v: 1, done: -1 }))).toEqual(fresh())
+  })
+
+  it.each([
+    ['nothing stored', null],
+    ['broken JSON', '{nope'],
+    ['unknown version', JSON.stringify({ v: 99, done: 3 })],
+    ['not an object', '42'],
+    ['null', 'null'],
+  ])('starts fresh from %s', (_, raw) => {
+    expect(parseChapter(raw)).toEqual(fresh())
+  })
+
+  it('filters out invalid game IDs from stored data', () => {
+    const c = parseChapter(JSON.stringify({ v: 2, completed: ['hedgehog-post', 'fake-game', 'acorn-shop', 123], finaleSeen: false }))
+    expect(c.completed).toEqual(['hedgehog-post', 'acorn-shop'])
+  })
+
+  it('deduplicates stored completed array', () => {
+    const c = parseChapter(JSON.stringify({ v: 2, completed: ['hedgehog-post', 'hedgehog-post', 'acorn-shop'], finaleSeen: false }))
+    expect(c.completed).toEqual(['hedgehog-post', 'acorn-shop'])
+  })
+
+  it('finaleSeen only when all twenty are done', () => {
+    const c = parseChapter(JSON.stringify({ v: 2, completed: ACTIVITIES.slice(0, 10).map((a) => a.game), finaleSeen: true }))
+    expect(c.finaleSeen).toBe(false)
+    const full = parseChapter(JSON.stringify({ v: 2, completed: ACTIVITIES.map((a) => a.game), finaleSeen: true }))
+    expect(full.finaleSeen).toBe(true)
+  })
+
+  it('leaving a game early changes nothing', () => {
+    saveChapter({ completed: ['hedgehog-post'], finaleSeen: false })
+    expect(loadChapter().completed).toEqual(['hedgehog-post'])
     expect(peekJustLit()).toBeNull()
   })
 
-  it('remembers which light to switch on when the child comes back, only for a new leaf', () => {
+  it('remembers which activity to light when the child comes back', () => {
     recordMission('hedgehog-post')
     expect(peekJustLit()).toBe('hedgehog-post')
     clearJustLit()
@@ -70,29 +265,65 @@ describe('the Lantern Festival chapter', () => {
     expect(peekJustLit()).toBeNull()
   })
 
-  it.each([
-    ['nothing stored', null],
-    ['broken JSON', '{nope'],
-    ['another version', JSON.stringify({ v: 2, done: 3 })],
-    ['not an object', '42'],
-    ['null', 'null'],
-  ])('starts fresh from %s', (_, raw) => {
-    expect(parseChapter(raw)).toEqual(fresh())
-  })
-
-  it('repairs odd values instead of failing', () => {
-    expect(parseChapter(JSON.stringify({ v: 1, done: 99, finaleSeen: true }))).toEqual({ done: 6, finaleSeen: true })
-    expect(parseChapter(JSON.stringify({ v: 1, done: -3 }))).toEqual({ done: 0, finaleSeen: false })
-    expect(parseChapter(JSON.stringify({ v: 1, done: 2.5 }))).toEqual({ done: 0, finaleSeen: false })
-    expect(parseChapter(JSON.stringify({ v: 1, done: '4' }))).toEqual({ done: 0, finaleSeen: false })
-    // The finale can only have been seen once every mission is done.
-    expect(parseChapter(JSON.stringify({ v: 1, done: 3, finaleSeen: true }))).toEqual({ done: 3, finaleSeen: false })
-  })
-
-  it('keeps working when storage is blocked', () => {
+  it('keeps working when storage is blocked (in-memory fallback)', () => {
     const blocked = { getItem: () => { throw new Error('blocked') }, setItem: () => { throw new Error('blocked') } }
     expect(loadChapter(blocked)).toEqual(fresh())
-    expect(() => saveChapter({ done: 1, finaleSeen: false }, blocked)).not.toThrow()
+    expect(() => saveChapter({ completed: ['hedgehog-post'], finaleSeen: false }, blocked)).not.toThrow()
+  })
+
+  it('retains progress in memory when storage is blocked', () => {
+    // Save via normal storage first
+    saveChapter({ completed: ['hedgehog-post', 'acorn-shop'], finaleSeen: false })
+    // Loading with blocked storage still returns fresh (no localStorage read)
+    const blocked = { getItem: () => { throw new Error('blocked') }, setItem: () => { throw new Error('blocked') } }
+    // But saveChapter writes to memChapter, so a subsequent loadChapter with blocked storage uses the fallback
+    saveChapter({ completed: ['bridge-builder'], finaleSeen: false }, blocked)
+    const result = loadChapter(blocked)
+    expect(result.completed).toEqual(['bridge-builder'])
+  })
+})
+
+describe('navigation state persistence', () => {
+  it('saves and restores navigation mode, location and activity', () => {
+    saveNav({ mode: 'explore', location: 'meadow', activity: 'rainbow-mix' })
+    const nav = loadNav()
+    expect(nav.mode).toBe('explore')
+    expect(nav.location).toBe('meadow')
+    expect(nav.activity).toBe('rainbow-mix')
+  })
+
+  it('defaults to quest mode with no location', () => {
+    const nav = loadNav()
+    // If nothing stored, defaults to quest
+    expect(nav.mode).toBe('quest')
+  })
+
+  it('validates stored navigation values', () => {
+    localStorage.setItem('lg.adventure.lantern.nav', JSON.stringify({
+      mode: 'bogus',
+      location: 'fake-place',
+      activity: 'nonexistent-game',
+    }))
+    const nav = loadNav()
+    expect(nav.mode).toBe('quest') // invalid mode defaults to quest
+    expect(nav.location).toBeNull() // invalid location filtered
+    expect(nav.activity).toBeNull() // invalid activity filtered
+  })
+
+  it('survives broken nav JSON', () => {
+    localStorage.setItem('lg.adventure.lantern.nav', '{nope')
+    const nav = loadNav()
+    expect(nav.mode).toBe('quest')
+  })
+
+  it('uses in-memory fallback when storage throws', () => {
+    saveNav({ mode: 'explore', location: 'river', activity: 'lily-pads' })
+    // Clear localStorage but memNav should still be set
+    localStorage.clear()
+    // loadNav reads from localStorage first (finds nothing), falls back to memNav
+    const nav = loadNav()
+    expect(nav.mode).toBe('explore')
+    expect(nav.location).toBe('river')
   })
 })
 
@@ -138,7 +369,280 @@ describe('fitting the forest to the screen', () => {
     expect(r.f.upright).toBe(true)
     expect(r.f.y).toBeGreaterThanOrEqual(64)
     expect(r.f.y + r.H).toBeLessThanOrEqual(h - 200)
-    // Either the whole width fits, or the strip scrolls to reach every landmark.
     expect(r.f.scroll || r.right - r.left <= w).toBe(true)
+  })
+})
+
+describe('location visit painting stage (fitVisit)', () => {
+  it.each([
+    [390, 844],
+    [768, 1024],
+    [1024, 768],
+  ])('at %i×%i the painting fits inside the screen and all props are reachable', (w, h) => {
+    const v = fitVisit(w, h)
+    expect(v.w).toBeGreaterThan(0)
+    expect(v.h).toBeGreaterThan(0)
+    expect(v.x).toBeGreaterThanOrEqual(0)
+    expect(v.y).toBeGreaterThanOrEqual(60)
+    // Painting doesn't extend beyond the screen
+    expect(v.x + v.w).toBeLessThanOrEqual(w + 0.5)
+    expect(v.y + v.h).toBeLessThanOrEqual(h + 0.5)
+  })
+
+  it('maintains the 4:3 aspect ratio', () => {
+    const v = fitVisit(390, 844)
+    expect(v.w / v.h).toBeCloseTo(ART.w / ART.h, 2)
+  })
+
+  it('phone portrait is width-limited (painting fills the width)', () => {
+    const v = fitVisit(390, 844)
+    expect(v.w).toBeCloseTo(390)
+    expect(v.h).toBeLessThan(844 - 70)
+  })
+
+  it('landscape iPad is height-limited (painting fills the height)', () => {
+    const v = fitVisit(1024, 768)
+    expect(v.h).toBeCloseTo(768 - 70)
+    expect(v.w).toBeLessThan(1024)
+  })
+})
+
+describe('integration: routing and completion', () => {
+  it('early exit (no recordMission call) awards nothing', () => {
+    saveChapter(fresh())
+    const before = loadChapter()
+    expect(before.completed).toEqual([])
+    // User starts a game and goes back without finishing: no recordMission
+    const after = loadChapter()
+    expect(after.completed).toEqual([])
+    expect(peekJustLit()).toBeNull()
+  })
+
+  it('duplicate recordMission awards once and justLit only on first', () => {
+    recordMission('hedgehog-post')
+    expect(peekJustLit()).toBe('hedgehog-post')
+    expect(loadChapter().completed).toEqual(['hedgehog-post'])
+    clearJustLit()
+    // Playing the same game again
+    recordMission('hedgehog-post')
+    expect(peekJustLit()).toBeNull()
+    expect(loadChapter().completed).toEqual(['hedgehog-post'])
+  })
+
+  it('nav state (mode/location/activity) survives reload via storage', () => {
+    saveNav({ mode: 'explore', location: 'market', activity: 'acorn-shop' })
+    _resetForTest()
+    const nav = loadNav()
+    expect(nav.mode).toBe('explore')
+    expect(nav.location).toBe('market')
+    expect(nav.activity).toBe('acorn-shop')
+  })
+
+  it('completing all 20 activities marks the chapter finished, finale triggers once', () => {
+    let ch = fresh()
+    for (const a of ACTIVITIES) ch = completeActivity(ch, a.game)
+    expect(finished(ch)).toBe(true)
+    expect(ch.finaleSeen).toBe(false)
+    // Mark finale seen and persist
+    const seen = { ...ch, finaleSeen: true }
+    saveChapter(seen)
+    const reloaded = loadChapter()
+    expect(reloaded.finaleSeen).toBe(true)
+    // Finale should not replay
+    expect(finished(reloaded) && !reloaded.finaleSeen).toBe(false)
+  })
+
+  it('legacy free play game does not mutate adventure progress', () => {
+    recordMission('hedgehog-post')
+    const before = loadChapter()
+    const after = completeActivity(before, 'puppy-spots')
+    expect(after).toBe(before)
+    expect(after.completed).toEqual(['hedgehog-post'])
+  })
+
+  it('reward dismissal and return: justLit cleared by clearJustLit', () => {
+    recordMission('color-sort')
+    expect(peekJustLit()).toBe('color-sort')
+    clearJustLit()
+    expect(peekJustLit()).toBeNull()
+    // Loading chapter still shows completion
+    expect(isCompleted(loadChapter(), 'color-sort')).toBe(true)
+  })
+
+  it('quest acknowledgement: nextAtLocation advances past completed activity', () => {
+    // Complete the first activity at market
+    const marketActivities = activitiesAt('market')
+    expect(marketActivities.length).toBe(4)
+    const ch = completeActivity(fresh(), marketActivities[0].game)
+    // Next at location should be the second activity, not the just-completed first
+    const next = nextAtLocation(ch, 'market')
+    expect(next).toBeDefined()
+    expect(next!.game).toBe(marketActivities[1].game)
+    expect(next!.game).not.toBe(marketActivities[0].game)
+  })
+
+  it('quest acknowledgement: nextAtLocation returns undefined when location is complete', () => {
+    let ch = fresh()
+    for (const a of activitiesAt('market')) ch = completeActivity(ch, a.game)
+    expect(nextAtLocation(ch, 'market')).toBeUndefined()
+    expect(locationComplete(ch, 'market')).toBe(true)
+  })
+
+  it('reward dismissal persists: justLit stays null through location→world→location', () => {
+    recordMission('color-sort')
+    clearJustLit()
+    // Simulate going back to world and returning to the location
+    saveNav({ mode: 'quest', location: null, activity: null })
+    saveNav({ mode: 'quest', location: 'market', activity: 'color-sort' })
+    // justLit should not come back
+    expect(peekJustLit()).toBeNull()
+    // But the activity is still completed
+    expect(isCompleted(loadChapter(), 'color-sort')).toBe(true)
+  })
+})
+
+describe('storage failure scenarios', () => {
+  it('preserves progress when localStorage getter is inaccessible (safeStorage returns undefined)', () => {
+    recordMission('hedgehog-post')
+    recordMission('acorn-shop')
+    expect(loadChapter().completed).toEqual(['hedgehog-post', 'acorn-shop'])
+    // Simulate getter becoming inaccessible
+    const ch = loadChapter(undefined)
+    expect(ch.completed).toEqual(['hedgehog-post', 'acorn-shop'])
+  })
+
+  it('preserves progress when setItem fails and later reads return null', () => {
+    recordMission('hedgehog-post')
+    // Simulate: setItem throws, reads return null (data not persisted)
+    const failWrite = {
+      getItem: () => null,
+      setItem: () => { throw new Error('QuotaExceeded') },
+    }
+    // Save more progress via failing storage (memChapter still updated)
+    saveChapter({ completed: ['hedgehog-post', 'bridge-builder'], finaleSeen: false }, failWrite)
+    // Load from failing storage (reads null) — memChapter must be preserved
+    const ch = loadChapter(failWrite)
+    expect(ch.completed).toEqual(['hedgehog-post', 'bridge-builder'])
+  })
+
+  it('preserves progress across game-to-map remount when localStorage data is lost', () => {
+    // Child completes a game, recordMission saves
+    recordMission('hedgehog-post')
+    expect(loadChapter().completed).toEqual(['hedgehog-post'])
+    // Simulate: localStorage data lost (cleared by browser or quota)
+    localStorage.clear()
+    // On remount, loadChapter is called — must not reset memChapter
+    const ch = loadChapter()
+    expect(ch.completed).toEqual(['hedgehog-post'])
+  })
+
+  it('preserves progress when setItem fails then loadChapter reads from real storage', () => {
+    // Complete a game via real storage
+    recordMission('hedgehog-post')
+    // Simulate: save more progress but setItem fails
+    const failSet = {
+      getItem: (key: string) => localStorage.getItem(key),
+      setItem: () => { throw new Error('QuotaExceeded') },
+    }
+    saveChapter({ completed: ['hedgehog-post', 'acorn-shop'], finaleSeen: false }, failSet)
+    // Real storage only has hedgehog-post, but memChapter has 2
+    const ch = loadChapter()
+    expect(ch.completed).toEqual(['hedgehog-post', 'acorn-shop'])
+  })
+
+  it('preserves finaleSeen when setItem fails and stale storage has finaleSeen:false', () => {
+    // Complete all 20 and mark finale seen in memory
+    const allIds = ACTIVITIES.map(a => a.game)
+    saveChapter({ completed: allIds, finaleSeen: true })
+    // Now setItem fails — storage still has finaleSeen:true from the successful save
+    const failSet = {
+      getItem: (key: string) => localStorage.getItem(key),
+      setItem: () => { throw new Error('QuotaExceeded') },
+    }
+    // Save again with finaleSeen:true but setItem throws
+    saveChapter({ completed: allIds, finaleSeen: true }, failSet)
+    // Corrupt stored data: same completions but finaleSeen:false
+    localStorage.setItem('lg.adventure.lantern.v1', JSON.stringify({ v: 1, completed: allIds, finaleSeen: false }))
+    // loadChapter reads stale storage with finaleSeen:false but must not lose session's true
+    const ch = loadChapter()
+    expect(ch.finaleSeen).toBe(true)
+    expect(ch.completed).toEqual(allIds)
+  })
+})
+
+describe('quest auto-selection and location-complete flow', () => {
+  it('nextAtLocation selects the first incomplete activity in quest order', () => {
+    // Complete 2 of 4 market activities
+    let ch = fresh()
+    ch = completeActivity(ch, 'acorn-shop')
+    ch = completeActivity(ch, 'color-sort')
+    const next = nextAtLocation(ch, 'market')
+    expect(next).toBeDefined()
+    expect(next!.game).toBe('how-many')
+    // Not the one already completed
+    expect(next!.game).not.toBe('acorn-shop')
+    expect(next!.game).not.toBe('color-sort')
+  })
+
+  it('nextAtLocation returns undefined when all 4 at a location are done', () => {
+    let ch = fresh()
+    for (const a of activitiesAt('village')) ch = completeActivity(ch, a.game)
+    expect(nextAtLocation(ch, 'village')).toBeUndefined()
+    expect(locationComplete(ch, 'village')).toBe(true)
+  })
+
+  it('suggestedLocation advances to next incomplete location after completing one', () => {
+    let ch = fresh()
+    // Complete all village activities
+    for (const a of activitiesAt('village')) ch = completeActivity(ch, a.game)
+    // The suggested location should now be market (the next in quest order)
+    expect(suggestedLocation(ch)).toBe('market')
+    expect(nextSuggested(ch)?.location).toBe('market')
+  })
+})
+
+describe('fox route cancellation and interruption', () => {
+  it('foxRoute from same to same returns empty', () => {
+    expect(foxRoute('river', 'river')).toEqual([])
+  })
+
+  it('foxRoute always returns valid intermediate positions (not NaN)', () => {
+    const locs = LOCATIONS.map((l) => l.id)
+    for (const from of locs) {
+      for (const to of locs) {
+        if (from === to) continue
+        const route = foxRoute(from, to)
+        for (const wp of route) {
+          expect(Number.isFinite(wp.x)).toBe(true)
+          expect(Number.isFinite(wp.y)).toBe(true)
+        }
+      }
+    }
+  })
+})
+
+describe('fixture storage isolation (review harness)', () => {
+  it('saveChapter and loadChapter round-trip correctly with custom storage', () => {
+    const mem: Record<string, string> = {}
+    const storage = {
+      getItem: (k: string) => mem[k] ?? null,
+      setItem: (k: string, v: string) => { mem[k] = v },
+    }
+    const ch = { completed: ['hedgehog-post', 'acorn-shop'], finaleSeen: false }
+    saveChapter(ch, storage)
+    const loaded = loadChapter(storage)
+    expect(loaded.completed).toEqual(ch.completed)
+    expect(loaded.finaleSeen).toBe(false)
+  })
+
+  it('in-memory storage never writes to localStorage', () => {
+    const before = localStorage.getItem(CHAPTER_KEY)
+    const mem: Record<string, string> = {}
+    const storage = {
+      getItem: (k: string) => mem[k] ?? null,
+      setItem: (k: string, v: string) => { mem[k] = v },
+    }
+    saveChapter({ completed: ['hedgehog-post'], finaleSeen: false }, storage)
+    expect(localStorage.getItem(CHAPTER_KEY)).toBe(before)
   })
 })

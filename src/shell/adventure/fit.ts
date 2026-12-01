@@ -48,3 +48,28 @@ export function fitForest(w: number, h: number, { top = 64, bottom = 210 } = {})
   const H = ART.h * s
   return { s, x: W <= w ? (w - W) / 2 : 0, y: top + Math.max(0, (room - H) / 2), scroll: W > w + 1, upright }
 }
+
+export interface VisitFit {
+  /** Painting width in screen pixels. */
+  w: number
+  /** Painting height in screen pixels. */
+  h: number
+  /** Left offset of the painting in screen pixels. */
+  x: number
+  /** Top offset of the painting in screen pixels. */
+  y: number
+}
+
+/** Fits a 4:3 location painting inside the available screen space below the top bar. */
+export function fitVisit(sw: number, sh: number, topBar = 70): VisitFit {
+  const aw = sw
+  const ah = Math.max(100, sh - topBar)
+  const ratio = ART.w / ART.h
+  let pw: number, ph: number
+  if (aw / ah > ratio) {
+    ph = ah; pw = ph * ratio
+  } else {
+    pw = aw; ph = pw / ratio
+  }
+  return { w: pw, h: ph, x: (sw - pw) / 2, y: topBar }
+}
