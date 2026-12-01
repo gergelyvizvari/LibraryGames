@@ -165,6 +165,7 @@ export default function PegasusPost({ level, seed, t, onFinish }: GameProps) {
       say={say}
       stage={stage}
       className="pegasus-post"
+      glow={{ x: 50, y: 34 }}
       trayHeight={110}
       tray={
         <div className="pp-tray">

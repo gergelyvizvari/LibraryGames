@@ -185,6 +185,7 @@ export default function ColorSort({ level, seed, t, onFinish }: GameProps) {
       say={<Emoji e={message} />}
       stage={stage}
       className="color-sort"
+      glow={{ x: 50, y: 34 }}
       trayHeight={110}
       tray={
         <div className="cs-tools">

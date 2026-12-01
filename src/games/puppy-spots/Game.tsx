@@ -298,6 +298,7 @@ export default function PuppySpots({ level, seed, t, onFinish }: GameProps) {
       say={message}
       stage={{ done: done.length, total, over }}
       className="pk"
+      glow={{ x: 50, y: 34 }}
       trayHeight={short ? 96 : 140}
       tray={
         <div className="pk-tray">

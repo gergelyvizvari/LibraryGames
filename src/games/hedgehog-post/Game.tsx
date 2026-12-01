@@ -170,6 +170,7 @@ export default function HedgehogPost({ level, seed, t, onFinish }: GameProps) {
       say={say}
       stage={stage}
       className="hedgehog-post"
+      glow={{ x: 50, y: 34 }}
       trayHeight={short ? 118 : 178}
       tray={
         <div className="hp-tray">

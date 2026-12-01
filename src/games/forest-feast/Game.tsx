@@ -191,6 +191,7 @@ export default function ForestFeast({ level, seed, t, onFinish }: GameProps) {
       say={say}
       stage={stage}
       className="forest-feast"
+      glow={{ x: 50, y: 34 }}
       trayHeight={short ? 110 : 170}
       tray={
         <div className="fe-tray">

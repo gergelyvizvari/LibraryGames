@@ -193,6 +193,7 @@ export default function FeedMonster({ level, seed, t, onFinish }: GameProps) {
       say={message}
       stage={{ done: fed, total: STAGE, over }}
       className="fm"
+      glow={{ x: 50, y: 34 }}
       trayHeight={short ? 112 : 130}
       tray={
         <div className="fm-plate">

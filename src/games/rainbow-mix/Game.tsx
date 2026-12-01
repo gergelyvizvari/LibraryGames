@@ -124,6 +124,7 @@ export default function RainbowMix({ level, seed, t, onFinish }: GameProps) {
       say={say}
       stage={stage}
       className="rainbow-mix"
+      glow={{ x: 50, y: 34 }}
       trayHeight={130}
       tray={
         <div className="rm-tray">
