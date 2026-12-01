@@ -1945,3 +1945,144 @@ button.wm-pill:active, .wm-arrow:active, .scene-back:active { transform: transla
 .book-dot { width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 2px solid #fff6dc; background: rgba(255, 246, 220, 0.25); box-shadow: 0 0 10px rgba(255, 214, 130, 0.7); cursor: pointer; }
 .book-dot.on { background: #ffd66e; }
 @media (prefers-reduced-motion: reduce) { .book-art, .book-bubble, .book-float { animation: none; } .book-shut, .book-burst { display: none; } }
+
+/* Adventure: the Lantern Festival (chapter 1). Warm gold pins, cream parchment and deep teal over the painted forest. */
+.adv { --adv-teal: #1f5c60; --adv-teal-dark: #134246; --adv-gold: #f4c25a; --adv-paper: #fbf1d9; --adv-ink: #3a2a1e; position: fixed; inset: 0; overflow: hidden; background: #3b2a2a; color: var(--adv-ink); -webkit-tap-highlight-color: transparent; }
+.adv-backdrop { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(26px) brightness(0.72) saturate(1.1); user-select: none; pointer-events: none; }
+.adv-view { position: absolute; inset: 0; overflow: hidden; }
+.adv-scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+.adv-scroll::-webkit-scrollbar { display: none; }
+.adv-world { position: absolute; }
+.adv-art { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.adv-fade-top { --ft: linear-gradient(to bottom, transparent, #000 36px); }
+.adv-fade-bottom { --fb: linear-gradient(to top, transparent, #000 36px); }
+.adv-fade-left { --fl: linear-gradient(to right, transparent, #000 36px); }
+.adv-fade-right { --fr: linear-gradient(to left, transparent, #000 36px); }
+.adv-world:is(.adv-fade-top, .adv-fade-bottom, .adv-fade-left, .adv-fade-right) .adv-art {
+  -webkit-mask-image: var(--ft, linear-gradient(#000, #000)), var(--fb, linear-gradient(#000, #000)), var(--fl, linear-gradient(#000, #000)), var(--fr, linear-gradient(#000, #000));
+  mask-image: var(--ft, linear-gradient(#000, #000)), var(--fb, linear-gradient(#000, #000)), var(--fl, linear-gradient(#000, #000)), var(--fr, linear-gradient(#000, #000));
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+
+/* The lights that come on as missions are finished */
+.adv-lights { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.adv-lights > g, .adv-heart { mix-blend-mode: screen; }
+.adv-lights .adv-bunting { mix-blend-mode: normal; }
+.adv-dusk { fill: #2a1840; mix-blend-mode: multiply; transition: opacity 1.5s; }
+.adv-heart { transform-box: fill-box; transform-origin: center; animation: advBreath 3.2s ease-in-out infinite; }
+.adv-light-new { animation: advLightOn 2.4s ease-out both; }
+.adv-bulb { animation: advTwinkle 3s ease-in-out infinite; }
+.adv-sky-lantern { animation: advRise 16s ease-in-out infinite alternate; }
+@keyframes advBreath { 0%, 100% { opacity: 0.55; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes advLightOn { 0% { opacity: 0; } 35% { opacity: 1; filter: brightness(1.6); } 100% { opacity: 1; } }
+@keyframes advTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+@keyframes advRise { from { transform: translate(0, 0); } to { transform: translate(14px, -46px); } }
+
+/* Pins: a gold disc with a picture, pointing at its landmark */
+.adv-pin { position: absolute; width: var(--pin); height: calc(var(--pin) * 1.28); margin: 0; padding: 0; border: 0; background: none; transform: translate(-50%, -100%); cursor: pointer; touch-action: manipulation; animation: popIn 0.5s both; }
+.adv-pin-left { width: calc(var(--pin) * 1.28); height: var(--pin); transform: translate(-100%, -50%); }
+.adv-pin-disc { position: absolute; left: 0; top: 0; width: var(--pin); height: var(--pin); display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #fff2c2, var(--adv-gold) 55%, #d9962f); box-shadow: 0 0 0 3px rgba(255, 246, 220, 0.9), 0 0 18px 6px rgba(255, 200, 110, 0.75), 0 4px 8px rgba(60, 30, 20, 0.45); transition: transform 0.15s; }
+
+.adv-pin-tail { position: absolute; left: 50%; top: calc(var(--pin) - 4px); width: 16px; height: calc(var(--pin) * 0.3); transform: translateX(-50%); background: linear-gradient(#e7ad45, #c4822a); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.adv-pin-left .adv-pin-tail { left: auto; right: 0; top: 50%; width: calc(var(--pin) * 0.3); height: 16px; transform: translateY(-50%); clip-path: polygon(0 0, 100% 50%, 0 100%); background: linear-gradient(90deg, #e7ad45, #c4822a); }
+.adv-picto { width: 66%; height: 66%; }
+.adv-picto .pf-paper { fill: var(--adv-paper); stroke: var(--adv-teal); stroke-width: 3; stroke-linejoin: round; }
+.adv-picto .pf-ink { fill: var(--adv-teal); stroke: var(--adv-teal); stroke-width: 2; stroke-linejoin: round; }
+.adv-picto .pf-line, .adv-picto .pf-thick, .adv-picto .pf-thin { fill: none; stroke: var(--adv-teal); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.adv-picto .pf-thick { stroke-width: 5; }
+.adv-picto .pf-thin { stroke-width: 2.2; opacity: 0.7; }
+.adv-picto .pf-seal { fill: #d9534f; stroke: var(--adv-teal); stroke-width: 2.2; }
+.adv-picto .pf-rose { fill: #e2607e; stroke: var(--adv-teal); stroke-width: 2; }
+.adv-picto .pf-sky { fill: #5aa6c8; stroke: var(--adv-teal); stroke-width: 2; }
+.adv-picto .pf-leaf { fill: #7fae4a; stroke: var(--adv-teal); stroke-width: 2; }
+.adv-pin-next .adv-pin-disc { animation: advPinGlow 2.6s ease-in-out infinite; }
+.adv-pin-next { animation: popIn 0.5s both, advBob 3.4s ease-in-out 0.5s infinite; }
+.adv-pin-done .adv-pin-disc { transform: scale(0.8); filter: saturate(0.85); box-shadow: 0 0 0 3px rgba(255, 246, 220, 0.8), 0 0 12px 3px rgba(255, 200, 110, 0.5), 0 3px 6px rgba(60, 30, 20, 0.4); }
+.adv-pin-done .adv-pin-tail { transform: translateX(-50%) scaleY(0.8); transform-origin: top; }
+.adv-pin-left.adv-pin-done .adv-pin-tail { transform: translateY(-50%) scaleX(0.8); transform-origin: left; }
+.adv-pin-check { position: absolute; right: -6%; bottom: -6%; width: 42%; height: 42%; display: grid; place-items: center; border-radius: 50%; background: var(--adv-teal); box-shadow: 0 0 0 2.5px #fff6dc; }
+.adv-pin-check svg { width: 74%; height: 74%; fill: none; stroke: #ffe39a; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.adv-pin:active .adv-pin-disc { transform: scale(0.9); }
+.adv-pin:focus-visible { outline: none; }
+.adv-pin:focus-visible .adv-pin-disc { box-shadow: 0 0 0 4px var(--adv-teal), 0 0 0 7px #fff6dc, 0 0 18px 6px rgba(255, 200, 110, 0.75); }
+.adv-pin-lit .adv-pin-disc { animation: advStamp 1s 0.3s both; }
+@keyframes advPinGlow { 0%, 100% { box-shadow: 0 0 0 3px rgba(255, 246, 220, 0.95), 0 0 16px 5px rgba(255, 200, 110, 0.7), 0 4px 8px rgba(60, 30, 20, 0.45); } 50% { box-shadow: 0 0 0 5px rgba(255, 246, 220, 1), 0 0 34px 14px rgba(255, 214, 130, 0.95), 0 4px 8px rgba(60, 30, 20, 0.45); } }
+@keyframes advBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes advStamp { 0% { transform: scale(1.25); } 60% { transform: scale(0.74); } 100% { transform: scale(0.8); } }
+
+/* The fox: tap to hear him again */
+.adv-fox { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 40%; background: none; cursor: pointer; touch-action: manipulation; }
+.adv-fox:focus-visible { outline: 4px solid rgba(255, 246, 220, 0.9); outline-offset: 2px; }
+
+/* Top bar: back to the book, the six leaves, and the grown-ups' tools */
+.adv-top { position: absolute; z-index: 3; top: calc(10px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); right: calc(12px + env(safe-area-inset-right)); display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; }
+.adv-top > * { pointer-events: auto; }
+.adv-book { width: 48px; height: 48px; }
+.adv-book svg { fill: none; stroke: var(--story-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.adv-leaves { display: flex; gap: 4px; padding: 6px 14px; border-radius: 999px; background: var(--adv-paper); box-shadow: 0 2px 6px rgba(40, 30, 20, 0.35), inset 0 0 0 2px rgba(196, 150, 80, 0.35); }
+.adv-leaf { width: 26px; height: 26px; }
+.adv-leaf-blade { fill: none; stroke: rgba(90, 70, 40, 0.35); stroke-width: 1.6; stroke-dasharray: 3 2.5; }
+.adv-leaf-vein { fill: none; stroke: rgba(90, 70, 40, 0.25); stroke-width: 1.2; }
+.adv-leaf.on .adv-leaf-blade { fill: #86ad3e; stroke: #4c6e1f; stroke-dasharray: none; }
+.adv-leaf.on .adv-leaf-vein { stroke: #e9f2b8; }
+.adv-leaf.fresh { animation: advStamp 1s 0.5s both; }
+
+/* The fox's note: what to do next, a button to hear it and a big button to go */
+.adv-note { position: absolute; z-index: 3; left: calc(16px + env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom)); width: min(400px, 36vw); padding: 14px 16px 14px; border-radius: 22px 22px 22px 8px; background: var(--adv-paper); box-shadow: 0 6px 18px rgba(40, 20, 10, 0.45), inset 0 0 0 2px rgba(196, 150, 80, 0.4), inset 0 0 30px rgba(214, 170, 100, 0.25); animation: popIn 0.45s 0.25s both; }
+.adv-title { margin: 0 0 4px; font-family: var(--story); font-weight: 800; font-size: 1rem; letter-spacing: 0.08em; color: var(--adv-teal); text-transform: uppercase; }
+.adv-line { margin: 0; font-weight: 600; font-size: clamp(1rem, 1.9vw, 1.2rem); line-height: 1.3; text-wrap: pretty; }
+.adv-note-actions { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.adv-listen { flex: none; display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border-radius: 50%; background: #fff; color: var(--adv-teal); box-shadow: 0 3px 0 rgba(31, 92, 96, 0.35), inset 0 0 0 2.5px var(--adv-teal); touch-action: manipulation; }
+.adv-listen svg { width: 30px; height: 30px; fill: var(--adv-teal); stroke: var(--adv-teal); stroke-width: 1.6; stroke-linejoin: round; }
+.adv-listen .adv-wave { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.adv-listen:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(31, 92, 96, 0.35), inset 0 0 0 2.5px var(--adv-teal); }
+.adv-go { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 6px 22px 6px 8px; border-radius: 999px; background: var(--adv-teal); color: #fff6dc; font-weight: 800; font-size: 1.25rem; box-shadow: 0 4px 0 var(--adv-teal-dark), 0 0 18px rgba(255, 210, 120, 0.45); touch-action: manipulation; }
+.adv-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--adv-teal-dark); }
+.adv-go-disc { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #fff2c2, var(--adv-gold) 55%, #d9962f); box-shadow: 0 0 0 2px #fff6dc; }
+.adv-listen:focus-visible, .adv-go:focus-visible { outline: 3px solid var(--adv-gold); outline-offset: 3px; }
+.adv-tall .adv-note { left: 50%; transform: translateX(-50%); width: min(520px, calc(100% - 24px)); border-radius: 22px; }
+.adv-tall .adv-note { animation: none; }
+
+/* The finale: the lanterns are lit */
+.adv-finale { position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 50% 45%, rgba(255, 220, 150, 0.18), rgba(30, 15, 30, 0.45)); animation: fadeIn 0.8s both; }
+.adv-finale-card { width: min(440px, 100%); padding: 22px 24px 16px; border-radius: 28px; background: var(--adv-paper); text-align: center; box-shadow: 0 10px 30px rgba(30, 10, 10, 0.5), 0 0 60px 10px rgba(255, 210, 120, 0.45), inset 0 0 0 2px rgba(196, 150, 80, 0.45); animation: popIn 0.6s 0.6s both; }
+.adv-finale-card h2 { margin: 8px 0 6px; font-family: var(--story); font-weight: 800; font-size: clamp(1.4rem, 3.4vw, 1.9rem); letter-spacing: 0.04em; color: var(--adv-teal); }
+.adv-finale-card p { margin: 0 0 16px; font-weight: 600; font-size: 1.1rem; line-height: 1.35; }
+.adv-finale-leaves { display: flex; justify-content: center; gap: 6px; }
+.adv-finale-leaves .adv-leaf { width: 34px; height: 34px; }
+.adv-finale-actions { display: grid; gap: 6px; }
+.adv-finale-book { color: var(--adv-ink); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* The book's way into the adventure, and the game's way back */
+.book-adventure { display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 20px 0 8px; border-radius: 999px; background: var(--adv-paper, #fbf1d9); color: #1f5c60; font-family: var(--story); font-weight: 800; font-size: 1.2rem; letter-spacing: 0.06em; box-shadow: 0 0 0 2px rgba(244, 194, 90, 0.9), 0 0 22px 6px rgba(255, 205, 110, 0.65), 0 3px 6px rgba(40, 30, 20, 0.35); animation: advPinGlow 3s ease-in-out infinite; touch-action: manipulation; }
+.book-adventure:active { transform: translateY(2px); }
+.book-adventure-disc { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #fff2c2, #f4c25a 55%, #d9962f); color: #1f5c60; }
+.book-adventure-disc .lantern-glyph { width: 26px; height: 26px; }
+.lantern-glyph { width: 1.2em; height: 1.2em; vertical-align: -0.2em; }
+.scene-btn-forest { display: inline-flex; align-items: center; gap: 8px; background: #1f5c60; box-shadow: 0 4px 0 #134246; }
+.scene-btn-forest:active { box-shadow: 0 1px 0 #134246; }
+
+@media (max-width: 700px) {
+  .adv-leaf { width: 20px; height: 20px; }
+  .adv-leaves { gap: 2px; padding: 5px 9px; }
+  .adv-top { gap: 4px; }
+  .adv-top .wm-tools { gap: 4px; }
+  .adv-top .wm-tool { width: 38px; height: 38px; }
+  .book-adventure { height: 44px; font-size: 1.05rem; padding-right: 14px; }
+  .book-adventure-disc { width: 32px; height: 32px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .adv-note { padding: 10px 12px; width: min(360px, 40vw); }
+  .adv-title { display: none; }
+  .adv-line { font-size: 0.95rem; }
+  .adv-note-actions { margin-top: 8px; }
+  .adv-listen { width: 46px; height: 46px; }
+  .adv-go { min-height: 50px; font-size: 1.05rem; }
+  .adv-go-disc { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adv-heart, .adv-bulb, .adv-sky-lantern, .adv-pin, .adv-pin-next, .adv-pin-next .adv-pin-disc, .adv-pin-lit .adv-pin-disc, .adv-leaf.fresh, .adv-note, .adv-finale, .adv-finale-card, .book-adventure { animation: none; }
+  .adv-light-new { animation: none; }
+  .adv-dusk { transition: none; }
+}

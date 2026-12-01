@@ -2,6 +2,8 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { gameById } from '../../games/registry'
 import { makeGameT, useLocale, useT, type Locale } from '../../i18n'
 import { Glow } from '../../kit/Glow'
+import { LanternGlyph } from '../../kit/lantern'
+import { sound } from '../../kit/sound'
 import type { GameDef } from '../../kit/types'
 import { StickerIcon } from '../StickerIcon'
 import { Tools } from '../Tools'
@@ -39,11 +41,13 @@ export function BookHome({
   onPlay,
   onLocale,
   onStickers,
+  onAdventure,
 }: {
   onPlay: (id: string) => void
   onLocale: (locale: Locale) => void
   onStickers: () => void
   onAllGames: () => void
+  onAdventure: () => void
 }) {
   const locale = useLocale()
   const t = useT()
@@ -88,6 +92,13 @@ export function BookHome({
       <div className="book-top">
         <button className="wm-tool" aria-label={t('stickers.title')} title={t('stickers.title')} onClick={onStickers}>
           <StickerIcon />
+        </button>
+        {/* The one way into the adventure: a glowing lantern, so it reads without words. */}
+        <button className="book-adventure" onClick={() => (sound.tap(), onAdventure())}>
+          <span className="book-adventure-disc" aria-hidden>
+            <LanternGlyph />
+          </span>
+          {t('adventure.enter')}
         </button>
         <Tools onLocale={onLocale} />
       </div>

@@ -24,6 +24,10 @@ interface FrameProps {
   onHome: () => void
   /** Offers another game on the results card. */
   onNext?: () => void
+  /** Played as an adventure mission: called once when a stage is played to its end (not on leaving early). */
+  onDone?: () => void
+  /** Played from the adventure: "back" leads to the forest, and the ending card offers it first. */
+  quest?: boolean
 }
 
 /**
@@ -40,6 +44,7 @@ function ClassicFrame({
   daily = false,
   onHome,
   onNext,
+  onDone,
 }: FrameProps) {
   const locale = useLocale()
   const t = useT()
@@ -79,6 +84,7 @@ function ClassicFrame({
 
   const finish = (r: RoundResult) => {
     const outcome = recordRound(game.meta.id, game.meta.skill, r, new Date(), daily)
+    onDone?.()
     setResult({ ...r, outcome })
     if (outcome.newRecord || stars(r.accuracy) === 3) sound.win()
     later(() => setPhase('results'), 700)

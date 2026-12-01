@@ -45,3 +45,26 @@ describe('SceneFrame', () => {
     expect(screen.queryByRole('dialog', { name: 'Stickers of Quick' })).toBeNull()
   })
 })
+
+describe('SceneFrame as an adventure mission', () => {
+  it('reports a finished stage once and offers the way back to the forest first', async () => {
+    vi.useFakeTimers()
+    const done = vi.fn()
+    const home = vi.fn()
+    render(<SceneFrame game={quick} onHome={home} onDone={done} quest />)
+    for (let i = 0; i < 4; i++) await act(async () => vi.advanceTimersByTime(500))
+    expect(done).toHaveBeenCalledTimes(1)
+    fireEvent.click(screen.getAllByRole('button', { name: /Back to the forest/ }).at(-1)!)
+    expect(home).toHaveBeenCalled()
+  })
+
+  it('leaving before the end reports nothing', () => {
+    const never: GameDef = { ...quick, load: async () => ({ default: () => null }) }
+    const done = vi.fn()
+    const home = vi.fn()
+    render(<SceneFrame game={never} onHome={home} onDone={done} quest />)
+    fireEvent.click(screen.getByLabelText('Back to the forest'))
+    expect(home).toHaveBeenCalled()
+    expect(done).not.toHaveBeenCalled()
+  })
+})

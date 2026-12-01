@@ -1,0 +1,50 @@
+/** The forest painting's own size, in pixels. Pins and lights are placed in % of it. */
+export const ART = { w: 1448, h: 1086 }
+
+/** The part of the painting that must stay on screen: every landmark, its pin, and the fox. */
+export const FOCUS = { x0: 0.07, x1: 0.95, y0: 0.03, y1: 0.86 }
+
+export interface ForestFit {
+  /** Scale of the painting (screen pixels per painting pixel). */
+  s: number
+  /** Where the painting's top-left corner sits on screen (or in the scrolling strip when `scroll`). */
+  x: number
+  y: number
+  /** Upright screens show the painting tall enough to read and let it slide sideways. */
+  scroll: boolean
+  upright: boolean
+}
+
+/** Puts a painting of `size` on a screen of `screen`, its `centre` (0..1) in the middle, never showing a bare edge. */
+function place(screen: number, size: number, centre: number) {
+  if (size <= screen) return (screen - size) / 2
+  return Math.min(0, Math.max(screen - size, screen / 2 - centre * size))
+}
+
+/**
+ * Fits the forest to a screen of w × h. Lying screens (an iPad on its side) show the painting as large as they can
+ * while every landmark stays in sight; the painting fills the screen when it can, and soft blurred edges fill in where
+ * it cannot. Upright screens keep space for the top bar and the fox's note below; there the painting is drawn tall
+ * enough for a finger and slides sideways when it is wider than the screen, so no landmark is ever out of reach.
+ */
+export function fitForest(w: number, h: number, { top = 64, bottom = 210 } = {}): ForestFit {
+  const upright = h > w * 1.05
+  const cover = Math.max(w / ART.w, h / ART.h)
+  const fw = (FOCUS.x1 - FOCUS.x0) * ART.w
+  const fh = (FOCUS.y1 - FOCUS.y0) * ART.h
+  if (!upright) {
+    const s = Math.min(cover, w / fw, h / fh)
+    return {
+      s,
+      x: place(w, ART.w * s, (FOCUS.x0 + FOCUS.x1) / 2),
+      y: place(h, ART.h * s, (FOCUS.y0 + FOCUS.y1) / 2),
+      scroll: false,
+      upright,
+    }
+  }
+  const room = Math.max(160, h - top - bottom)
+  const s = Math.max(w / fw, Math.min(cover, room / ART.h))
+  const W = ART.w * s
+  const H = ART.h * s
+  return { s, x: W <= w ? (w - W) / 2 : 0, y: top + Math.max(0, (room - H) / 2), scroll: W > w + 1, upright }
+}

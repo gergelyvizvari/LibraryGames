@@ -12,6 +12,7 @@ import { Stamp, StickerGrid } from './StickerGrid'
 import { sound } from './sound'
 import { gameColorVars } from './theme'
 import type { GameDef, RoundResult } from './types'
+import { LanternGlyph } from './lantern'
 
 /**
  * The frame of a scene game: only a back button over the game's own full-screen scene, and a quiet ending
@@ -22,11 +23,15 @@ export function SceneFrame({
   seed,
   daily = false,
   onHome,
+  onDone,
+  quest = false,
 }: {
   game: GameDef
   seed?: number
   daily?: boolean
   onHome: () => void
+  onDone?: () => void
+  quest?: boolean
 }) {
   const locale = useLocale()
   const t = useT()
@@ -47,6 +52,7 @@ export function SceneFrame({
 
   const finish = (r: RoundResult) => {
     recordRound(id, game.meta.skill, r, new Date(), daily)
+    onDone?.()
     const sticker = game.stickers?.length ? awardSticker(id, game.stickers.length, stage.level) : null
     // A moment to look at the finished scene before the card arrives.
     later(() => {
@@ -67,6 +73,7 @@ export function SceneFrame({
   const won = end && end.sticker !== null ? game.stickers?.[end.sticker] : undefined
   const stickers = game.stickers?.length ? game.stickers : undefined
   const have = end ? stickerCount(loadProgress(), id) : 0
+  const back = quest ? t('adventure.backToForest') : t('scene.back')
   return (
     <div className="scene-frame" style={gameColorVars(game.meta.color)}>
       {noKeys ? (
@@ -78,7 +85,7 @@ export function SceneFrame({
           </Suspense>
         </ErrorBoundary>
       )}
-      <button className="scene-back" onClick={onHome} aria-label={t('scene.back')} title={t('scene.back')}>
+      <button className="scene-back" onClick={onHome} aria-label={back} title={back}>
         <svg viewBox="0 0 24 24" aria-hidden focusable="false">
           <path d="M15 5 L8 12 L15 19" />
         </svg>
@@ -110,14 +117,26 @@ export function SceneFrame({
               )}
             </span>
           </EndCard>
-          <div className="scene-end-actions">
-            <button className="scene-btn" onClick={next} autoFocus>
-              {t('scene.next', { n: stage.n + 1 })}
-            </button>
-            <button className="scene-link" onClick={onHome}>
-              {t('scene.back')}
-            </button>
-          </div>
+          {quest ? (
+            // From the adventure, the way back to the forest comes first: that is where the new light is.
+            <div className="scene-end-actions">
+              <button className="scene-btn scene-btn-forest" onClick={onHome} autoFocus>
+                <LanternGlyph /> {back}
+              </button>
+              <button className="scene-link" onClick={next}>
+                {t('adventure.playAgain')}
+              </button>
+            </div>
+          ) : (
+            <div className="scene-end-actions">
+              <button className="scene-btn" onClick={next} autoFocus>
+                {t('scene.next', { n: stage.n + 1 })}
+              </button>
+              <button className="scene-link" onClick={onHome}>
+                {t('scene.back')}
+              </button>
+            </div>
+          )}
         </div>
       )}
       {album && stickers && (
