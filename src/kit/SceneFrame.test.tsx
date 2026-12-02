@@ -68,3 +68,14 @@ describe('SceneFrame as an adventure mission', () => {
     expect(done).not.toHaveBeenCalled()
   })
 })
+
+describe('SceneFrame as an expedition mission', () => {
+  it('shows the correct back label for the valley', async () => {
+    vi.useFakeTimers()
+    const home = vi.fn()
+    render(<SceneFrame game={quick} onHome={home} expedition />)
+    expect(screen.getByLabelText('Back to the valley')).toBeTruthy()
+    fireEvent.click(screen.getByLabelText('Back to the valley'))
+    expect(home).toHaveBeenCalled()
+  })
+})

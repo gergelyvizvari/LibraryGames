@@ -162,6 +162,68 @@ export default function HedgehogPost({ level, seed, t, onFinish }: GameProps) {
     }, end + 1100)
   }
 
+  // Keyboard: arrow keys append cards, Enter starts Go, Backspace undoes.
+  // Refs hold the latest functions and state so the effect registers once at mount
+  // and never goes stale.
+  const addRef = useRef(add)
+  const goRef = useRef(go)
+  const backRef = useRef(back)
+  const lockedRef = useRef(locked)
+  const cardCountRef = useRef(cards.length)
+  const slotsRef = useRef(slots)
+  useEffect(() => {
+    addRef.current = add
+    goRef.current = go
+    backRef.current = back
+    lockedRef.current = locked
+    cardCountRef.current = cards.length
+    slotsRef.current = slots
+  })
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
+      const target = e.target as HTMLElement
+      // Skip editable or selectable targets — they handle their own input.
+      if (
+        target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' ||
+        target.tagName === 'SELECT' || target.isContentEditable ||
+        !!target.closest('[contenteditable]')
+      ) return
+
+      const isLocked = lockedRef.current
+      const nCards = cardCountRef.current
+      const nSlots = slotsRef.current
+
+      const dirMap: Partial<Record<string, Dir>> = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' }
+      const dir = dirMap[e.key]
+      if (dir) {
+        // Only prevent scroll when the game can actually accept a card.
+        if (!isLocked && nCards < nSlots) e.preventDefault()
+        addRef.current(dir)
+        return
+      }
+      if (e.key === 'Enter') {
+        // A focused button activates itself via Enter — don't hijack that.
+        if (target.closest('button')) return
+        if (!isLocked && nCards > 0) {
+          e.preventDefault()
+          goRef.current()
+        }
+        return
+      }
+      if (e.key === 'Backspace') {
+        // Only prevent browser back-navigation when there is a card to remove.
+        if (!isLocked && nCards > 0) {
+          e.preventDefault()
+          backRef.current()
+        }
+        return
+      }
+    }
+    document.addEventListener('keydown', handler)
+    return () => document.removeEventListener('keydown', handler)
+  }, [])
+
   // A phone held sideways has little height: one row of buttons beside the cards.
   const short = window.innerHeight < 500
   return (

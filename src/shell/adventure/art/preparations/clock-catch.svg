@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1448" height="1086" viewBox="0 0 1448 1086" fill="none">
+<defs>
+<linearGradient id="paper" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff2c7"/><stop offset=".48" stop-color="#edc77c"/><stop offset="1" stop-color="#ba7737"/></linearGradient>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78a18a"/><stop offset=".38" stop-color="#397c70"/><stop offset="1" stop-color="#1f4d4d"/></linearGradient>
+<linearGradient id="rose" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#edab87"/><stop offset=".5" stop-color="#c56a63"/><stop offset="1" stop-color="#874b4d"/></linearGradient>
+<radialGradient id="warm"><stop stop-color="#fff5c5" stop-opacity=".7"/><stop offset=".28" stop-color="#ffd889" stop-opacity=".34"/><stop offset="1" stop-color="#ffc96d" stop-opacity="0"/></radialGradient>
+<linearGradient id="wax" x2=".3" y2="1"><stop stop-color="#fff2c3"/><stop offset=".7" stop-color="#e2bf79"/><stop offset="1" stop-color="#ac6f38"/></linearGradient>
+<filter id="shade" x="-.5" y="-.5" width="2" height="2"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#493321" flood-opacity=".28"/></filter>
+</defs>
+<circle cx="1245" cy="406" r="180" fill="url(#warm)"/><circle cx="1245" cy="406" r="107" fill="none" stroke="#fff0ad" stroke-opacity=".55" stroke-width="3"/><g transform="translate(1243 503) scale(0.7)" filter="url(#shade)" stroke="#775235" stroke-width="1.6" stroke-linejoin="round">
+<path d="M-2 5 Q-21 29-18 50 L-7 44 1 52 Q9 27 6 6M5 7Q17 30 29 40L30 27 43 29Q33 7 8 1" fill="url(#rose)"/>
+<path d="M0 0 Q-41-33-46-9 Q-48 14-3 9 Q-12 1-31-6 M3 0 Q34-36 44-15 Q54 6 6 9 Q17-2 33-11" fill="url(#rose)"/>
+<path d="M-7-4Q2-10 11-3L10 10Q1 15-6 7Z" fill="url(#paper)"/>
+<path d="M-37-10Q-24-17-10-4 M15-6Q28-19 36-16 M-7 18Q-13 30-11 39" fill="none" stroke="#ffe6b2" stroke-opacity=".5" stroke-width="2.2"/>
+</g>
+</svg>

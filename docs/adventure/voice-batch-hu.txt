@@ -1,0 +1,111 @@
+Minden barátunknak segítettél. Kezdődhet a lámpásünnep!
+[long pause]
+Az erdő minden zugában segítettél a barátaidnak. Kezdődhet a Lámpásünnep!
+[long pause]
+Válassz egy helyet vagy egy játékot!
+[long pause]
+Mind kész!
+[long pause]
+Ez a hely kész az ünnepre! Köszönjük!
+[long pause]
+Merre induljunk? Válassz egy helyet!
+[long pause]
+Új felfedezés!
+[long pause]
+Mind a nyolc kalandot felfedezted. Merre menjünk újra?
+[long pause]
+Keress helyet a kutyusnak, aztán nézd meg, hol élnek az állatok!
+[long pause]
+Fedezz fel országokat és keresd meg a zászlópárokat!
+[long pause]
+Látogassunk el Magyarországra és az Egyesült Királyságba!
+[long pause]
+Keresd meg a folyókat, hegyeket és fővárosokat!
+[long pause]
+Segíts Süninek kézbesíteni a meghívókat!
+[long pause]
+Rakd sorba a meghívó meséjének képeit!
+[long pause]
+Segíts kiválasztani az ünnepi táblákat!
+[long pause]
+Válogasd szét a vendégek szókártyáit!
+[long pause]
+Vegyünk finomságokat az ünnepre!
+[long pause]
+Válogasd szét az ajándékok színeit!
+[long pause]
+Segíts megszámolni a piknikhez való dolgokat!
+[long pause]
+Segíts elrendezni az ünnepi ülőhelyeket!
+[long pause]
+Keverj színeket az ünnepi díszekhez!
+[long pause]
+Segíts a méheknek a virágoskertben!
+[long pause]
+Segíts előkészíteni a lufikat!
+[long pause]
+Gyakoroljuk el az ünnepi ritmust!
+[long pause]
+Segíts mindenkinek átkelni a folyón!
+[long pause]
+Keress utat a tavirózsák között!
+[long pause]
+Keresd meg a lámpásaink formáit!
+[long pause]
+Keresd meg az ünnepre vezető utat!
+[long pause]
+Keress jó helyet minden barátunknak!
+[long pause]
+Figyelj, és keresd meg az erdei barátainkat!
+[long pause]
+Keresd meg az ünnep időpontját!
+[long pause]
+Gyűjts szentjánosbogarakat a lámpásokhoz!
+[long pause]
+Útra keltek a meghívók!
+[long pause]
+Elkészült a meghívó meséje!
+[long pause]
+Elkészültek az ünnepi táblák!
+[long pause]
+Levélfüzér várja a barátainkat!
+[long pause]
+Már világít a bolt lámpása!
+[long pause]
+Elkészültek a szalagos kosarak!
+[long pause]
+Megtelt a piknikkosarunk!
+[long pause]
+Készen állnak a padok a barátainknak!
+[long pause]
+Elkészült a színes zászlófüzér!
+[long pause]
+A kert is készen áll az ünnepre!
+[long pause]
+Elkészült a színes luficsokor!
+[long pause]
+Megvan az ünnepi ritmus!
+[long pause]
+Kigyúltak a híd fényei!
+[long pause]
+Elkészült a tavon átvezető ösvény!
+[long pause]
+Elkészültek a mintás lámpások!
+[long pause]
+Már útjelzők vezetik a barátainkat!
+[long pause]
+Készen áll az ünnepi lakoma!
+[long pause]
+Gyülekeznek az erdei barátaink!
+[long pause]
+Az ünnepi óra is készen áll!
+[long pause]
+Már ragyognak a lámpásaink!
+[long pause]
+Hány darab?
+[long pause]
+Figyelj!
+[long pause]
+Hány darab volt?
+[long pause]
+Pontosan!

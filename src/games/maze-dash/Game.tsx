@@ -9,7 +9,7 @@ import type { GameProps } from '../../kit/types'
 import gardenTall from './art/garden-tall.webp'
 import garden from './art/garden.webp'
 import { Garden } from './Garden'
-import { E, N, S, W, makeMaze, sizeFor, step } from './logic'
+import { E, N, S, W, makeMaze, shortestFacing, sizeFor, step } from './logic'
 
 type ViewId = 'wide' | 'tall'
 
@@ -40,6 +40,8 @@ export default function MazeDash({ level, seed, t, onFinish }: GameProps) {
   const [trail, setTrail] = useState<number[]>([0])
   const [solved, setSolved] = useState(0)
   const [busy, setBusy] = useState(false)
+  const [facing, setFacing] = useState(0) // accumulated degrees; asset faces south (0°)
+  const [moveCount, setMoveCount] = useState(0)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const later = useTimeouts()
   const goal = maze.w * maze.h - 1
@@ -49,6 +51,8 @@ export default function MazeDash({ level, seed, t, onFinish }: GameProps) {
 
   const move = (dir: number) => {
     if (over || busy) return
+    // Update facing even on blocked moves; always takes the shortest angular path.
+    setFacing((f) => shortestFacing(f, dir))
     const next = step(maze, pos, dir)
     if (next === pos) {
       sound.tone(180, 0.05, 'square', 0.06)
@@ -56,6 +60,7 @@ export default function MazeDash({ level, seed, t, onFinish }: GameProps) {
     }
     sound.tone(600, 0.03, 'triangle', 0.08)
     setPos(next)
+    setMoveCount((c) => c + 1)
     setTrail((tr) => (tr.includes(next) ? tr : [...tr, next]))
     if (next !== goal) return
     setSolved((n) => n + 1)
@@ -123,7 +128,7 @@ export default function MazeDash({ level, seed, t, onFinish }: GameProps) {
           move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? E : W) : dy > 0 ? S : N)
         }}
       >
-        <Garden maze={maze} pos={pos} trail={trail} won={busy} />
+        <Garden maze={maze} pos={pos} trail={trail} won={busy} facing={facing} moveCount={moveCount} />
       </div>
         )
       }}

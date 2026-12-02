@@ -28,6 +28,8 @@ interface FrameProps {
   onDone?: () => void
   /** Played from the adventure: "back" leads to the forest, and the ending card offers it first. */
   quest?: boolean
+  /** Played as an expedition: "back" leads to the valley. */
+  expedition?: boolean
 }
 
 /**

@@ -1,0 +1,6 @@
+/* Remove the ambiguous red-dot pushpin pseudo-element from opposites cards. */
+/* Imported from Game.tsx; do not add to styles.css. */
+
+.ps.opposites .op-board > *::before {
+  content: none;
+}

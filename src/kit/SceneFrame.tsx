@@ -25,6 +25,7 @@ export function SceneFrame({
   onHome,
   onDone,
   quest = false,
+  expedition = false,
 }: {
   game: GameDef
   seed?: number
@@ -32,6 +33,7 @@ export function SceneFrame({
   onHome: () => void
   onDone?: () => void
   quest?: boolean
+  expedition?: boolean
 }) {
   const locale = useLocale()
   const t = useT()
@@ -73,7 +75,7 @@ export function SceneFrame({
   const won = end && end.sticker !== null ? game.stickers?.[end.sticker] : undefined
   const stickers = game.stickers?.length ? game.stickers : undefined
   const have = end ? stickerCount(loadProgress(), id) : 0
-  const back = quest ? t('adventure.backToForest') : t('scene.back')
+  const back = quest ? t('adventure.backToForest') : expedition ? t('explore.backToValley') : t('scene.back')
   return (
     <div className="scene-frame" style={gameColorVars(game.meta.color)}>
       {noKeys ? (

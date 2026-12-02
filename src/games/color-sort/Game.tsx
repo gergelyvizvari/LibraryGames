@@ -20,6 +20,7 @@ import {
   pointsFor,
   pour,
   sizeFor,
+  top,
   type Tube,
 } from "./logic";
 
@@ -73,8 +74,27 @@ const BENCH: Record<
   },
 };
 
-/** Shapes shown on the liquid in the high contrast theme, so colours never have to be told apart by hue alone. */
+/** Shapes shown on the liquid in the high contrast theme. */
 const SYMBOLS = ["●", "▲", "■", "★", "♥", "◆", "✚"];
+
+/** Hex colours matching .cs-c0…c6; used for the stream overlay. */
+const COLORS = ["#e2607e", "#f2c14e", "#62a6e6", "#3fb0a8", "#a48cf0", "#f39a5a", "#7cc552"];
+
+/** Pour animation duration in ms; 0 when the user prefers reduced motion. */
+const pourMs = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480;
+
+type PourAnim = {
+  from: number;
+  to: number;
+  color: number;
+  /** 1 = dest right/below, -1 = dest left/above (controls tilt direction). */
+  dir: 1 | -1;
+  /** Stream endpoints in bench painting coordinates (source adjusted for peak transform). */
+  sx: number; sy: number; dx: number; dy: number;
+  /** Tube state mid-pour (source drained, destination filled) for visual continuity. */
+  midTubes: Tube[];
+};
 
 export default function ColorSort({ level, seed, t, onFinish }: GameProps) {
   const rng = useRef(makeRng(seed)).current;
@@ -94,8 +114,13 @@ export default function ColorSort({ level, seed, t, onFinish }: GameProps) {
   const [wobble, setWobble] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [cheer, setCheer] = useState(false);
+  const [pouring, setPouring] = useState<PourAnim | null>(null);
   const later = useTimeouts();
   const { cap } = puzzle;
+
+  // Tube opening positions and layout metadata, updated each render.
+  const tubePosRef = useRef<{ x: number; y: number }[]>([]);
+  const layoutRef = useRef<{ layer: number; cap: number } | null>(null);
 
   const miss = (i: number, key: string) => {
     stage.slip();
@@ -105,7 +130,7 @@ export default function ColorSort({ level, seed, t, onFinish }: GameProps) {
   };
 
   const tap = (i: number) => {
-    if (over || busy) return;
+    if (over || busy || pouring) return;
     if (picked === null) {
       if (tubes[i].length === 0 || isDone(tubes[i], cap)) {
         sound.tap();
@@ -127,42 +152,93 @@ export default function ColorSort({ level, seed, t, onFinish }: GameProps) {
       miss(i, tubes[i].length >= cap ? "full" : "noFit");
       return;
     }
-    const next = pour(tubes, picked, i, cap).tubes;
+
+    const result = pour(tubes, picked, i, cap);
+    const next = result.tubes;
+    const srcIdx = picked;
     const pours = moves + 1;
     setHistory((h) => [...h, tubes]);
-    setTubes(next);
     setMoves(pours);
     setPicked(null);
-    sound.tone(520 + next[i].length * 80, 0.08, "triangle", 0.12);
-    if (isDone(next[i], cap)) {
-      setCheer(true);
-      later(() => setCheer(false), 1300);
-    }
 
-    if (isSolved(next, cap)) {
-      setMessage(t("solved"));
-      setBusy(true);
-      setSolved(solved + 1);
-      if (stage.good(pointsFor(puzzle.colors, pours, puzzle.par))) return;
-      later(() => {
-        const p = newPuzzle(solved + 1);
-        setPuzzle(p);
-        setTubes(p.tubes);
-        setHistory([]);
-        setMoves(0);
-        setBusy(false);
-        setMessage(t("pickTube"));
-      }, 1200);
+    /**
+     * Apply post-pour state once tubes are committed. Called after the visual
+     * animation (or immediately when reduced-motion skips animation).
+     * Uses closure values — not state setter functions — so React StrictMode
+     * never double-invokes side effects.
+     */
+    const afterPour = (committedNext: Tube[]) => {
+      sound.tone(520 + committedNext[i].length * 80, 0.08, "triangle", 0.12);
+      if (isDone(committedNext[i], cap)) {
+        setCheer(true);
+        later(() => setCheer(false), 1300);
+      }
+      if (isSolved(committedNext, cap)) {
+        setMessage(t("solved"));
+        setBusy(true);
+        // Use the closure value directly — not inside a setState updater —
+        // so StrictMode double-invocations cannot duplicate stage.good or the timer.
+        const ns = solved + 1;
+        setSolved(ns);
+        if (stage.good(pointsFor(puzzle.colors, pours, puzzle.par))) return;
+        later(() => {
+          const p = newPuzzle(ns);
+          setPuzzle(p);
+          setTubes(p.tubes);
+          setHistory([]);
+          setMoves(0);
+          setBusy(false);
+          setMessage(t("pickTube"));
+        }, 1200);
+        return;
+      }
+      const anyPour = committedNext.some((_, a) =>
+        committedNext.some((_, b) => canPour(committedNext, a, b, cap) && !isDone(committedNext[a], cap)),
+      );
+      setMessage(anyPour ? t("pickTube") : t("stuck"));
+    };
+
+    const ms = pourMs();
+    if (ms === 0) {
+      // Reduced motion: commit immediately with no visual delay.
+      setTubes(next);
+      afterPour(next);
       return;
     }
-    const anyPour = next.some((_, a) =>
-      next.some((_, b) => canPour(next, a, b, cap) && !isDone(next[a], cap)),
-    );
-    setMessage(anyPour ? t("pickTube") : t("stuck"));
+
+    // Animated pour: show lift/tilt + stream.
+    // Stream source is offset to the peak-transformed mouth position (tube lifts and tilts).
+    const sp = tubePosRef.current[srcIdx];
+    const dp = tubePosRef.current[i];
+    const layout = layoutRef.current ?? { layer: 52, cap };
+    const tubeH = (layout.cap + 0.45) * layout.layer;
+    const dir = (dp?.x ?? 0) >= (sp?.x ?? 0) ? 1 : -1;
+    const tiltRad = (dir * 18 * Math.PI) / 180;
+    // Peak mouth: tube rotates around its bottom-center by tiltRad, then lifts 0.55em.
+    const psx = (sp?.x ?? 0) + tubeH * Math.sin(tiltRad);
+    const psy = (sp?.y ?? 0) + tubeH * (1 - Math.cos(tiltRad)) - 0.55 * layout.layer;
+    // Destination: approach from slightly above its mouth (liquid falls in).
+    const pdy = (dp?.y ?? 0) + layout.layer * 0.1;
+
+    setPouring({
+      from: srcIdx,
+      to: i,
+      color: top(tubes[srcIdx]) ?? 0,
+      dir,
+      sx: psx, sy: psy,
+      dx: dp?.x ?? 0, dy: pdy,
+      midTubes: next,
+    });
+
+    later(() => {
+      setPouring(null);
+      setTubes(next);
+      afterPour(next);
+    }, ms);
   };
 
   const undo = () => {
-    if (over || busy || history.length === 0) return;
+    if (over || busy || pouring || history.length === 0) return;
     sound.tap();
     setTubes(history[history.length - 1]);
     setHistory((h) => h.slice(0, -1));
@@ -171,7 +247,7 @@ export default function ColorSort({ level, seed, t, onFinish }: GameProps) {
   };
 
   const restart = () => {
-    if (over || busy || history.length === 0) return;
+    if (over || busy || pouring || history.length === 0) return;
     sound.tap();
     setTubes(puzzle.tubes);
     setHistory([]);
@@ -208,6 +284,22 @@ export default function ColorSort({ level, seed, t, onFinish }: GameProps) {
         const at = BENCH[view];
         const rows = Math.ceil(tubes.length / at.perRow);
         const per = Math.ceil(tubes.length / rows);
+
+        // Update tube opening positions and layout metadata so tap() can read them.
+        tubes.forEach((_, i) => {
+          const row = Math.floor(i / per);
+          const inRow = Math.min(per, tubes.length - row * per);
+          const { y, left, right } = at.rows[row];
+          const gap = Math.min((right - left) / per, at.layer * 2.6);
+          const x = (left + right) / 2 + (i - row * per - (inRow - 1) / 2) * gap;
+          tubePosRef.current[i] = { x, y: y - (cap + 0.45) * at.layer };
+        });
+        layoutRef.current = { layer: at.layer, cap };
+
+        // During a pour, render the mid-state tubes so the source drains and
+        // destination fills visually in sync with the stream animation.
+        const displayTubes = pouring ? pouring.midTubes : tubes;
+
         return (
           <>
             {/* The painter owl cheers whenever a tube is filled with one colour. */}
@@ -233,19 +325,51 @@ export default function ColorSort({ level, seed, t, onFinish }: GameProps) {
               key={solved}
               style={{ fontSize: at.layer }}
             >
-              {tubes.map((tube, i) => {
+              {/* Stream: a coloured bar between source and destination tube openings during a pour. */}
+              {pouring && (() => {
+                const { sx, sy, dx, dy, color } = pouring;
+                const len = Math.hypot(dx - sx, dy - sy);
+                if (len < 2) return null;
+                const angle = Math.atan2(dy - sy, dx - sx) * 180 / Math.PI;
+                const cx = (sx + dx) / 2, cy = (sy + dy) / 2;
+                return (
+                  <div
+                    className="cs-stream"
+                    aria-hidden
+                    style={{
+                      left: cx,
+                      top: cy,
+                      width: len,
+                      transform: `translate(-50%, -50%) rotate(${angle}deg)`,
+                      background: COLORS[color] ?? "#888",
+                    }}
+                  />
+                );
+              })()}
+              {displayTubes.map((tube, i) => {
                 const row = Math.floor(i / per);
-                const inRow = Math.min(per, tubes.length - row * per);
+                const inRow = Math.min(per, displayTubes.length - row * per);
                 const { y, left, right } = at.rows[row];
-                // Never wider apart than a comfortable gap, so a few tubes stand together in the middle.
                 const gap = Math.min((right - left) / per, at.layer * 2.6);
                 const x =
                   (left + right) / 2 + (i - row * per - (inRow - 1) / 2) * gap;
+                const isSrc = pouring?.from === i;
+                const isDst = pouring?.to === i;
                 return (
                   <div key={i} className="cs-spot" style={{ left: x, top: y }}>
                     <button
-                      className={`cs-tube${picked === i ? " cs-picked" : ""}${wobble === i ? " cs-wobble" : ""}${isDone(tube, cap) ? " cs-done" : ""}`}
-                      style={{ height: `${cap + 0.45}em` }}
+                      className={[
+                        "cs-tube",
+                        picked === i ? "cs-picked" : "",
+                        wobble === i ? "cs-wobble" : "",
+                        isDone(tube, cap) ? "cs-done" : "",
+                        isSrc ? "cs-pouring-src" : "",
+                        isDst ? "cs-pouring-dst" : "",
+                      ].filter(Boolean).join(" ")}
+                      style={{
+                        height: `${cap + 0.45}em`,
+                        ...(isSrc ? { ["--cs-tilt" as string]: pouring!.dir * 18 } : {}),
+                      }}
                       onPointerDown={() => tap(i)}
                       aria-label={t("tube", { n: i + 1 })}
                     >

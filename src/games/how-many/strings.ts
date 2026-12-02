@@ -3,10 +3,12 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'How Many?',
-    howTo: 'Pictures flash up for a moment. No time to count them one by one! Guess how many there were.',
+    howTo: 'Count or guess how many things are shown! At first the pictures stay so you can count them; at higher levels they flash fast.',
     aliases: 'estimating, guessing, counting, subitizing',
+    count: 'How many?',
     look: 'Look!',
     howMany: 'How many were there?',
+    next: 'Next →',
     score: 'Score',
     round: 'Round',
     exact: 'Exactly!',
@@ -20,10 +22,12 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Hány darab?',
-    howTo: 'Képek villannak fel egy pillanatra. Nincs idő egyesével megszámolni őket! Tippeld meg, hány volt.',
+    howTo: 'Számold meg vagy tippeld meg, hány dolgot látsz! Eleinte a képek láthatók maradnak; magasabb szinteken gyorsan villannak fel.',
     aliases: 'becslés, tippelés, számolás, mennyiség',
+    count: 'Hány darab?',
     look: 'Figyelj!',
     howMany: 'Hány darab volt?',
+    next: 'Tovább →',
     score: 'Pont',
     round: 'Kör',
     exact: 'Pontosan!',

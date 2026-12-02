@@ -1,0 +1,520 @@
+{
+  "locale": "en",
+  "voice": "LibraryGames szörny",
+  "model": "Eleven v4",
+  "lines": [
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.intro"
+      ],
+      "text": "Tonight is the Lantern Festival! Let’s help Hedgehog send the invitations.",
+      "spokenText": "Tonight is the Lantern Festival! Let’s help Hedgehog send the invitations.",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.thanks"
+      ],
+      "text": "You helped every friend. The Lantern Festival can begin!",
+      "spokenText": "You helped every friend. The Lantern Festival can begin!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.finaleText"
+      ],
+      "text": "You helped every friend in every corner of the forest. The Lantern Festival can begin!",
+      "spokenText": "You helped every friend in every corner of the forest. The Lantern Festival can begin!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.exploreHint"
+      ],
+      "text": "Choose a place, or pick any game.",
+      "spokenText": "Choose a place, or pick any game.",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.locationDone"
+      ],
+      "text": "All done!",
+      "spokenText": "All done!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.placeReady"
+      ],
+      "text": "This place is ready for the festival! Thank you!",
+      "spokenText": "This place is ready for the festival! Thank you!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "explore.helper"
+      ],
+      "text": "Where shall we go? Choose a place!",
+      "spokenText": "Where shall we go? Choose a place!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "explore.discovery"
+      ],
+      "text": "A new discovery!",
+      "spokenText": "A new discovery!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "explore.allDone"
+      ],
+      "text": "You've discovered all eight adventures. Where shall we go again?",
+      "spokenText": "You've discovered all eight adventures. Where shall we go again?",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "explore.intro.camp"
+      ],
+      "text": "Find a place for the puppy, then discover where animals live!",
+      "spokenText": "Find a place for the puppy, then discover where animals live!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "explore.intro.atlas"
+      ],
+      "text": "Discover countries and find matching flags!",
+      "spokenText": "Discover countries and find matching flags!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "explore.intro.travels"
+      ],
+      "text": "Let’s visit Hungary and the United Kingdom!",
+      "spokenText": "Let’s visit Hungary and the United Kingdom!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "explore.intro.lookout"
+      ],
+      "text": "Find rivers, mountains and capital cities!",
+      "spokenText": "Find rivers, mountains and capital cities!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.hedgehog-post"
+      ],
+      "text": "Help Hedgehog deliver the invitations!",
+      "spokenText": "Help Hedgehog deliver the invitations!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.story-order"
+      ],
+      "text": "Put the pictures of our invitation story in order!",
+      "spokenText": "Put the pictures of our invitation story in order!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.opposites"
+      ],
+      "text": "Help us choose the signs for the festival!",
+      "spokenText": "Help us choose the signs for the festival!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.word-families"
+      ],
+      "text": "Sort the word cards for our guests!",
+      "spokenText": "Sort the word cards for our guests!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.acorn-shop"
+      ],
+      "text": "Let’s buy treats for the festival!",
+      "spokenText": "Let’s buy treats for the festival!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.color-sort"
+      ],
+      "text": "Sort the colours for the presents!",
+      "spokenText": "Sort the colours for the presents!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.how-many"
+      ],
+      "text": "Help us count the picnic things!",
+      "spokenText": "Help us count the picnic things!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.even-odd"
+      ],
+      "text": "Help us arrange the festival seats!",
+      "spokenText": "Help us arrange the festival seats!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.rainbow-mix"
+      ],
+      "text": "Mix colours for the festival decorations!",
+      "spokenText": "Mix colours for the festival decorations!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.busy-bees"
+      ],
+      "text": "Help the bees in the flower garden!",
+      "spokenText": "Help the bees in the flower garden!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.balloon-pop"
+      ],
+      "text": "Help us get the balloons ready!",
+      "spokenText": "Help us get the balloons ready!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.rhythm-copy"
+      ],
+      "text": "Let’s practise the festival rhythm!",
+      "spokenText": "Let’s practise the festival rhythm!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.bridge-builder"
+      ],
+      "text": "Help everyone cross the river!",
+      "spokenText": "Help everyone cross the river!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.lily-pads"
+      ],
+      "text": "Find a path across the pond!",
+      "spokenText": "Find a path across the pond!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.shadow-match"
+      ],
+      "text": "Find the shapes for our lanterns!",
+      "spokenText": "Find the shapes for our lanterns!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.maze-dash"
+      ],
+      "text": "Find the way to the festival!",
+      "spokenText": "Find the way to the festival!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.forest-feast"
+      ],
+      "text": "Find a happy seat for every friend!",
+      "spokenText": "Find a happy seat for every friend!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.animal-sounds"
+      ],
+      "text": "Listen and find our forest friends!",
+      "spokenText": "Listen and find our forest friends!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.clock-catch"
+      ],
+      "text": "Find the time for our festival!",
+      "spokenText": "Find the time for our festival!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.m.firefly-night"
+      ],
+      "text": "Gather fireflies for the lanterns!",
+      "spokenText": "Gather fireflies for the lanterns!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.hedgehog-post"
+      ],
+      "text": "The invitations are on their way!",
+      "spokenText": "The invitations are on their way!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.story-order"
+      ],
+      "text": "Our invitation story is ready!",
+      "spokenText": "Our invitation story is ready!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.opposites"
+      ],
+      "text": "The festival signs are ready!",
+      "spokenText": "The festival signs are ready!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.word-families"
+      ],
+      "text": "A garland of letters for our friends!",
+      "spokenText": "A garland of letters for our friends!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.acorn-shop"
+      ],
+      "text": "The market lantern is glowing!",
+      "spokenText": "The market lantern is glowing!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.color-sort"
+      ],
+      "text": "The ribbon baskets are ready!",
+      "spokenText": "The ribbon baskets are ready!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.how-many"
+      ],
+      "text": "Our picnic basket is full!",
+      "spokenText": "Our picnic basket is full!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.even-odd"
+      ],
+      "text": "The benches are ready for our friends!",
+      "spokenText": "The benches are ready for our friends!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.rainbow-mix"
+      ],
+      "text": "Our colourful bunting is ready!",
+      "spokenText": "Our colourful bunting is ready!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.busy-bees"
+      ],
+      "text": "The garden is ready for the party!",
+      "spokenText": "The garden is ready for the party!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.balloon-pop"
+      ],
+      "text": "A bright balloon bouquet!",
+      "spokenText": "A bright balloon bouquet!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.rhythm-copy"
+      ],
+      "text": "Our festival rhythm is ready!",
+      "spokenText": "Our festival rhythm is ready!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.bridge-builder"
+      ],
+      "text": "The bridge lights are on!",
+      "spokenText": "The bridge lights are on!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.lily-pads"
+      ],
+      "text": "A little trail across the pond!",
+      "spokenText": "A little trail across the pond!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.shadow-match"
+      ],
+      "text": "Our patterned lanterns are ready!",
+      "spokenText": "Our patterned lanterns are ready!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.maze-dash"
+      ],
+      "text": "The path is marked for our friends!",
+      "spokenText": "The path is marked for our friends!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.forest-feast"
+      ],
+      "text": "The feast is ready!",
+      "spokenText": "The feast is ready!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.animal-sounds"
+      ],
+      "text": "Our forest friends are joining us!",
+      "spokenText": "Our forest friends are joining us!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.clock-catch"
+      ],
+      "text": "The festival clock is ready!",
+      "spokenText": "The festival clock is ready!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "adventure.r.firefly-night"
+      ],
+      "text": "Our lanterns are glowing!",
+      "spokenText": "Our lanterns are glowing!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "how-many.count"
+      ],
+      "text": "How many?",
+      "spokenText": "How many?",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "how-many.look"
+      ],
+      "text": "Look!",
+      "spokenText": "Look!",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "how-many.howMany"
+      ],
+      "text": "How many were there?",
+      "spokenText": "How many were there?",
+      "existingFile": null
+    },
+    {
+      "locale": "en",
+      "keys": [
+        "how-many.exact"
+      ],
+      "text": "Exactly!",
+      "spokenText": "Exactly!",
+      "existingFile": null
+    }
+  ]
+}

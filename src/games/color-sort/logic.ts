@@ -20,7 +20,7 @@ export function sizeFor(level: number, puzzle: number) {
   return { colors, cap: 4, empty: 2 }
 }
 
-const top = (t: Tube) => t[t.length - 1]
+export const top = (t: Tube) => t[t.length - 1]
 
 /** How many layers of the top colour sit together at the top of the tube. */
 export function topRun(t: Tube) {

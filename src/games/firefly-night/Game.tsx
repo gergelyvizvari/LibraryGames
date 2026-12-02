@@ -155,8 +155,10 @@ export default function FireflyNight({ level, seed, t, onFinish }: GameProps) {
                       onAnimationEnd={() => asleep === f.id && setAsleep(null)}
                       aria-label={t(on ? 'lit' : 'dark')}
                     >
-                      <img src={flyDark} alt="" draggable={false} />
-                      <img src={flyLit} alt="" draggable={false} className="ff-glow" />
+                      <span className="ff-face" style={{ transform: `scaleX(${Math.sign(f.dx) || 1})` }}>
+                        <img src={flyDark} alt="" draggable={false} />
+                        <img src={flyLit} alt="" draggable={false} className="ff-glow" />
+                      </span>
                     </button>
                   )
                 })}

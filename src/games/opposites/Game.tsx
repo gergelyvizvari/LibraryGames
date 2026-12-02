@@ -1,3 +1,4 @@
+import './opposites-art.css'
 import { useRef, useState } from 'react'
 import { useLocale } from '../../i18n'
 import { useTimeouts } from '../../kit/hooks'

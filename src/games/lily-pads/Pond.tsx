@@ -1,18 +1,13 @@
-import { Critter } from '../../kit/critters'
-import { Thing } from '../../kit/things'
+import { AnimalArt, ObjectArt } from '../../kit/art/matching-v1/MatchingArt'
 import pad from './art/pad.webp'
 import type { Pic } from './logic'
 
 // The frog's pond: two big painted lily pads floating on the painted water, the pictures lying on them.
 
-/** One picture drawn to fill its box: a thing or a sitting forest animal. */
+/** One picture drawn to fill its box: a painted animal or object clipped from the matching atlas. */
 export function PicArt({ pic }: { pic: Pic }) {
-  if (pic.kind === 'thing') return <Thing id={pic.id} className="lp-art" />
-  return (
-    <svg className="lp-art" viewBox="-46 -52 92 92" aria-hidden focusable="false">
-      <Critter kind={pic.kind === 'critter' ? pic.id : 'owl'} body />
-    </svg>
-  )
+  if (pic.kind === 'thing') return <ObjectArt id={pic.id} className="lp-art" />
+  return <AnimalArt id={pic.id} className="lp-art" />
 }
 
 /** A painted lily pad, its notch turned towards `notch` degrees; the second pad is a little lighter. */

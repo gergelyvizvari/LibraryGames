@@ -1,0 +1,24 @@
+# Greg's game feedback — implementation brief
+
+Local branch only; preserve all existing work and real player saves. No commit, push, deploy. Codex owns product/art review; Claude owns code and technical checks. Read CLAUDE.md and ADDING_A_GAME.md. This feedback explicitly authorizes changes to the named minigames; do not run a whole-game audit or full test suite.
+
+## Slice 1 — interaction corrections (Claude)
+
+Use economical focused implementation, no unrelated refactors/dependencies. Scope: the six games below, their strings/tests and narrowly scoped styles. Do not edit adventure code or other games. Test affected logic/interaction meaningfully once, run build. Record results/limitations in `game-feedback-interaction-verification.md`.
+
+1. **busy-bees**: mixing motion stays. During the pick phase ALL bees and hit targets must be stationary, including found-bee idle wobble if another target remains. Current `.bb-picking .bb-bee` CSS bob causes the reported anxiety. Keep brief success feedback and reduced-motion support.
+2. **how-many**: make first experience counting rather than a memory test. Level 1 starts with 1–3 clearly separated objects, stays visible while answering, three choices; later level-1 tasks may reach four objects. Higher levels progress gradually; retain an estimation/memory challenge at advanced levels. Do not reduce saved earned levels. Update EN/HU instructions and assumptions in tests. Wrong answer should let a beginner see/count the actual group before proceeding. Avoid a timer while choosing.
+3. **forest-feast**: add pointer drag and drop from waiting tray OR occupied seat to a chair, and from seat back to waiting tray. Highlight valid drop targets. Preserve existing swap rules, wishes, and tap-select/tap-place alternative. Current pointerdown mutates immediately: distinguish drag threshold from tap before any mutation. Invalid/outside/cancel drops restore original layout without penalty; pointer capture, coordinate scaling, touch and pointercancel must work. Do not scroll page while dragging a guest, but preserve normal page navigation elsewhere.
+4. **firefly-night**: inspect natural facing in both painted dark/glow assets; orient an INNER sprite wrapper to actual horizontal movement, including after boundary reversal. Keep outer hit button/center/feedback motion stable; avoid flipping vertically or jittering on tiny dx. Glowing and unlit frames must agree.
+5. **color-sort**: animate valid pours with source lift/tilt toward destination and a matching-colour stream mouth-to-mouth, then settle accurate transferred amount. Cross-row narrow-screen destinations must work. Prevent conflicting pour/undo/restart during transfer; exactly one move/history entry and solved feedback after state commits. Reduced-motion commits promptly with static destination feedback; no reliance on animationend to unlock. Existing logic `pour()` gives moved count. Invalid pours remain responsive and unchanged.
+6. **hedgehog-post**: keyboard arrow keys append the SAME direction cards as on-screen controls (not direct walking). Enter starts Go; Backspace can undo. Respect existing program capacity, walking/delivered/stage-over locks; ignore key-repeat, editable targets and modifier shortcuts. Prevent browser scrolling only for actually handled keys; listener cleanup. Update EN/HU hint concisely.
+
+## Slice 2 — artwork and remaining game clarity (Codex art, Claude integration)
+
+- shadow-match and lily-pads still render kit Critter/Thing vector pieces: replace with coherent painted full-body family (owl, bunny, bear, hedgehog, squirrel, mouse, fox) and matching distinct object silhouettes. Keep the exact same bitmap alpha silhouette for shadow and coloured piece. Shadow excludes snowball intentionally because cookie similarity.
+- maze-dash: painted overhead mouse must turn along movement (natural asset facing down); add subtle movement response. Replace flat hedge board presentation with painted hedge materials matching the river's wooden-stump maze while preserving generated maze logic and legibility.
+- opposites: existing Emoji already resolves to painted stickers. Replace or remove ambiguous tiny red dot pushpin; do not blindly replace all content.
+
+## Slice 3 — additional adventures
+
+Puppy Spots and seven geography games already exist in registry but are missing from the 20-game forest: puppy-spots, blind-map, country-map (Hungary), uk-map, continent-sort, river-mountain, capital-match, flag-friends. Build a separate illustrated explorer region with these existing games and direct navigation from forest/within the new region. Preserve original 20-game forest progress and finale; the new region must not silently inflate completion requirements. Independent optional exploration, no new invented game IDs. Codex to define artwork and station grouping before Claude implements.

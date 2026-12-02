@@ -1,4 +1,6 @@
 # LibraryGames — Chapter 1: The Lantern Festival
+> Historical six-game brief. The current local twenty-game scope, branch and collaboration rules are in [lantern-world-local.md](./lantern-world-local.md). Its instructions supersede this document for the local continuation, including the publishing instructions below. Nothing may be pushed or deployed without Greg's approval.
+
 Product owner Greg approved this direction on 2026-12-01. Codex supplies visual art and product direction; Claude owns all implementation and testing. Baseline: PR #148, claude/storybook-home, commit e44fa57. Work ONLY on adventure/lantern-festival (do not merge to main or alter the existing storybook branch).
 
 ## Goal

@@ -1,0 +1,511 @@
+{
+  "locale": "hu",
+  "voice": "LibraryGames szörny",
+  "model": "Eleven v4",
+  "lines": [
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.thanks"
+      ],
+      "text": "Minden barátunknak segítettél. Kezdődhet a lámpásünnep!",
+      "spokenText": "Minden barátunknak segítettél. Kezdődhet a lámpásünnep!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.finaleText"
+      ],
+      "text": "Az erdő minden zugában segítettél a barátaidnak. Kezdődhet a Lámpásünnep!",
+      "spokenText": "Az erdő minden zugában segítettél a barátaidnak. Kezdődhet a Lámpásünnep!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.exploreHint"
+      ],
+      "text": "Válassz egy helyet vagy egy játékot!",
+      "spokenText": "Válassz egy helyet vagy egy játékot!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.locationDone"
+      ],
+      "text": "Mind kész!",
+      "spokenText": "Mind kész!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.placeReady"
+      ],
+      "text": "Ez a hely kész az ünnepre! Köszönjük!",
+      "spokenText": "Ez a hely kész az ünnepre! Köszönjük!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "explore.helper"
+      ],
+      "text": "Merre induljunk? Válassz egy helyet!",
+      "spokenText": "Merre induljunk? Válassz egy helyet!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "explore.discovery"
+      ],
+      "text": "Új felfedezés!",
+      "spokenText": "Új felfedezés!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "explore.allDone"
+      ],
+      "text": "Mind a nyolc kalandot felfedezted. Merre menjünk újra?",
+      "spokenText": "Mind a nyolc kalandot felfedezted. Merre menjünk újra?",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "explore.intro.camp"
+      ],
+      "text": "Keress helyet a kutyusnak, aztán nézd meg, hol élnek az állatok!",
+      "spokenText": "Keress helyet a kutyusnak, aztán nézd meg, hol élnek az állatok!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "explore.intro.atlas"
+      ],
+      "text": "Fedezz fel országokat és keresd meg a zászlópárokat!",
+      "spokenText": "Fedezz fel országokat és keresd meg a zászlópárokat!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "explore.intro.travels"
+      ],
+      "text": "Látogassunk el Magyarországra és az Egyesült Királyságba!",
+      "spokenText": "Látogassunk el Magyarországra és az Egyesült Királyságba!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "explore.intro.lookout"
+      ],
+      "text": "Keresd meg a folyókat, hegyeket és fővárosokat!",
+      "spokenText": "Keresd meg a folyókat, hegyeket és fővárosokat!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.hedgehog-post"
+      ],
+      "text": "Segíts Süninek kézbesíteni a meghívókat!",
+      "spokenText": "Segíts Süninek kézbesíteni a meghívókat!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.story-order"
+      ],
+      "text": "Rakd sorba a meghívó meséjének képeit!",
+      "spokenText": "Rakd sorba a meghívó meséjének képeit!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.opposites"
+      ],
+      "text": "Segíts kiválasztani az ünnepi táblákat!",
+      "spokenText": "Segíts kiválasztani az ünnepi táblákat!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.word-families"
+      ],
+      "text": "Válogasd szét a vendégek szókártyáit!",
+      "spokenText": "Válogasd szét a vendégek szókártyáit!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.acorn-shop"
+      ],
+      "text": "Vegyünk finomságokat az ünnepre!",
+      "spokenText": "Vegyünk finomságokat az ünnepre!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.color-sort"
+      ],
+      "text": "Válogasd szét az ajándékok színeit!",
+      "spokenText": "Válogasd szét az ajándékok színeit!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.how-many"
+      ],
+      "text": "Segíts megszámolni a piknikhez való dolgokat!",
+      "spokenText": "Segíts megszámolni a piknikhez való dolgokat!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.even-odd"
+      ],
+      "text": "Segíts elrendezni az ünnepi ülőhelyeket!",
+      "spokenText": "Segíts elrendezni az ünnepi ülőhelyeket!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.rainbow-mix"
+      ],
+      "text": "Keverj színeket az ünnepi díszekhez!",
+      "spokenText": "Keverj színeket az ünnepi díszekhez!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.busy-bees"
+      ],
+      "text": "Segíts a méheknek a virágoskertben!",
+      "spokenText": "Segíts a méheknek a virágoskertben!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.balloon-pop"
+      ],
+      "text": "Segíts előkészíteni a lufikat!",
+      "spokenText": "Segíts előkészíteni a lufikat!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.rhythm-copy"
+      ],
+      "text": "Gyakoroljuk el az ünnepi ritmust!",
+      "spokenText": "Gyakoroljuk el az ünnepi ritmust!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.bridge-builder"
+      ],
+      "text": "Segíts mindenkinek átkelni a folyón!",
+      "spokenText": "Segíts mindenkinek átkelni a folyón!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.lily-pads"
+      ],
+      "text": "Keress utat a tavirózsák között!",
+      "spokenText": "Keress utat a tavirózsák között!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.shadow-match"
+      ],
+      "text": "Keresd meg a lámpásaink formáit!",
+      "spokenText": "Keresd meg a lámpásaink formáit!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.maze-dash"
+      ],
+      "text": "Keresd meg az ünnepre vezető utat!",
+      "spokenText": "Keresd meg az ünnepre vezető utat!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.forest-feast"
+      ],
+      "text": "Keress jó helyet minden barátunknak!",
+      "spokenText": "Keress jó helyet minden barátunknak!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.animal-sounds"
+      ],
+      "text": "Figyelj, és keresd meg az erdei barátainkat!",
+      "spokenText": "Figyelj, és keresd meg az erdei barátainkat!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.clock-catch"
+      ],
+      "text": "Keresd meg az ünnep időpontját!",
+      "spokenText": "Keresd meg az ünnep időpontját!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.m.firefly-night"
+      ],
+      "text": "Gyűjts szentjánosbogarakat a lámpásokhoz!",
+      "spokenText": "Gyűjts szentjánosbogarakat a lámpásokhoz!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.hedgehog-post"
+      ],
+      "text": "Útra keltek a meghívók!",
+      "spokenText": "Útra keltek a meghívók!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.story-order"
+      ],
+      "text": "Elkészült a meghívó meséje!",
+      "spokenText": "Elkészült a meghívó meséje!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.opposites"
+      ],
+      "text": "Elkészültek az ünnepi táblák!",
+      "spokenText": "Elkészültek az ünnepi táblák!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.word-families"
+      ],
+      "text": "Levélfüzér várja a barátainkat!",
+      "spokenText": "Levélfüzér várja a barátainkat!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.acorn-shop"
+      ],
+      "text": "Már világít a bolt lámpása!",
+      "spokenText": "Már világít a bolt lámpása!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.color-sort"
+      ],
+      "text": "Elkészültek a szalagos kosarak!",
+      "spokenText": "Elkészültek a szalagos kosarak!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.how-many"
+      ],
+      "text": "Megtelt a piknikkosarunk!",
+      "spokenText": "Megtelt a piknikkosarunk!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.even-odd"
+      ],
+      "text": "Készen állnak a padok a barátainknak!",
+      "spokenText": "Készen állnak a padok a barátainknak!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.rainbow-mix"
+      ],
+      "text": "Elkészült a színes zászlófüzér!",
+      "spokenText": "Elkészült a színes zászlófüzér!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.busy-bees"
+      ],
+      "text": "A kert is készen áll az ünnepre!",
+      "spokenText": "A kert is készen áll az ünnepre!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.balloon-pop"
+      ],
+      "text": "Elkészült a színes luficsokor!",
+      "spokenText": "Elkészült a színes luficsokor!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.rhythm-copy"
+      ],
+      "text": "Megvan az ünnepi ritmus!",
+      "spokenText": "Megvan az ünnepi ritmus!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.bridge-builder"
+      ],
+      "text": "Kigyúltak a híd fényei!",
+      "spokenText": "Kigyúltak a híd fényei!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.lily-pads"
+      ],
+      "text": "Elkészült a tavon átvezető ösvény!",
+      "spokenText": "Elkészült a tavon átvezető ösvény!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.shadow-match"
+      ],
+      "text": "Elkészültek a mintás lámpások!",
+      "spokenText": "Elkészültek a mintás lámpások!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.maze-dash"
+      ],
+      "text": "Már útjelzők vezetik a barátainkat!",
+      "spokenText": "Már útjelzők vezetik a barátainkat!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.forest-feast"
+      ],
+      "text": "Készen áll az ünnepi lakoma!",
+      "spokenText": "Készen áll az ünnepi lakoma!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.animal-sounds"
+      ],
+      "text": "Gyülekeznek az erdei barátaink!",
+      "spokenText": "Gyülekeznek az erdei barátaink!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.clock-catch"
+      ],
+      "text": "Az ünnepi óra is készen áll!",
+      "spokenText": "Az ünnepi óra is készen áll!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "adventure.r.firefly-night"
+      ],
+      "text": "Már ragyognak a lámpásaink!",
+      "spokenText": "Már ragyognak a lámpásaink!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "how-many.count"
+      ],
+      "text": "Hány darab?",
+      "spokenText": "Hány darab?",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "how-many.look"
+      ],
+      "text": "Figyelj!",
+      "spokenText": "Figyelj!",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "how-many.howMany"
+      ],
+      "text": "Hány darab volt?",
+      "spokenText": "Hány darab volt?",
+      "existingFile": null
+    },
+    {
+      "locale": "hu",
+      "keys": [
+        "how-many.exact"
+      ],
+      "text": "Pontosan!",
+      "spokenText": "Pontosan!",
+      "existingFile": null
+    }
+  ]
+}

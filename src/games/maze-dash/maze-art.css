@@ -1,0 +1,33 @@
+/* Painted maze: directional mouse facing and brief movement response. */
+/* Import this file from Garden.tsx only; do not add to styles.css. */
+
+/* Smooth direction rotation — rotates around the mouse's local origin (0,0). */
+.md-mouse-dir {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.2s ease-out;
+}
+
+/* Brief squish on each step, re-triggered by React key change. */
+.md-moved {
+  animation: mdSquish 0.18s ease-out;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@keyframes mdSquish {
+  0%   { transform: scaleX(1.15) scaleY(0.85); }
+  60%  { transform: scaleX(0.96) scaleY(1.04); }
+  100% { transform: none; }
+}
+
+/* Respect prefers-reduced-motion: suppress transitions and animations. */
+@media (prefers-reduced-motion: reduce) {
+  .md-mouse,
+  .md-mouse-dir {
+    transition: none;
+  }
+  .md-moved {
+    animation: none;
+  }
+}

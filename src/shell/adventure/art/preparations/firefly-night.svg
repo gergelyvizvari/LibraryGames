@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1448" height="1086" viewBox="0 0 1448 1086" fill="none">
+<defs>
+<linearGradient id="paper" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff2c7"/><stop offset=".48" stop-color="#edc77c"/><stop offset="1" stop-color="#ba7737"/></linearGradient>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78a18a"/><stop offset=".38" stop-color="#397c70"/><stop offset="1" stop-color="#1f4d4d"/></linearGradient>
+<linearGradient id="rose" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#edab87"/><stop offset=".5" stop-color="#c56a63"/><stop offset="1" stop-color="#874b4d"/></linearGradient>
+<radialGradient id="warm"><stop stop-color="#fff5c5" stop-opacity=".7"/><stop offset=".28" stop-color="#ffd889" stop-opacity=".34"/><stop offset="1" stop-color="#ffc96d" stop-opacity="0"/></radialGradient>
+<linearGradient id="wax" x2=".3" y2="1"><stop stop-color="#fff2c3"/><stop offset=".7" stop-color="#e2bf79"/><stop offset="1" stop-color="#ac6f38"/></linearGradient>
+<filter id="shade" x="-.5" y="-.5" width="2" height="2"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#493321" flood-opacity=".28"/></filter>
+</defs>
+<circle cx="1005" cy="860" r="190" fill="url(#warm)"/><circle cx="910" cy="746" r="22" fill="url(#warm)"/><circle cx="910" cy="746" r="4" fill="#fff1b4"/><circle cx="1018" cy="706" r="22" fill="url(#warm)"/><circle cx="1018" cy="706" r="3" fill="#fff1b4"/><circle cx="1067" cy="770" r="22" fill="url(#warm)"/><circle cx="1067" cy="770" r="4" fill="#fff1b4"/><circle cx="954" cy="812" r="22" fill="url(#warm)"/><circle cx="954" cy="812" r="3" fill="#fff1b4"/><circle cx="1151" cy="730" r="22" fill="url(#warm)"/><circle cx="1151" cy="730" r="4" fill="#fff1b4"/><circle cx="994" cy="651" r="22" fill="url(#warm)"/><circle cx="994" cy="651" r="3" fill="#fff1b4"/><circle cx="1100" cy="680" r="22" fill="url(#warm)"/><circle cx="1100" cy="680" r="4" fill="#fff1b4"/><circle cx="928" cy="680" r="22" fill="url(#warm)"/><circle cx="928" cy="680" r="3" fill="#fff1b4"/>
+</svg>

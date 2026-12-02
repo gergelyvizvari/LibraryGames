@@ -5,9 +5,13 @@ const MUTE_KEY = 'lg.muted'
 let ctx: AudioContext | null = null
 let muted = readMuted()
 
+/** DEV-ONLY: redirect mute persistence to an in-memory adapter for the review harness. */
+let _muteStorage: Pick<Storage, 'getItem' | 'setItem'> | null = null
+export function _setMuteStorage(s: Pick<Storage, 'getItem' | 'setItem'> | null) { _muteStorage = s }
+
 function readMuted() {
   try {
-    return localStorage.getItem(MUTE_KEY) === '1'
+    return (_muteStorage ?? localStorage).getItem(MUTE_KEY) === '1'
   } catch {
     return false
   }
@@ -110,7 +114,7 @@ export const sound = {
   setMuted(value: boolean) {
     muted = value
     try {
-      localStorage.setItem(MUTE_KEY, value ? '1' : '0')
+      (_muteStorage ?? localStorage).setItem(MUTE_KEY, value ? '1' : '0')
     } catch {
       // storage unavailable
     }

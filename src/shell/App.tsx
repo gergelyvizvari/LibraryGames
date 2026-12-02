@@ -8,6 +8,8 @@ import { WorldMap } from './map/WorldMap'
 import { BookHome } from './book/BookHome'
 import { AdventureMap } from './adventure/AdventureMap'
 import { recordMission } from './adventure/chapter'
+import { ExplorerValley } from './adventure/ExplorerValley'
+import { recordDiscovery, VALLEY_GAMES, saveValleyNav, stationOfGame } from './adventure/valley'
 import { nextGame } from './next'
 import { Privacy } from './Privacy'
 import { Stickers } from './Stickers'
@@ -45,7 +47,9 @@ export function App() {
   const go = (hash: string) => {
     location.hash = hash
   }
-  const game = route.id ? gameById(route.id) : undefined
+  // For expeditions, only accept valid VALLEY_GAMES IDs
+  const isValidExpedition = !!route.id && route.mode === 'expedition' && VALLEY_GAMES.has(route.id)
+  const game = (route.mode === 'expedition' && !isValidExpedition) ? undefined : route.id ? gameById(route.id) : undefined
   // The screen shown before this one, so the map knows which game the player has just left.
   const before = useRef(route)
   useEffect(() => {
@@ -53,16 +57,18 @@ export function App() {
   }, [route])
   // Where "back" leads from a game or the album: the list or the map, whichever the player came from.
   const home = useRef('/')
-  if (!route.id && (route.mode === 'map' || route.mode === undefined || route.mode === '' || route.mode === 'games')) home.current = route.mode === 'map' ? '/map' : route.mode === 'games' ? '/games' : '/'
+  if (!route.id && (route.mode === 'map' || route.mode === undefined || route.mode === '' || route.mode === 'games' || route.mode === 'explore')) home.current = route.mode === 'map' ? '/map' : route.mode === 'games' ? '/games' : route.mode === 'explore' ? '/explore' : '/'
   const left = before.current.id ? gameById(before.current.id)?.meta.id : undefined
   const play = (id: string, daily?: boolean) => go(`/${daily ? 'daily' : 'play'}/${id}`)
-  // The map and scene games fill the window and never scroll; the games list and the album are as wide but scroll.
+  // Expedition: a valley game played from Explorer Valley (like quest but for the valley region).
   const onMap = route.mode === 'map'
   const onAdventure = !game && route.mode === 'adventure'
+  const onExplore = !game && (route.mode === 'explore' || (route.mode === 'expedition' && !isValidExpedition))
   const quest = !!game && route.mode === 'quest'
+  const expedition = !!game && route.mode === 'expedition' && isValidExpedition
   const onBook = !game && (route.mode === undefined || route.mode === '' || route.mode === 'book')
-  const full = game ? !!game.meta.scene : onMap || onBook || onAdventure
-  const wide = !game && !onMap && !onBook && !onAdventure && route.mode !== 'privacy'
+  const full = game ? !!game.meta.scene : onMap || onBook || onAdventure || onExplore
+  const wide = !game && !onMap && !onBook && !onAdventure && !onExplore && route.mode !== 'privacy'
 
   return (
     <LocaleContext.Provider value={locale}>
@@ -73,17 +79,30 @@ export function App() {
             game={game}
             seed={route.mode === 'daily' ? daySeed() : undefined}
             daily={route.mode === 'daily'}
-            onHome={() => go(quest ? '/adventure' : home.current)}
-            onNext={quest ? undefined : () => go(`/play/${nextGame(game.meta.id).meta.id}`)}
-            onDone={quest ? () => recordMission(game.meta.id) : undefined}
+            onHome={() => {
+              if (expedition) {
+                const stationId = stationOfGame(game.meta.id)
+                if (stationId) saveValleyNav({ station: stationId, game: game.meta.id })
+              }
+              go(quest ? '/adventure' : expedition ? '/explore' : home.current)
+            }}
+            onNext={quest || expedition ? undefined : () => go(`/play/${nextGame(game.meta.id).meta.id}`)}
+            onDone={quest ? () => recordMission(game.meta.id) : expedition ? () => {
+              const stationId = stationOfGame(game.meta.id)
+              if (stationId) saveValleyNav({ station: stationId, game: game.meta.id })
+              recordDiscovery(game.meta.id)
+            } : undefined}
             quest={quest}
+            expedition={expedition}
           />
         ) : route.mode === 'privacy' ? (
           <Privacy onHome={() => go('/')} />
         ) : route.mode === 'stickers' ? (
           <Stickers onHome={() => go(home.current)} onPlay={play} />
+        ) : onExplore ? (
+          <ExplorerValley onPlay={(id) => go(`/expedition/${id}`)} onBook={() => go('/')} onRegion={() => go('/adventure')} onLocale={changeLocale} />
         ) : onAdventure ? (
-          <AdventureMap onPlay={(id) => go(`/quest/${id}`)} onBook={() => go('/')} onLocale={changeLocale} />
+          <AdventureMap onPlay={(id) => go(`/quest/${id}`)} onBook={() => go('/')} onLocale={changeLocale} onRegion={() => go('/explore')} />
         ) : onBook ? (
           <BookHome onPlay={play} onLocale={changeLocale} onStickers={() => go('/stickers')} onAllGames={() => go('/games')} onAdventure={() => go('/adventure')} />
         ) : onMap ? (

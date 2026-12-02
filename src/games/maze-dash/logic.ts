@@ -56,6 +56,22 @@ export function step(maze: Maze, cell: number, dir: number) {
   return cell + dy * maze.w + dx
 }
 
+/** Mouse facing degrees for each direction (asset faces south = 0°). */
+export const DIR_ANGLE: Record<number, number> = { [N]: 180, [E]: -90, [S]: 0, [W]: 90 }
+
+/**
+ * Returns the new accumulated facing angle for a smooth CSS rotation transition.
+ * Always takes the shortest angular path (≤ 180°) to avoid spinning past ±180°.
+ */
+export function shortestFacing(current: number, dir: number): number {
+  const target = DIR_ANGLE[dir]
+  if (target === undefined) return current
+  let delta = target - ((current % 360) + 360) % 360
+  if (delta > 180) delta -= 360
+  if (delta < -180) delta += 360
+  return current + delta
+}
+
 /** Every cell can be reached from the start. */
 export function reachable(maze: Maze) {
   const seen = new Set([0])
