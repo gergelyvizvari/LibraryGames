@@ -30,8 +30,9 @@ function FacebookGlyph() {
  * A share button that opens a small menu: Facebook, copy the link, and the phone's own share sheet where there is one.
  * `label` shows next to the glyph; without it the button is a small round icon button.
  * `up` opens the menu above the button (for buttons near the bottom of a card).
+ * `glyph` optionally overrides the outer trigger button's glyph (menu keeps default ShareGlyph).
  */
-export function ShareButton({ data, label, hint, up = false }: { data: () => ShareData; label?: string; hint: string; up?: boolean }) {
+export function ShareButton({ data, label, hint, up = false, glyph }: { data: () => ShareData; label?: string; hint: string; up?: boolean; glyph?: React.ReactNode }) {
   const t = useT()
   const later = useTimeouts()
   const [open, setOpen] = useState(false)
@@ -78,7 +79,7 @@ export function ShareButton({ data, label, hint, up = false }: { data: () => Sha
         aria-haspopup="menu"
         aria-expanded={open}
       >
-        <ShareGlyph />
+        {glyph ?? <ShareGlyph />}
         {label && <span>{label}</span>}
       </button>
       {open && (

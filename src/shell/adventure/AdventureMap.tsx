@@ -5,6 +5,7 @@ import './explorer-valley.css'
 import { Icon } from '../../kit/icon'
 import { sound } from '../../kit/sound'
 import { speak, stopSpeaking } from '../../kit/voice'
+import { useCompactLayout } from '../../kit/useCompactLayout'
 import { Tools } from '../Tools'
 import forest from './art/lantern-forest-clean.webp'
 import locationVillage from './art/location-village-scale-v2.webp'
@@ -101,6 +102,7 @@ export function AdventureMap({
 }) {
   const t = useT()
   const locale = useLocale()
+  const compact = useCompactLayout()
   const [chapter, setChapter] = useState(loadChapter)
   const [lit] = useState(peekJustLit)
   useEffect(() => clearJustLit(), [])
@@ -523,7 +525,7 @@ export function AdventureMap({
             <span className="adv-progress-bar-fill" style={{ width: `${(chapter.completed.length / ACTIVITIES.length) * 100}%` }} />
           </span>
         </div>
-        <Tools onLocale={onLocale} />
+        <Tools onLocale={onLocale} compact={compact} />
       </div>
 
       {/* Region strip: separate row below top bar, only when second region is available */}

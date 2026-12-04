@@ -37,6 +37,7 @@ const en = {
   language: 'Language: {name}',
   'lang.en': 'English',
   'lang.hu': 'Magyar',
+  'tools.more': 'More',
   pause: 'Pause',
   resume: 'Keep playing',
   quit: 'Stop game',
@@ -254,6 +255,9 @@ const en = {
   'explore.intro.atlas': 'Discover countries and find matching flags!',
   'explore.intro.travels': "Let\u2019s visit Hungary and the United Kingdom!",
   'explore.intro.lookout': 'Find rivers, mountains and capital cities!',
+  'book.done': 'Done',
+  'book.arrange': 'Arrange',
+  'book.skipIntro': 'Skip',
 }
 
 export default en

@@ -2,7 +2,7 @@ import { useT } from '../i18n'
 import { sound } from './sound'
 
 /** The heart that keeps a game among the favourites: an outline when off, rose when on. */
-export function FavButton({ on, onToggle, className = '' }: { on: boolean; onToggle: () => void; className?: string }) {
+export function FavButton({ on, onToggle, className = '', tabIndex }: { on: boolean; onToggle: () => void; className?: string; tabIndex?: number }) {
   const t = useT()
   const label = t(on ? 'fav.remove' : 'fav.add')
   return (
@@ -11,6 +11,7 @@ export function FavButton({ on, onToggle, className = '' }: { on: boolean; onTog
       aria-label={label}
       aria-pressed={on}
       title={label}
+      tabIndex={tabIndex}
       onClick={(e) => {
         e.stopPropagation()
         sound.tap()

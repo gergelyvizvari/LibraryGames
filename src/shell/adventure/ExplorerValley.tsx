@@ -4,6 +4,7 @@ import { makeGameT, useLocale, useT, type AppKey, type Locale } from '../../i18n
 import { Icon } from '../../kit/icon'
 import { sound } from '../../kit/sound'
 import { speak, stopSpeaking } from '../../kit/voice'
+import { useCompactLayout } from '../../kit/useCompactLayout'
 import { Tools } from '../Tools'
 import valleyArt from './art/explorer-valley-v1.webp'
 import {
@@ -60,6 +61,7 @@ export function ExplorerValley({
 }) {
   const t = useT()
   const locale = useLocale()
+  const compact = useCompactLayout()
   const [valley, setValley] = useState<ValleyCompletion>(loadValley)
   const [justDiscoveredGame] = useState(peekJustDiscovered)
   useEffect(() => clearJustDiscovered(), [])
@@ -300,7 +302,7 @@ export function ExplorerValley({
           <span className="adv-progress-num">{valley.completed.length}</span>
           <span className="adv-progress-sep">/8</span>
         </div>
-        <Tools onLocale={onLocale} />
+        <Tools onLocale={onLocale} compact={compact} />
       </div>
 
       {/* Station navigation bar: always-visible direct access to all 4 stations */}

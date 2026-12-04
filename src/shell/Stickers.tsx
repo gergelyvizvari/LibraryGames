@@ -14,7 +14,7 @@ export function Stickers({ onHome, onPlay }: { onHome: () => void; onPlay: (id: 
   const total = pages.reduce((n, g) => n + stickerCount(progress, g.meta.id), 0)
 
   return (
-    <div className="book">
+    <div className="sticker-album">
       <div className="book-in album">
         <div className="book-top">
           <button className="wm-pill" onClick={onHome}>
@@ -22,7 +22,7 @@ export function Stickers({ onHome, onPlay }: { onHome: () => void; onPlay: (id: 
               <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" />
               <path d="M9 4v14M15 6v14" fill="none" stroke="#fffaf0" strokeWidth="1.6" />
             </svg>
-            {t('map.open')}
+            {t('home')}
           </button>
         </div>
         <header className="book-head">

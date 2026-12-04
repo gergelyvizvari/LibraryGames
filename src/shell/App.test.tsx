@@ -1,34 +1,24 @@
 /**
- * App route tests: expedition routing, Back nav save, foreign-route fallback.
- * Heavy components are mocked; GameFrame exposes Back and Done buttons.
+ * App route tests: game play, legacy route fallback to book, privacy/stickers.
+ * Heavy components are mocked; GameFrame exposes Back button.
  */
 
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import {
-  _resetValleyForTest,
-  _setStorageForReview,
-  loadValleyNav,
-  saveValleyNav,
-} from './adventure/valley'
 import { App } from './App'
+
+// ---- Fake classic (non-scene) game for testing ----
+
+const fakeClassicGame = {
+  meta: { id: 'fake-classic', skill: 'logic', icon: () => null, color: '#000', added: '2025-01-01' },
+  strings: { en: { title: 'Fake', howTo: 'Fake' } },
+  load: () => Promise.resolve({ default: () => null }),
+}
 
 // ---- Mock heavy leaf components ----
 
-vi.mock('./adventure/ExplorerValley', () => ({
-  ExplorerValley: () => <div data-testid="explorer-valley" />,
-}))
-vi.mock('./adventure/AdventureMap', () => ({
-  AdventureMap: () => <div data-testid="adventure-map" />,
-}))
 vi.mock('./book/BookHome', () => ({
   BookHome: () => <div data-testid="book-home" />,
-}))
-vi.mock('./map/WorldMap', () => ({
-  WorldMap: () => <div data-testid="world-map" />,
-}))
-vi.mock('./Home', () => ({
-  Home: () => <div data-testid="home" />,
 }))
 vi.mock('./Stickers', () => ({
   Stickers: () => <div data-testid="stickers" />,
@@ -37,23 +27,21 @@ vi.mock('./Privacy', () => ({
   Privacy: () => <div data-testid="privacy" />,
 }))
 vi.mock('../kit/GameFrame', () => ({
-  GameFrame: ({ onHome, onDone, game }: { onHome: () => void; onDone?: () => void; game: { meta: { id: string } } }) => (
+  GameFrame: ({ onHome, game }: { onHome: () => void; game: { meta: { id: string } } }) => (
     <div data-testid="game-frame" data-game={game?.meta?.id}>
       <button data-testid="back-btn" onClick={onHome}>Back</button>
-      {onDone && <button data-testid="done-btn" onClick={onDone}>Done</button>}
     </div>
   ),
 }))
 
-// ---- Storage helper ----
-
-function memStorage() {
-  const store = new Map<string, string>()
+// ---- Extend registry to include a non-scene game for testing ----
+vi.mock('../games/registry', async (importOriginal) => {
+  const orig = await importOriginal<typeof import('../games/registry')>()
   return {
-    getItem: (k: string) => store.get(k) ?? null,
-    setItem: (k: string, v: string) => { store.set(k, v) },
+    ...orig,
+    gameById: (id: string) => id === 'fake-classic' ? fakeClassicGame : orig.gameById(id),
   }
-}
+})
 
 beforeEach(() => {
   window.location.hash = ''
@@ -61,132 +49,245 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
-  _resetValleyForTest()
   window.location.hash = ''
 })
 
 // ============================================================
-// 1. Direct expedition Back saves station+game, navigates /explore
+// 1. Normal game routes work
 // ============================================================
 
-describe('expedition Back nav', () => {
-  it('direct /expedition/puppy-spots Back saves camp station and game', () => {
-    const storage = memStorage()
-    _resetValleyForTest()
-    _setStorageForReview(storage)
-
-    window.location.hash = '#/expedition/puppy-spots'
+describe('game play routes', () => {
+  it('#/play/hedgehog-post renders GameFrame', () => {
+    window.location.hash = '#/play/hedgehog-post'
     render(<App />)
-
-    // GameFrame must be rendered with the correct game
-    const frame = screen.getByTestId('game-frame')
-    expect(frame.dataset.game).toBe('puppy-spots')
-
-    // Click Back (onHome callback)
-    fireEvent.click(screen.getByTestId('back-btn'))
-
-    // Valley nav must be saved with camp+puppy-spots
-    const nav = loadValleyNav()
-    expect(nav.station).toBe('camp')
-    expect(nav.game).toBe('puppy-spots')
-
-    // Hash must route to /explore
-    expect(window.location.hash).toBe('#/explore')
+    expect(screen.getByTestId('game-frame')).toBeTruthy()
+    expect(screen.getByTestId('game-frame').dataset.game).toBe('hedgehog-post')
   })
 
-  it('direct /expedition/blind-map Back saves atlas station and game', () => {
-    const storage = memStorage()
-    _resetValleyForTest()
-    _setStorageForReview(storage)
-
-    window.location.hash = '#/expedition/blind-map'
+  it('#/daily/flag-friends renders GameFrame', () => {
+    window.location.hash = '#/daily/flag-friends'
     render(<App />)
-
-    expect(screen.getByTestId('game-frame').dataset.game).toBe('blind-map')
-    fireEvent.click(screen.getByTestId('back-btn'))
-
-    const nav = loadValleyNav()
-    expect(nav.station).toBe('atlas')
-    expect(nav.game).toBe('blind-map')
-    expect(window.location.hash).toBe('#/explore')
+    expect(screen.getByTestId('game-frame')).toBeTruthy()
+    expect(screen.getByTestId('game-frame').dataset.game).toBe('flag-friends')
   })
 
-  it('pre-existing nav is overwritten on Back with new station+game', () => {
-    const storage = memStorage()
-    _resetValleyForTest()
-    _setStorageForReview(storage)
-    // Seed with a different station
-    saveValleyNav({ station: 'lookout', game: 'river-mountain' })
-
-    window.location.hash = '#/expedition/continent-sort'
+  it('Back from game navigates to book', () => {
+    window.location.hash = '#/play/hedgehog-post'
     render(<App />)
-
     fireEvent.click(screen.getByTestId('back-btn'))
-
-    const nav = loadValleyNav()
-    expect(nav.station).toBe('camp')
-    expect(nav.game).toBe('continent-sort')
-  })
-
-  it('Done (onDone) also saves station+game and does not navigate away on its own', () => {
-    const storage = memStorage()
-    _resetValleyForTest()
-    _setStorageForReview(storage)
-
-    window.location.hash = '#/expedition/capital-match'
-    render(<App />)
-
-    fireEvent.click(screen.getByTestId('done-btn'))
-
-    const nav = loadValleyNav()
-    expect(nav.station).toBe('lookout')
-    expect(nav.game).toBe('capital-match')
-    // onDone does not navigate; hash stays on expedition
-    expect(window.location.hash).toBe('#/expedition/capital-match')
+    expect(window.location.hash).toBe('#/')
   })
 })
 
 // ============================================================
-// 2. Foreign / unknown expedition routes render ExplorerValley
+// 2. Quest and expedition routes work for valid games
 // ============================================================
 
-describe('foreign and unknown expedition routes', () => {
-  it('/expedition/unknown-game renders ExplorerValley', () => {
-    window.location.hash = '#/expedition/unknown-game'
+describe('quest and expedition routes', () => {
+  it('#/quest/puppy-spots renders GameFrame', () => {
+    window.location.hash = '#/quest/puppy-spots'
     render(<App />)
-    expect(screen.getByTestId('explorer-valley')).toBeTruthy()
-    expect(screen.queryByTestId('game-frame')).toBeNull()
+    expect(screen.getByTestId('game-frame')).toBeTruthy()
+    expect(screen.getByTestId('game-frame').dataset.game).toBe('puppy-spots')
   })
 
-  it('/expedition/hedgehog-post (forest game, not valley) renders ExplorerValley', () => {
-    window.location.hash = '#/expedition/hedgehog-post'
-    render(<App />)
-    expect(screen.getByTestId('explorer-valley')).toBeTruthy()
-    expect(screen.queryByTestId('game-frame')).toBeNull()
-  })
-
-  it('/expedition/ (empty id) renders ExplorerValley', () => {
-    window.location.hash = '#/expedition/'
-    render(<App />)
-    expect(screen.getByTestId('explorer-valley')).toBeTruthy()
-  })
-
-  it('valid expedition route renders GameFrame, not ExplorerValley', () => {
+  it('#/expedition/flag-friends renders GameFrame', () => {
     window.location.hash = '#/expedition/flag-friends'
     render(<App />)
     expect(screen.getByTestId('game-frame')).toBeTruthy()
-    expect(screen.queryByTestId('explorer-valley')).toBeNull()
+    expect(screen.getByTestId('game-frame').dataset.game).toBe('flag-friends')
+  })
+
+  it('Back from quest navigates to book', () => {
+    window.location.hash = '#/quest/puppy-spots'
+    render(<App />)
+    fireEvent.click(screen.getByTestId('back-btn'))
+    expect(window.location.hash).toBe('#/')
+  })
+
+  it('Back from expedition navigates to book', () => {
+    window.location.hash = '#/expedition/flag-friends'
+    render(<App />)
+    fireEvent.click(screen.getByTestId('back-btn'))
+    expect(window.location.hash).toBe('#/')
   })
 })
 
 // ============================================================
-// 3. /explore renders ExplorerValley
+// 3. Invalid game routes render book
 // ============================================================
 
-describe('/explore route', () => {
-  it('#/explore renders ExplorerValley', () => {
+describe('invalid game routes', () => {
+  it('#/play/unknown-game renders BookHome', () => {
+    window.location.hash = '#/play/unknown-game'
+    render(<App />)
+    expect(screen.getByTestId('book-home')).toBeTruthy()
+    expect(screen.queryByTestId('game-frame')).toBeNull()
+  })
+
+  it('#/quest/unknown-game renders BookHome', () => {
+    window.location.hash = '#/quest/unknown-game'
+    render(<App />)
+    expect(screen.getByTestId('book-home')).toBeTruthy()
+    expect(screen.queryByTestId('game-frame')).toBeNull()
+  })
+
+  it('#/expedition/unknown-game renders BookHome', () => {
+    window.location.hash = '#/expedition/unknown-game'
+    render(<App />)
+    expect(screen.getByTestId('book-home')).toBeTruthy()
+    expect(screen.queryByTestId('game-frame')).toBeNull()
+  })
+})
+
+// ============================================================
+// 4. Legacy routes render book
+// ============================================================
+
+describe('legacy routes fallback to book', () => {
+  it('#/adventure renders BookHome', () => {
+    window.location.hash = '#/adventure'
+    render(<App />)
+    expect(screen.getByTestId('book-home')).toBeTruthy()
+  })
+
+  it('#/explore renders BookHome', () => {
     window.location.hash = '#/explore'
     render(<App />)
-    expect(screen.getByTestId('explorer-valley')).toBeTruthy()
+    expect(screen.getByTestId('book-home')).toBeTruthy()
+  })
+
+  it('#/map renders BookHome', () => {
+    window.location.hash = '#/map'
+    render(<App />)
+    expect(screen.getByTestId('book-home')).toBeTruthy()
+  })
+
+  it('#/games renders BookHome', () => {
+    window.location.hash = '#/games'
+    render(<App />)
+    expect(screen.getByTestId('book-home')).toBeTruthy()
+  })
+})
+
+// ============================================================
+// 5. Unknown routes render book
+// ============================================================
+
+describe('unknown routes', () => {
+  it('#/ renders BookHome', () => {
+    window.location.hash = '#/'
+    render(<App />)
+    expect(screen.getByTestId('book-home')).toBeTruthy()
+  })
+
+  it('#/unknown renders BookHome', () => {
+    window.location.hash = '#/unknown'
+    render(<App />)
+    expect(screen.getByTestId('book-home')).toBeTruthy()
+  })
+
+  it('empty hash renders BookHome', () => {
+    window.location.hash = ''
+    render(<App />)
+    expect(screen.getByTestId('book-home')).toBeTruthy()
+  })
+})
+
+// ============================================================
+// 6. Privacy and stickers routes
+// ============================================================
+
+describe('privacy and stickers routes', () => {
+  it('#/privacy renders Privacy', () => {
+    window.location.hash = '#/privacy'
+    render(<App />)
+    expect(screen.getByTestId('privacy')).toBeTruthy()
+  })
+
+  it('#/stickers renders Stickers', () => {
+    window.location.hash = '#/stickers'
+    render(<App />)
+    expect(screen.getByTestId('stickers')).toBeTruthy()
+  })
+})
+
+// ============================================================
+// 7. App routing CSS class regression tests for scroll locks
+// ============================================================
+
+describe('app routing CSS classes for scrollable/fullscreen', () => {
+  it('BookHome launcher uses app-full (scroll locked)', () => {
+    window.location.hash = '#/'
+    const { container } = render(<App />)
+    const main = container.querySelector('main')
+    expect(main?.className).toMatch(/app-full/)
+  })
+
+  it('legacy/unknown routes use app-full (book fallback)', () => {
+    window.location.hash = '#/adventure'
+    const { container } = render(<App />)
+    const main = container.querySelector('main')
+    expect(main?.className).toMatch(/app-full/)
+  })
+
+  it('stickers album does NOT use app-full (scrollable)', () => {
+    window.location.hash = '#/stickers'
+    const { container } = render(<App />)
+    const main = container.querySelector('main')
+    expect(main?.className).not.toMatch(/app-full/)
+    expect(main?.className).toMatch(/app app-wide/)
+  })
+
+  it('privacy does NOT use app-full (scrollable)', () => {
+    window.location.hash = '#/privacy'
+    const { container } = render(<App />)
+    const main = container.querySelector('main')
+    expect(main?.className).not.toMatch(/app-full/)
+    expect(main?.className).toMatch(/^app$/)
+  })
+
+  it('scene game uses app-full', () => {
+    window.location.hash = '#/play/blind-map'
+    const { container } = render(<App />)
+    const main = container.querySelector('main')
+    expect(main?.className).toMatch(/app-full/)
+  })
+
+  it('classic (non-scene) game does NOT use app-full', () => {
+    window.location.hash = '#/play/fake-classic'
+    const { container } = render(<App />)
+    const main = container.querySelector('main')
+    expect(main?.className).not.toMatch(/app-full/)
+    expect(main?.className).toMatch(/^app$/)
+  })
+
+  it('daily scene game uses app-full', () => {
+    window.location.hash = '#/daily/blind-map'
+    const { container } = render(<App />)
+    const main = container.querySelector('main')
+    expect(main?.className).toMatch(/app-full/)
+  })
+
+  it('daily classic game does NOT use app-full', () => {
+    window.location.hash = '#/daily/fake-classic'
+    const { container } = render(<App />)
+    const main = container.querySelector('main')
+    expect(main?.className).not.toMatch(/app-full/)
+    expect(main?.className).toMatch(/^app$/)
+  })
+
+  it('quest legacy classic game does NOT use app-full', () => {
+    window.location.hash = '#/quest/fake-classic'
+    const { container } = render(<App />)
+    const main = container.querySelector('main')
+    expect(main?.className).not.toMatch(/app-full/)
+  })
+
+  it('expedition legacy classic game does NOT use app-full', () => {
+    window.location.hash = '#/expedition/fake-classic'
+    const { container } = render(<App />)
+    const main = container.querySelector('main')
+    expect(main?.className).not.toMatch(/app-full/)
   })
 })

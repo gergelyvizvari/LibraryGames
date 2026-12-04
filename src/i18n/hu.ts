@@ -39,6 +39,7 @@ const hu: Record<keyof typeof en, string> = {
   language: 'Nyelv: {name}',
   'lang.en': 'English',
   'lang.hu': 'Magyar',
+  'tools.more': 'Továbbiak',
   pause: 'Szünet',
   resume: 'Folytatom',
   quit: 'Kilépés',
@@ -258,6 +259,9 @@ const hu: Record<keyof typeof en, string> = {
   'explore.intro.atlas': 'Fedezz fel országokat és keresd meg a zászlópárokat!',
   'explore.intro.travels': 'Látogassunk el Magyarországra és az Egyesült Királyságba!',
   'explore.intro.lookout': 'Keresd meg a folyókat, hegyeket és fővárosokat!',
+  'book.done': 'Kész',
+  'book.arrange': 'Rendezés',
+  'book.skipIntro': 'Átugrás',
 }
 
 export default hu

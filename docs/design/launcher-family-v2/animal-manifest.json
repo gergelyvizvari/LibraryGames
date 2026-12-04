@@ -1,0 +1,260 @@
+{
+  "style": "Animal + one prop; shared teal background, full-body 70% height, warm upper-left light; all 51 games",
+  "items": [
+    {
+      "id": "acorn-shop",
+      "ref": "/Users/greg/code/libraryGames/src/games/acorn-shop/art/squirrel-happy.webp",
+      "prop": "a honey-gold pouch spilling three acorn coins"
+    },
+    {
+      "id": "anagram-race",
+      "ref": "/Users/greg/code/libraryGames/src/games/anagram-race/art/char-happy.webp",
+      "prop": "three chunky wooden letter tiles A B C held together"
+    },
+    {
+      "id": "animal-sounds",
+      "ref": "/Users/greg/code/libraryGames/src/games/animal-sounds/art/cow.webp",
+      "prop": "one large honey-gold handbell"
+    },
+    {
+      "id": "balloon-pop",
+      "ref": "/Users/greg/code/libraryGames/src/games/balloon-pop/art/otter-happy.webp",
+      "prop": "a bunch of three coral gold and cream balloons"
+    },
+    {
+      "id": "blind-map",
+      "ref": "/Users/greg/code/libraryGames/src/games/blind-map/art/char-happy.webp",
+      "prop": "one large toy globe with honey-gold stand"
+    },
+    {
+      "id": "bridge-builder",
+      "ref": "/Users/greg/code/libraryGames/src/games/bridge-builder/art/fox-happy.webp",
+      "prop": "one small arched honey-gold wooden bridge"
+    },
+    {
+      "id": "busy-bees",
+      "ref": "/Users/greg/code/libraryGames/src/games/busy-bees/art/bee-happy.webp",
+      "prop": "one large honey-gold flower with coral centre"
+    },
+    {
+      "id": "capital-match",
+      "ref": "/Users/greg/code/libraryGames/src/games/capital-match/art/char-happy.webp",
+      "prop": "one folded map with a big coral city-tower symbol"
+    },
+    {
+      "id": "clock-catch",
+      "ref": "/Users/greg/code/libraryGames/src/games/clock-catch/art/owl-happy.webp",
+      "prop": "one large round honey-gold clock with clear two hands"
+    },
+    {
+      "id": "color-sort",
+      "ref": "/Users/greg/code/libraryGames/src/games/color-sort/art/owl-happy.webp",
+      "prop": "one wooden tray holding three glass tubes of coral gold and teal liquid"
+    },
+    {
+      "id": "continent-sort",
+      "ref": "/Users/greg/code/libraryGames/src/games/continent-sort/art/char-happy.webp",
+      "prop": "one wide folded world map with simple continent silhouettes"
+    },
+    {
+      "id": "country-map",
+      "ref": "/Users/greg/code/libraryGames/src/games/country-map/art/stork-happy.webp",
+      "prop": "one folded map with a red white green ribbon and large coral location pin"
+    },
+    {
+      "id": "even-odd",
+      "ref": "/Users/greg/code/libraryGames/src/games/even-odd/art/hedgehog-happy.webp",
+      "prop": "one wooden sorting tray with two cups marked 2 and 3"
+    },
+    {
+      "id": "feed-monster",
+      "ref": "/Users/greg/code/libraryGames/src/games/feed-monster/art/monster-happy.webp",
+      "prop": "one large honey-gold cookie with three coral chips"
+    },
+    {
+      "id": "firefly-night",
+      "ref": "/Users/greg/code/libraryGames/src/games/firefly-night/art/bunny-happy.webp",
+      "prop": "one large glass jar containing three glowing golden fireflies"
+    },
+    {
+      "id": "flag-friends",
+      "ref": "/Users/greg/code/libraryGames/src/games/flag-friends/art/char-happy.webp",
+      "prop": "two matching wooden cards bearing identical red white green flags"
+    },
+    {
+      "id": "flash-read",
+      "ref": "/Users/greg/code/libraryGames/src/games/flash-read/art/char-happy.webp",
+      "prop": "one open honey-gold storybook with blank cream pages and coral ribbon"
+    },
+    {
+      "id": "forest-feast",
+      "ref": "/Users/greg/code/libraryGames/src/games/forest-feast/art/fox-happy.webp",
+      "prop": "one small cream and coral layer cake on a honey-gold platter"
+    },
+    {
+      "id": "grid-glow",
+      "ref": "/Users/greg/code/libraryGames/src/games/grid-glow/art/char-happy.webp",
+      "prop": "one chunky wooden 2 by 2 board with one glowing coral square"
+    },
+    {
+      "id": "hedgehog-post",
+      "ref": "/Users/greg/code/libraryGames/src/games/hedgehog-post/art/postman-happy.webp",
+      "prop": "one large cream envelope with coral wax seal"
+    },
+    {
+      "id": "how-many",
+      "ref": "/Users/greg/code/libraryGames/src/games/how-many/art/badger-happy.webp",
+      "prop": "one small honey-gold abacus with large coral beads"
+    },
+    {
+      "id": "letter-pop",
+      "ref": "/Users/greg/code/libraryGames/src/games/letter-pop/art/char-happy.webp",
+      "prop": "one large translucent bubble containing a honey-gold letter A"
+    },
+    {
+      "id": "lights-out",
+      "ref": "/Users/greg/code/libraryGames/src/games/lights-out/art/char-happy.webp",
+      "prop": "one short honey-gold starting-light bar with exactly five large red round lamps"
+    },
+    {
+      "id": "lily-pads",
+      "ref": "/Users/greg/code/libraryGames/src/games/lily-pads/art/frog-happy.webp",
+      "prop": "two large lily-pad cards bearing the same coral star"
+    },
+    {
+      "id": "maze-dash",
+      "ref": "/Users/greg/code/libraryGames/src/games/maze-dash/art/mouse.webp",
+      "prop": "one circular wooden maze board with a large honey-gold cheese wedge at its centre"
+    },
+    {
+      "id": "mirror-match",
+      "ref": "/Users/greg/code/libraryGames/src/games/mirror-match/art/char-happy.webp",
+      "prop": "one large oval honey-gold hand mirror reflecting a coral star"
+    },
+    {
+      "id": "mole-pop",
+      "ref": "/Users/greg/code/libraryGames/src/games/mole-pop/art/mole.webp",
+      "prop": "one large honey-gold star held above a simple soil mound"
+    },
+    {
+      "id": "number-line",
+      "ref": "/Users/greg/code/libraryGames/src/games/number-line/art/frog-happy.webp",
+      "prop": "one little wooden trail board with three stepping stones labelled 1 2 3"
+    },
+    {
+      "id": "number-ninja",
+      "ref": "/Users/greg/code/libraryGames/src/games/number-ninja/art/char-happy.webp",
+      "prop": "one chunky honey-gold number block engraved 3"
+    },
+    {
+      "id": "odd-one",
+      "ref": "/Users/greg/code/libraryGames/src/games/odd-one/art/magpie-happy.webp",
+      "prop": "one honey-gold magnifying glass with a coral star visible through its lens"
+    },
+    {
+      "id": "opposites",
+      "ref": "/Users/greg/code/libraryGames/src/games/opposites/art/char-happy.webp",
+      "prop": "one open wooden picture book with a golden sun on one page and cream moon on the other"
+    },
+    {
+      "id": "pair-rush",
+      "ref": "/Users/greg/code/libraryGames/src/games/pair-rush/art/mouse-happy.webp",
+      "prop": "two matching large wooden cards showing the same coral star"
+    },
+    {
+      "id": "pegasus-post",
+      "ref": "/Users/greg/code/libraryGames/src/games/pegasus-post/art/pegasus-happy.webp",
+      "prop": "one cream envelope with coral wax seal held in the mouth above a small mailbag"
+    },
+    {
+      "id": "puppy-spots",
+      "ref": "/Users/greg/code/libraryGames/src/games/puppy-spots/art/mama-happy.webp",
+      "prop": "one wooden 3 by 3 board with a single large coral paw token"
+    },
+    {
+      "id": "rainbow-mix",
+      "ref": "/Users/greg/code/libraryGames/src/games/rainbow-mix/art/unicorn-happy.webp",
+      "prop": "one honey-gold painters palette with three big coral blue and yellow paint spots"
+    },
+    {
+      "id": "rhyme-time",
+      "ref": "/Users/greg/code/libraryGames/src/games/rhyme-time/art/char-happy.webp",
+      "prop": "two joined honey-gold speech-bubble tiles with matching coral musical notes"
+    },
+    {
+      "id": "rhythm-copy",
+      "ref": "/Users/greg/code/libraryGames/src/games/rhythm-copy/art/bear-happy.webp",
+      "prop": "one large honey-gold hand drum with coral rim"
+    },
+    {
+      "id": "river-mountain",
+      "ref": "/Users/greg/code/libraryGames/src/games/river-mountain/art/char-happy.webp",
+      "prop": "one folded map with a broad blue river and two honey-gold mountain peaks"
+    },
+    {
+      "id": "sentence-builder",
+      "ref": "/Users/greg/code/libraryGames/src/games/sentence-builder/art/char-happy.webp",
+      "prop": "one wooden rail holding three big cream word tiles with simple short strokes"
+    },
+    {
+      "id": "sequence-echo",
+      "ref": "/Users/greg/code/libraryGames/src/games/sequence-echo/art/frog-happy.webp",
+      "prop": "two large handbells one coral and one blue held as a single bell pair"
+    },
+    {
+      "id": "shadow-match",
+      "ref": "/Users/greg/code/libraryGames/src/games/shadow-match/art/raccoon-happy.webp",
+      "prop": "one large honey-gold lantern casting a simple coral star shadow"
+    },
+    {
+      "id": "shape-spin",
+      "ref": "/Users/greg/code/libraryGames/src/games/shape-spin/art/char-happy.webp",
+      "prop": "one chunky coral triangular wooden block with a gold curved arrow"
+    },
+    {
+      "id": "simon-says",
+      "ref": "/Users/greg/code/libraryGames/src/games/simon-says/art/bear-happy.webp",
+      "prop": "one large honey-gold speech-bubble paddle with a coral exclamation mark, other paw raised"
+    },
+    {
+      "id": "story-order",
+      "ref": "/Users/greg/code/libraryGames/src/games/story-order/art/owl-happy.webp",
+      "prop": "three overlapping story cards showing seed sprout and flower"
+    },
+    {
+      "id": "stroop-clash",
+      "ref": "/Users/greg/code/libraryGames/src/games/stroop-clash/art/char-happy.webp",
+      "prop": "one large honey-gold paintbrush with coral paint tip"
+    },
+    {
+      "id": "tower-stack",
+      "ref": "/Users/greg/code/libraryGames/src/games/tower-stack/art/beaver-happy.webp",
+      "prop": "one small tower of three chunky honey-gold wooden blocks"
+    },
+    {
+      "id": "type-defender",
+      "ref": "/Users/greg/code/libraryGames/src/games/type-defender/art/char-happy.webp",
+      "prop": "one small honey-gold toy castle with coral roof and shield"
+    },
+    {
+      "id": "uk-map",
+      "ref": "/Users/greg/code/libraryGames/src/games/uk-map/art/hedgehog-happy.webp",
+      "prop": "one folded map with a small red white blue ribbon and a large coral location pin"
+    },
+    {
+      "id": "what-next",
+      "ref": "/Users/greg/code/libraryGames/src/games/what-next/art/char-happy.webp",
+      "prop": "one honey-gold pattern tray with circle star and question mark"
+    },
+    {
+      "id": "word-catch",
+      "ref": "/Users/greg/code/libraryGames/src/games/word-catch/art/fox-happy.webp",
+      "prop": "one large honey-gold wicker basket catching a bright coral-red apple"
+    },
+    {
+      "id": "word-families",
+      "ref": "/Users/greg/code/libraryGames/src/games/word-families/art/char-happy.webp",
+      "prop": "one compact wooden tray of three baskets marked with large leaf paw and apple symbols"
+    }
+  ]
+}

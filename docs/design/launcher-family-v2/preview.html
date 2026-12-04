@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Launcher Family v2 Preview</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: #f5f5f5;
+      padding: 2rem 1rem;
+      color: #333;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 1.5rem;
+      color: #555;
+    }
+
+    .featured-section {
+      margin-bottom: 4rem;
+      text-align: center;
+    }
+
+    .section-heading {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .toggle-controls {
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .size-toggle {
+      display: inline-flex;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 0.5rem;
+      gap: 0.5rem;
+    }
+
+    .size-btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      color: #666;
+    }
+
+    .size-btn.active {
+      background: #333;
+      color: white;
+      font-weight: 600;
+    }
+
+    .featured-grid {
+      background: url('../../../src/shell/book/art/book-wide.webp') center / cover no-repeat;
+      max-width: 620px;
+      margin: 0 auto 2rem;
+      padding: 2rem;
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      aspect-ratio: auto;
+      min-height: 300px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .game-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .game-image {
+      width: var(--icon-size, 128px);
+      height: var(--icon-size, 128px);
+      border-radius: 128px;
+      object-fit: cover;
+      display: block;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+    }
+
+    .game-title {
+      font-size: 0.75rem;
+      color: #333;
+      text-align: center;
+      font-weight: 500;
+      max-width: 100%;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .gallery-section {
+      margin-top: 3rem;
+    }
+
+    .gallery-heading {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 1rem;
+      padding: 1rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .gallery-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .gallery-image {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      object-fit: cover;
+      display: block;
+      background: #f0f0f0;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .gallery-image.missing {
+      background: #e8e8e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #ccc;
+    }
+
+    .gallery-title {
+      font-size: 0.65rem;
+      color: #666;
+      text-align: center;
+      max-width: 90px;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .featured-grid {
+        max-width: 100%;
+        padding: 1rem;
+        gap: 0.75rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 0.75rem;
+        padding: 0.75rem;
+      }
+
+      .gallery-image {
+        width: 70px;
+        height: 70px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+        gap: 0.5rem;
+        padding: 0.5rem;
+      }
+
+      .gallery-image {
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+      }
+
+      .game-image {
+        width: var(--icon-size, 100px);
+        height: var(--icon-size, 100px);
+        border-radius: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1 class="page-title">Launcher Family v2 Preview</h1>
+
+    <section class="featured-section">
+      <h2 class="section-heading">Egységes állatos játékikonok</h2>
+
+      <div class="toggle-controls">
+        <div class="size-toggle">
+          <button class="size-btn active" data-size="128">128px</button>
+          <button class="size-btn" data-size="64">64px</button>
+        </div>
+      </div>
+
+      <div class="featured-grid" id="featuredGrid" style="--icon-size: 128px">
+        <!-- Featured games will be populated here -->
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <h2 class="gallery-heading">All 51 Games</h2>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Gallery will be populated here -->
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // All 51 game IDs
+    const allGames = [
+      'acorn-shop', 'anagram-race', 'animal-sounds', 'balloon-pop', 'blind-map',
+      'bridge-builder', 'busy-bees', 'capital-match', 'clock-catch', 'color-sort',
+      'continent-sort', 'country-map', 'even-odd', 'feed-monster', 'firefly-night',
+      'flag-friends', 'flash-read', 'forest-feast', 'grid-glow', 'hedgehog-post',
+      'how-many', 'letter-pop', 'lights-out', 'lily-pads', 'maze-dash',
+      'mirror-match', 'mole-pop', 'number-line', 'number-ninja', 'odd-one',
+      'opposites', 'pair-rush', 'pegasus-post', 'puppy-spots', 'rainbow-mix',
+      'rhyme-time', 'rhythm-copy', 'river-mountain', 'sentence-builder', 'sequence-echo',
+      'shadow-match', 'shape-spin', 'simon-says', 'story-order', 'stroop-clash',
+      'tower-stack', 'type-defender', 'uk-map', 'what-next', 'word-catch',
+      'word-families'
+    ];
+
+    // Featured games in exact order
+    const featured = ['number-ninja', 'flash-read', 'type-defender', 'shape-spin', 'what-next', 'odd-one'];
+
+    // Game titles (English)
+    const gameTitles = {
+      'number-ninja': 'Number Ninja',
+      'flash-read': 'Flash Read',
+      'type-defender': 'Type Defender',
+      'shape-spin': 'Shape Spin',
+      'what-next': 'What Next',
+      'odd-one': 'Odd One',
+      'acorn-shop': 'Acorn Shop',
+      'anagram-race': 'Anagram Race',
+      'animal-sounds': 'Animal Sounds',
+      'balloon-pop': 'Balloon Pop',
+      'blind-map': 'Blind Map',
+      'bridge-builder': 'Bridge Builder',
+      'busy-bees': 'Busy Bees',
+      'capital-match': 'Capital Match',
+      'clock-catch': 'Clock Catch',
+      'color-sort': 'Color Sort',
+      'continent-sort': 'Continent Sort',
+      'country-map': 'Country Map',
+      'even-odd': 'Even Odd',
+      'feed-monster': 'Feed Monster',
+      'firefly-night': 'Firefly Night',
+      'flag-friends': 'Flag Friends',
+      'forest-feast': 'Forest Feast',
+      'grid-glow': 'Grid Glow',
+      'hedgehog-post': 'Hedgehog Post',
+      'how-many': 'How Many',
+      'letter-pop': 'Letter Pop',
+      'lights-out': 'Lights Out',
+      'lily-pads': 'Lily Pads',
+      'maze-dash': 'Maze Dash',
+      'mirror-match': 'Mirror Match',
+      'mole-pop': 'Mole Pop',
+      'number-line': 'Number Line',
+      'opposites': 'Opposites',
+      'pair-rush': 'Pair Rush',
+      'pegasus-post': 'Pegasus Post',
+      'puppy-spots': 'Puppy Spots',
+      'rainbow-mix': 'Rainbow Mix',
+      'rhyme-time': 'Rhyme Time',
+      'rhythm-copy': 'Rhythm Copy',
+      'river-mountain': 'River Mountain',
+      'sentence-builder': 'Sentence Builder',
+      'sequence-echo': 'Sequence Echo',
+      'shadow-match': 'Shadow Match',
+      'simon-says': 'Simon Says',
+      'story-order': 'Story Order',
+      'stroop-clash': 'Stroop Clash',
+      'tower-stack': 'Tower Stack',
+      'uk-map': 'UK Map',
+      'word-catch': 'Word Catch',
+      'word-families': 'Word Families'
+    };
+
+    function getImageUrl(gameId) {
+      return `../../../src/shell/book/art/launcher/family-v2/${gameId}.webp`;
+    }
+
+    function createGameCell(gameId) {
+      const cell = document.createElement('div');
+      cell.className = 'game-cell';
+
+      const img = document.createElement('img');
+      img.className = 'game-image';
+      img.src = getImageUrl(gameId);
+      img.alt = gameTitles[gameId];
+
+      const title = document.createElement('div');
+      title.className = 'game-title';
+      title.textContent = gameTitles[gameId];
+
+      cell.appendChild(img);
+      cell.appendChild(title);
+
+      return cell;
+    }
+
+    function createGalleryItem(gameId) {
+      const item = document.createElement('div');
+      item.className = 'gallery-item';
+
+      const img = document.createElement('img');
+      img.className = 'gallery-image';
+      img.src = getImageUrl(gameId);
+      img.alt = gameTitles[gameId];
+
+      img.onerror = function() {
+        img.style.display = 'none';
+      };
+
+      const title = document.createElement('div');
+      title.className = 'gallery-title';
+      title.textContent = gameTitles[gameId];
+
+      item.appendChild(img);
+      item.appendChild(title);
+
+      return item;
+    }
+
+    // Populate featured section
+    const featuredGrid = document.getElementById('featuredGrid');
+    featured.forEach(gameId => {
+      featuredGrid.appendChild(createGameCell(gameId));
+    });
+
+    // Populate gallery
+    const galleryGrid = document.getElementById('galleryGrid');
+    allGames.forEach(gameId => {
+      galleryGrid.appendChild(createGalleryItem(gameId));
+    });
+
+    // Size toggle functionality
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const size = this.dataset.size;
+        const grid = document.getElementById('featuredGrid');
+        grid.style.setProperty('--icon-size', size + 'px');
+
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
