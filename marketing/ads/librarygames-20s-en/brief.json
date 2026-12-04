@@ -1,0 +1,63 @@
+{
+  "product": "LibraryGames",
+  "site": "https://www.librarygames.app",
+  "duration_seconds": 20,
+  "aspect_ratio": "9:16",
+  "preferred_resolution": [
+    1080,
+    1920
+  ],
+  "language": "en-GB",
+  "voice_direction": "Warm, clear, friendly British English female narrator; speech ends by 18.5 seconds.",
+  "voiceover": "Open a little book. Discover a world of play. Welcome to LibraryGames: fifty-one colourful games for curious little minds. Match, count, explore, and learn with friendly animal friends. A little play, a new discovery. Start your story at librarygames dot app.",
+  "style": "Warm painterly storybook forest, golden light, dark teal and cream, friendly illustrated animal characters, subtle glass bubbles.",
+  "selection": [
+    "forest-feast",
+    "feed-monster",
+    "animal-sounds",
+    "firefly-night",
+    "continent-sort",
+    "uk-map"
+  ],
+  "shots": [
+    {
+      "seconds": [
+        0,
+        4.04
+      ],
+      "visual": "ElevenLabs-generated storybook-opening clip."
+    },
+    {
+      "seconds": [
+        3.84,
+        16.14
+      ],
+      "visual": "Crossfaded montage of the actual iPhone screenshots, in order: Feed the Monster, Forest Feast, Animal Sounds, Firefly Night, Continent Sort, and UK Map Hunt. Each screen sits inside a blurred extension of its own screenshot, with a small title above it."
+    },
+    {
+      "seconds": [
+        16.14,
+        20
+      ],
+      "visual": "The actual launcher screenshot with a branded end card: LibraryGames / Play at librarygames.app."
+    }
+  ],
+  "audio": "Quiet original whimsical instrumental bed, no sung vocals; gentle page turn; narration clearly foregrounded.",
+  "constraints": [
+    "No talking avatar",
+    "No invented gameplay or unsupported educational claims",
+    "No purchases or subscription changes",
+    "Use existing ElevenLabs credits",
+    "One finished MP4 with mixed audio and picture, exactly 20 seconds",
+    "Do not resume generation until reference selection has been incorporated"
+  ],
+  "elevenlabs_producer_url": "https://elevenlabs.io/app/producer/chats/6MGXkcYDophNnEmD6OFo",
+  "reference_status": "Seven final iPhone 16 screenshots were uploaded to ElevenLabs Producer and used in the final edit.",
+  "production": {
+    "screenshot_device": "iPhone 16",
+    "voiceover_duration_seconds": 17.71,
+    "video_codec": "H.264",
+    "audio_codec": "AAC stereo",
+    "assembly_note": "ElevenLabs generated the book-opening clip, narration, music, and page-turn sound. Its video-editing step was unavailable, so the final MP4 was assembled locally from those assets and the actual app screenshots."
+  }
+}
