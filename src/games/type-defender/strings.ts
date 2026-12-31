@@ -4,6 +4,7 @@ const strings: GameStrings = {
   en: {
     title: 'Type Defender',
     say: 'Type the words before they reach the castle!',
+    preview: 'Type the falling words to protect your castle.',
     howTo: 'Words fly down towards your castle. Type a word to zap it before it lands! You have three shields.',
     aliases: 'typing, keyboard, words, typing game',
     score: 'Score',
@@ -21,6 +22,7 @@ const strings: GameStrings = {
   hu: {
     title: 'Gépelő védő',
     say: 'Írd be a szavakat, mielőtt a várhoz érnek!',
+    preview: 'Gépeld be a hulló szavakat, hogy megvédd a várad!',
     howTo: 'Szavak repülnek a várad felé. Gépeld be a szót, és lődd le, mielőtt leér! Három pajzsod van.',
     aliases: 'gépelés, billentyűzet, szavak, gépírás',
     score: 'Pont',

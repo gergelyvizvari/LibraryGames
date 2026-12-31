@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Busy Bees',
+    preview: 'Keep track of the glowing bee as they buzz around.',
     howTo: 'Watch the glowing bee. Keep your eyes on it while the bees buzz around, then tap it!',
     aliases: 'follow the ball, shell game, tracking, attention',
     score: 'Score',
@@ -25,6 +26,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Zümmögő méhek',
+    preview: 'Kövesd a szemeddel a világító méhet!',
     howTo: 'Figyeld a világító méhecskét! Kövesd a szemeddel, amíg a méhek repkednek, aztán koppints rá!',
     aliases: 'kövesd a szemeddel, figyelem, pohárjáték, követés',
     score: 'Pont',

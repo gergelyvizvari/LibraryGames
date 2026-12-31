@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Bridge Builder',
+    preview: 'Pick the plank that fits the gap in the bridge.',
     howTo: 'A plank is missing from the forest bridge. Look at the gap and tap the plank that is exactly long enough to close it.',
     aliases: 'measuring, length, size, estimate',
     say: 'Which plank fits the gap in the bridge?',
@@ -18,6 +19,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Hídépítő',
+    preview: 'Melyik deszka illik a hídon tátongó résbe?',
     howTo: 'Hiányzik egy deszka az erdei hídból. Nézd meg a lyukat, és koppints arra a deszkára, amelyik pont belefér!',
     aliases: 'mérés, hosszúság, méret, becslés',
     say: 'Melyik deszka illik pont a lyukba?',

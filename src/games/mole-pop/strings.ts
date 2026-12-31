@@ -4,6 +4,7 @@ const strings: GameStrings = {
   en: {
     title: 'Mole Pop',
     say: 'Tap the moles, but not the bunnies!',
+    preview: 'Tap the moles as they pop up. Spare the bunny!',
     howTo: 'Moles pop out of their holes. Tap them quick! Golden moles are worth extra. Never tap the bunny!',
     aliases: 'whack a mole, reaction, tap fast',
     score: 'Score',
@@ -19,6 +20,7 @@ const strings: GameStrings = {
   hu: {
     title: 'Vakondcsapda',
     say: 'Koppints a vakondokra, de a nyuszikra ne!',
+    preview: 'Kapd el a felbukkanó vakondokat! A nyuszit hagyd békén!',
     howTo: 'Vakondok bújnak elő a lyukakból. Koppints rájuk gyorsan! Az aranyvakond többet ér. A nyuszit soha ne bántsd!',
     aliases: 'vakondütő, reakció, gyorsaság, ütögetős',
     score: 'Pont',

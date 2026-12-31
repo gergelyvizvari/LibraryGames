@@ -2,6 +2,10 @@ import type en from './en'
 
 const hu: Record<keyof typeof en, string> = {
   appName: 'Library Games',
+  'catalogue.all': 'Összes játék',
+  'catalogue.board': 'Saját táblám',
+  'catalogue.choose': 'Válassz játékot!',
+  'catalogue.empty': 'Koppints a szívre egy játéknál, és itt megtalálod.',
   todaysGame: 'Napi kihívás',
   new: 'Új',
   all: 'Mind',

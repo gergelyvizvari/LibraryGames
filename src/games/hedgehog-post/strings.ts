@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Hedgehog Post',
+    preview: 'Lay out arrows to guide the hedgehog to the right house.',
     howTo: 'Lay out arrow cards to show the hedgehog the way to the house with the letter, then press Go! Every card is one step. On a keyboard: arrow keys add cards, Enter goes, Backspace undoes.',
     aliases: 'coding, programming, directions, arrows, robot',
     say: 'Where is the house with the letter? Lay out the way with arrows!',
@@ -27,6 +28,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Süni postás',
+    preview: 'Tervezd meg nyilakkal a süni útját a házhoz!',
     howTo: 'Rakd ki nyílkártyákból, merre menjen a süni a borítékos házhoz, aztán nyomd meg az Indulj gombot! Minden kártya egy lépés. Billentyűzettel: nyílbillentyűk adnak hozzá kártyát, Enter indul, Backspace visszavon.',
     aliases: 'kódolás, programozás, irányok, nyilak, robot',
     say: 'Merre van a borítékos ház? Rakd ki az utat nyilakkal!',

@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Grid Glow',
+    preview: 'Remember which squares lit up, then tap them.',
     howTo: 'Some squares light up for a moment. Remember them, then tap all the squares that glowed!',
     aliases: 'visual memory, pattern memory, grid',
     watch: 'Remember the glowing squares…',
@@ -18,6 +19,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Villanó négyzetek',
+    preview: 'Mutasd meg, melyik négyzetek villantak fel!',
     howTo: 'Néhány négyzet egy pillanatra felvillan. Jegyezd meg őket, aztán koppints mindegyikre, amelyik világított!',
     aliases: 'vizuális memória, mintamemória, rács',
     watch: 'Jegyezd meg a világító négyzeteket…',

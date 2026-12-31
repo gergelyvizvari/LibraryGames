@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Word Families',
+    preview: 'Sort the moving words into the right baskets.',
     howTo: 'Words ride along the belt. Tap the basket each word belongs in, before it rides away!',
     aliases: 'sorting words, categories, word groups',
     score: 'Score',
@@ -32,6 +33,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Szócsaládok',
+    preview: 'Válogasd a mozgó szavakat a megfelelő kosárba!',
     howTo: 'Szavak jönnek a futószalagon. Koppints arra a kosárra, ahova a szó tartozik, mielőtt elmegy!',
     aliases: 'szavak válogatása, kategóriák, szócsoportok',
     score: 'Pont',

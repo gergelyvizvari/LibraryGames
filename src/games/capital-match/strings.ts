@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Capital Match',
+    preview: 'Can you pick the capital of each country?',
     howTo: 'Every country has a capital city. Look at the flag and tap the capital of that country!',
     aliases: 'capitals, flags, cities, geography quiz',
     question: 'What is the capital of {country}?',
@@ -19,6 +20,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Fővárosvadász',
+    preview: 'Melyik város az ország fővárosa?',
     howTo: 'Minden országnak van fővárosa. Nézd meg a zászlót, és koppints az ország fővárosára!',
     aliases: 'fővárosok, zászlók, városok, földrajz kvíz',
     question: 'Mi {country} fővárosa?',

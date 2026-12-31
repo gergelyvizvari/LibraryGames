@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Shadow Match',
+    preview: 'Which object makes this shadow?',
     howTo: 'A shadow falls on the sheet. Tap the thing that makes it!',
     aliases: 'shadows, silhouette, matching shapes',
     say: 'Whose shadow is this?',
@@ -39,6 +40,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Árnyékszínház',
+    preview: 'Mihez tartozik az árnyék?',
     howTo: 'Árnyék vetül a vászonra. Koppints arra, ami ezt az árnyékot veti!',
     aliases: 'árnyék, sziluett, formák párosítása',
     say: 'Kié ez az árnyék?',

@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'UK Map Hunt',
+    preview: 'Find places on a map of the United Kingdom.',
     howTo: 'A place name pops up. Find it on the map of the UK and tap it! The lines split England, Scotland, Wales and Northern Ireland.',
     aliases: 'United Kingdom, Britain, England, towns, geography quiz',
     score: 'Score',
@@ -25,6 +26,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Brit vaktérkép',
+    preview: 'Keress helyeket az Egyesült Királyság térképén!',
     howTo: 'Felbukkan egy hely neve. Keresd meg az Egyesült Királyság térképén, és koppints rá! A vonalak választják el Angliát, Skóciát, Walest és Észak-Írországot.',
     aliases: 'Egyesült Királyság, Anglia, Nagy-Britannia, városok, földrajz kvíz',
     score: 'Pont',

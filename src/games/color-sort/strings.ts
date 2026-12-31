@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Colour Sort',
+    preview: 'Pour until each tube holds just one colour.',
     howTo: 'Tap a tube, then another, to pour its top colour onto the same colour or into an empty tube. Make every tube one colour!',
     aliases: 'water sort, ball sort, liquid sort, pouring puzzle',
     score: 'Score',
@@ -26,6 +27,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Színválogató',
+    preview: 'Öntögess úgy, hogy minden csőben egy szín maradjon!',
     howTo: 'Koppints egy kémcsőre, aztán egy másikra: a felső szín átfolyik ugyanarra a színre vagy egy üres kémcsőbe. Legyen minden kémcső egyszínű!',
     aliases: 'vízválogató, golyóválogató, folyadék, töltögetős, színrendezés',
     score: 'Pont',

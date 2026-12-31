@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Puppy Spots',
+    preview: 'Place one pup in each row, column and colour.',
     howTo: 'Every puppy wants its own row, its own column and its own colour. Puppies must not touch, not even at the corners!',
     aliases: 'queens, star battle, logic puzzle, grid puzzle, sudoku-like',
     score: 'Score',
@@ -36,6 +37,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Kutyakuckó',
+    preview: 'Minden sorba, oszlopba és színre egy kutyus kerüljön!',
     howTo: 'Minden kutyus saját sort, saját oszlopot és saját színt szeretne. A kutyusok nem érhetnek egymáshoz, még átlósan sem!',
     aliases: 'királynők, vezérek, logikai feladvány, rácsos fejtörő, sudoku',
     score: 'Pont',

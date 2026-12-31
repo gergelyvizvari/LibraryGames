@@ -20,7 +20,7 @@ Never punish: a mistake costs nothing, the character shakes its head with a soft
 4. **Adaptive difficulty**: use the `level` prop (1 to 10). Level 1 must be easy for a 5-year-old.
 5. **A quiet ending**: the stage ends with a sticker card. One hop, one sound, no confetti or count-up.
 6. **Learn in 5 seconds**: the character's speech bubble (`say`) tells what to do in one short sentence; `howTo`
-   is the same idea for the games list.
+   explains the rules. Include a short `preview` in English and Hungarian for the catalogue. Describe the action in one sentence.
 7. **Works on a phone**: touch first (`onPointerDown` for fast taps), fits a 390 px wide screen without scrolling, no hover-only UI.
 8. **Plenty of content**: a kid should not see the same question twice in a few rounds. Word, story, country or
    picture lists need at least 20 items available at every level (50+ in total is a good start), and higher levels

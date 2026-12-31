@@ -16,6 +16,8 @@ describe('game registry', () => {
     expect(skills).toContain(g.meta.skill)
     expect(g.meta.added).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     expect(g.strings.en.title).toBeTruthy()
+    expect(g.strings.en.preview).toBeTruthy()
+    expect(g.strings.hu?.preview).toBeTruthy()
     expect(g.strings.en.howTo).toBeTruthy()
     // Other names for the search box, comma separated, in both languages (e.g. "queens, star battle").
     expect(g.strings.en.aliases).toBeTruthy()

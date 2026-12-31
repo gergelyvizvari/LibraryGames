@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Lily Pad Pairs',
+    preview: 'Which picture is on both lily pads?',
     howTo: 'Two lily pads, and one picture is on both. Find it and tap it!',
     aliases: 'find the same, common picture, matching symbols, spot the match',
     say: 'Which picture is on both lily pads?',
@@ -39,6 +40,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Tavirózsa-párok',
+    preview: 'Melyik képet látod mindkét levélen?',
     howTo: 'Két tavirózsalevélen van egy közös kép. Keresd meg, és koppints rá!',
     aliases: 'közös kép, keresd az egyformát, párosító, figyelem',
     say: 'Melyik kép van mindkét levélen?',

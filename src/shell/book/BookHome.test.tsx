@@ -562,7 +562,7 @@ describe('BookHome swipe gesture feedback', () => {
     act(() => { pointerDown(grid, { clientX: 300, clientY: 100, pointerId: 1 }) })
     act(() => { pointerMove(grid, { clientX: 270, clientY: 100, pointerId: 1 }) })
 
-    expect(scroll.style.transform).toContain('-30')
+    expect(scroll.style.transform).toMatch(/-\s*30px/)
     expect(scroll.style.transition).toBe('none')
 
     act(() => { pointerUp(grid, { clientX: 270, clientY: 100, pointerId: 1 }) })

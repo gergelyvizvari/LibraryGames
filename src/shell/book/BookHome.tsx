@@ -102,10 +102,12 @@ function getOrbRect(cell: HTMLElement): DOMRect {
 export function BookHome({
   onPlay,
   onLocale,
+  onBrowse,
   onStickers,
 }: {
   onPlay: (id: string) => void
   onLocale: (locale: Locale) => void
+  onBrowse?: () => void
   onStickers: () => void
 }) {
   const locale = useLocale()
@@ -126,7 +128,7 @@ export function BookHome({
   const [dragGhost, setDragGhost] = useState<{ x: number; y: number; w: number; h: number; thumb: string | undefined; icon: GameIcon | undefined; launcherArt: string | undefined } | null>(null)
   const [dropTargetIdx, setDropTargetIdx] = useState<number | null>(null)
   const [progress, setProgress] = useState<Progress>(() => loadProgress())
-  const [introReady, setIntroReady] = useState(false)
+  const [introReady, setIntroReady] = useState(!!onBrowse)
 
   const handleToggleFav = useCallback((gameId: string) => {
     const next = toggleFavourite(gameId)
@@ -672,6 +674,11 @@ export function BookHome({
       {!introReady && <BookOpening onDone={() => setIntroReady(true)} />}
 
       <div className="book-top" inert={!introReady || undefined}>
+        {onBrowse && !editing && (
+          <button className="wm-tool wm-tool-glass cat-return" aria-label={t('catalogue.all')} title={t('catalogue.all')} onClick={onBrowse}>
+            <svg viewBox="0 0 24 24" className="launcher-tool-glyph" aria-hidden><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+          </button>
+        )}
         <button className="wm-tool wm-tool-glass" aria-label={t('stickers.title')} title={t('stickers.title')} onClick={onStickers}>
           <LauncherToolGlyph kind="album" />
         </button>

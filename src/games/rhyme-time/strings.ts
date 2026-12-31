@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Rhyme Time',
+    preview: 'Which word rhymes with the picture’s name?',
     howTo: 'Say the word in the picture. Then tap the word that rhymes with it, like cat and hat!',
     aliases: 'rhymes, rhyming words, poems',
     score: 'Score',
@@ -19,6 +20,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Rímelő',
+    preview: 'Melyik szó rímel a kép nevére?',
     howTo: 'Mondd ki, mi van a képen. Aztán koppints arra a szóra, amelyik rímel rá, mint a hal és a fal!',
     aliases: 'rímek, rímelő szavak, versek',
     score: 'Pont',

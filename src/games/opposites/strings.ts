@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Opposites',
+    preview: 'Match words with their opposites, like hot and cold.',
     howTo: 'Tap a word, then tap its opposite, like hot and cold!',
     aliases: 'antonyms, opposite words, word pairs',
     score: 'Score',
@@ -21,6 +22,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Ellentétek',
+    preview: 'Keresd meg a szavak ellentétét, mint a hideg és a meleg!',
     howTo: 'Koppints egy szóra, aztán az ellentétére, mint a forró és a hideg!',
     aliases: 'ellentétes szavak, szópárok, ellentét',
     score: 'Pont',

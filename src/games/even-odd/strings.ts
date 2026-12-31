@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Even or Odd?',
+    preview: 'Send even numbers left and odd numbers right.',
     howTo: 'Numbers are falling! Swipe even numbers left and odd numbers right, or tap the basket.',
     aliases: 'even and odd numbers, sorting numbers',
     score: 'Score',
@@ -24,6 +25,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Páros-páratlan',
+    preview: 'A páros számokat balra, a páratlanokat jobbra húzd!',
     howTo: 'Hullanak a számok! A párosakat söpörd balra, a páratlanokat jobbra, vagy koppints a kosárra.',
     aliases: 'páros, páratlan, számok válogatása',
     score: 'Pont',

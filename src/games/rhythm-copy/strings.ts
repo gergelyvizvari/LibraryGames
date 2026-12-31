@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Rhythm Copy',
+    preview: 'Listen to the beat, then drum it back.',
     howTo: 'Listen to the drum and watch the rhythm. Then it hides: tap the drum to play the same rhythm back, nice and even!',
     aliases: 'rhythm, music, drum, beat',
     listen: 'Listen…',
@@ -23,6 +24,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Ritmusmásoló',
+    preview: 'Hallgasd meg a ritmust, majd dobolj ugyanúgy!',
     howTo: 'Hallgasd a dobot és nézd a ritmust! Utána elbújik: koppints a dobra, és játszd vissza ugyanazt a ritmust, szép egyenletesen!',
     aliases: 'ritmus, zene, dob, ütem',
     listen: 'Figyelj…',

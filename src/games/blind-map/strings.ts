@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Blind Map',
+    preview: 'Find the country on a map without names.',
     howTo: 'The map has no names! Find the country you are asked for and tap it. Bigger countries first, then Europe too.',
     aliases: 'world map, countries, geography quiz',
     find: 'Where is {name}?',
@@ -20,6 +21,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Vaktérkép',
+    preview: 'Mutasd meg az országot a vaktérképen!',
     howTo: 'Nincsenek nevek a térképen! Keresd meg a kért országot, és koppints rá. Először a nagy országok jönnek, aztán Európa is.',
     aliases: 'világtérkép, országok, földrajz kvíz',
     find: 'Hol van {name}?',

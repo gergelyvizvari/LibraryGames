@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'How Many?',
+    preview: 'Count the pictures before they disappear.',
     howTo: 'Count or guess how many things are shown! At first the pictures stay so you can count them; at higher levels they flash fast.',
     aliases: 'estimating, guessing, counting, subitizing',
     count: 'How many?',
@@ -22,6 +23,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Hány darab?',
+    preview: 'Számold meg a képeket, mielőtt eltűnnek!',
     howTo: 'Számold meg vagy tippeld meg, hány dolgot látsz! Eleinte a képek láthatók maradnak; magasabb szinteken gyorsan villannak fel.',
     aliases: 'becslés, tippelés, számolás, mennyiség',
     count: 'Hány darab?',

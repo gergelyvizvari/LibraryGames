@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Pegasus Post',
+    preview: 'Collect the letters. Visit each cloud only once!',
     howTo: 'Fly from cloud to cloud and pick up every letter. You may land on each cloud only once, so plan your way!',
     aliases: 'path puzzle, one way, route planning, unicorn',
     say: 'I need every letter! I can land on each cloud only once.',
@@ -31,6 +32,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Pegazus-posta',
+    preview: 'Gyűjtsd össze a leveleket! Egy felhőre csak egyszer léphetsz.',
     howTo: 'Repülj felhőről felhőre, és szedd össze az összes levelet. Minden felhőre csak egyszer szállhatsz le, úgyhogy tervezd meg az utat!',
     aliases: 'útvonal, tervezés, egy vonallal, unikornis, pegazus',
     say: 'Kell minden levél! Egy felhőre csak egyszer szállhatok le.',

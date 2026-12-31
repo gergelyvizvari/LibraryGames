@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Animal Sounds',
+    preview: 'Listen, then tap the animals in the same order.',
     howTo: 'Listen to the animals call one after another. Then tap them in the same order!',
     aliases: 'simon, sound memory, repeat the order, animals',
     score: 'Score',
@@ -31,6 +32,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Állathangok',
+    preview: 'Milyen sorrendben szóltak az állatok? Mutasd meg!',
     howTo: 'Hallgasd meg, ahogy az állatok egymás után megszólalnak. Aztán koppints rájuk ugyanebben a sorrendben!',
     aliases: 'hangmemória, sorrend, ismételd, állatok, simon',
     score: 'Pont',

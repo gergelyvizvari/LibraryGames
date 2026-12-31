@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Flag Friends',
+    preview: 'Flip cards to match flags with country names.',
     howTo: 'Turn over two cards. Find each flag and the name of its country!',
     aliases: 'memory, matching cards, pairs, flags, concentration',
     score: 'Score',
@@ -26,6 +27,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Zászlópárok',
+    preview: 'Fordíts fel lapokat, és párosítsd a zászlókat az országokkal!',
     howTo: 'Fordíts fel két kártyát! Keresd meg minden zászlóhoz az ország nevét!',
     aliases: 'memória, memóriajáték, párosító, kártyák, zászlók',
     score: 'Pont',

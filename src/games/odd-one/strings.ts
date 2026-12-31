@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Spot the Odd One',
+    preview: 'Spot the one picture that’s different.',
     howTo: 'All the pictures look the same, except one! Find the odd one out and tap it as fast as you can.',
     aliases: 'odd one out, spot the difference, find the different one',
     find: 'Find the odd one!',
@@ -17,6 +18,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Melyik a kakukktojás?',
+    preview: 'Melyik kép különbözik a többitől?',
     howTo: 'Minden kép egyforma, kivéve egyet! Keresd meg a kakukktojást, és koppints rá, amilyen gyorsan csak tudsz.',
     aliases: 'kakukktojás, különbségkereső, keresd a különbözőt, más',
     find: 'Keresd a kakukktojást!',

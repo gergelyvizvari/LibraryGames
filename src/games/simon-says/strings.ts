@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Simon Says',
+    preview: 'Only follow orders that start with “Simon says”.',
     howTo: 'Only tap when you hear "Simon says"! If the order does not start with Simon says, wait and do nothing.',
     aliases: 'listening, instructions, follow the rules, attention',
     simonSays: 'Simon says: tap the {animal}!',
@@ -34,6 +35,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Simon mondja',
+    preview: 'Csak akkor tedd, amit hallasz, ha „Simon mondja”!',
     howTo: 'Csak akkor koppints, ha azt hallod: „Simon mondja”! Ha az utasítás nem így kezdődik, várj, és ne csinálj semmit.',
     aliases: 'figyelem, utasítás, szabálykövetés, hallgatás',
     simonSays: 'Simon mondja: koppints {animal}!',

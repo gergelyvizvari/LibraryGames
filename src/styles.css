@@ -2425,3 +2425,11 @@ button.wm-pill:active, .wm-arrow:active, .scene-back:active { transform: transla
   .adv-water { opacity: 0.4; }
   .adv-chooser, .adv-finale-surface, .adv-chooser-overlay { animation: none; }
 }
+
+/* The board's extra return button shares the top row with the five tools. */
+@media (max-width: 350px) {
+  .book-launcher .book-top:has(.cat-return) :is(.wm-tool, .wm-tools .icon-btn) {
+    width: 38px;
+    min-width: 38px;
+  }
+}

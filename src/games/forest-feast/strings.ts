@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Forest Feast',
+    preview: 'Seat the guests so everyone gets their wish.',
     howTo: 'Every guest has a little wish: by the window, in front of the cake, next to a friend or not next to someone. Seat them so everyone smiles!',
     aliases: 'logic puzzle, seating puzzle, zebra puzzle, riddle',
     say: 'Everyone wishes for something. Who sits where?',
@@ -24,6 +25,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Erdei lakoma',
+    preview: 'Ültesd le a vendégeket úgy, hogy minden kívánságuk teljesüljön!',
     howTo: 'Minden vendégnek van egy kis kívánsága: az ablaknál, a torta előtt, a barátja mellett, vagy éppen valaki mellé nem szeretne ülni. Ültesd le őket úgy, hogy mindenki mosolyogjon!',
     aliases: 'logikai feladvány, ültetés, fejtörő, rejtvény',
     say: 'Mindenki kér valamit. Ki hová üljön?',

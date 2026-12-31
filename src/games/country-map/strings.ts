@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Hungary Map Hunt',
+    preview: 'Find towns and cities on the map of Hungary.',
     howTo: 'A town name pops up. Find it on the map of Hungary and tap it! The blue lines are the Danube, the Tisza and Lake Balaton.',
     aliases: 'Hungary, towns, cities, geography quiz',
     score: 'Score',
@@ -21,6 +22,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Magyar vaktérkép',
+    preview: 'Keresd meg a városokat Magyarország térképén!',
     howTo: 'Felbukkan egy város neve. Keresd meg Magyarország térképén, és koppints rá! A kék vonalak a Duna, a Tisza és a Balaton.',
     aliases: 'Magyarország, városok, földrajz kvíz',
     score: 'Pont',

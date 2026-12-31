@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Rainbow Mix',
+    preview: 'Mix paints to match the pony’s new mane colour.',
     howTo: 'A pony wishes for a new mane colour. Drip paint into the bowl, mix it, and see if you made the right colour!',
     aliases: 'colour mixing, paint, colors, pony, unicorn',
     ask: 'I would love a {colour} mane!',
@@ -52,6 +53,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Szivárványkeverés',
+    preview: 'Keverd ki a póni sörényének új színét!',
     howTo: 'A póni új sörényszínt szeretne. Csepegtess festéket a tálba, keverd össze, és nézd meg, eltaláltad-e a színt!',
     aliases: 'színkeverés, festés, színek, póni, unikornis',
     ask: 'Szeretnék {colour} sörényt!',

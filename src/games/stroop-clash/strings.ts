@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Colour Clash',
+    preview: 'Can you name the ink colour without reading the word?',
     howTo: 'A colour word appears in a colour. Tap the colour of the INK, not the word! Watch out: sometimes the rule flips.',
     aliases: 'stroop, colour words, ink colour, brain teaser',
     tapInk: 'Tap the INK colour',
@@ -25,6 +26,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Színzavar',
+    preview: 'Meg tudod mondani a betűk színét a szó olvasása nélkül?',
     howTo: 'Egy szín neve jelenik meg, valamilyen színnel írva. Koppints a BETŰK színére, ne arra, amit a szó mond! Vigyázz: néha megfordul a szabály.',
     aliases: 'stroop, színnevek, betűszín, agytorna',
     tapInk: 'Koppints a BETŰK színére',

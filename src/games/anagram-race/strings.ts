@@ -4,6 +4,7 @@ const strings: GameStrings = {
   en: {
     title: 'Anagram Race',
     say: 'Spell the word!',
+    preview: 'Put the letters in order to spell what you see.',
     howTo: 'The letters are all mixed up! Tap them in the right order to spell the word for the picture.',
     aliases: 'anagram, word scramble, jumbled letters, spelling',
     score: 'Score',
@@ -18,6 +19,7 @@ const strings: GameStrings = {
   hu: {
     title: 'Betűkeverő',
     say: 'Rakd ki a szót!',
+    preview: 'Rakd ki a kép nevét a kevert betűkből!',
     howTo: 'Összekeveredtek a betűk! Koppints rájuk jó sorrendben, és rakd ki a képen látható szót.',
     aliases: 'anagramma, összekevert betűk, betűrejtvény, helyesírás, szókirakó',
     score: 'Pont',

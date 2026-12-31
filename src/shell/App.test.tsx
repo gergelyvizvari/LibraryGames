@@ -1,5 +1,5 @@
 /**
- * App route tests: game play, legacy route fallback to book, privacy/stickers.
+ * App route tests: game play, legacy route fallback to catalogue, privacy/stickers.
  * Heavy components are mocked; GameFrame exposes Back button.
  */
 
@@ -17,8 +17,8 @@ const fakeClassicGame = {
 
 // ---- Mock heavy leaf components ----
 
-vi.mock('./book/BookHome', () => ({
-  BookHome: () => <div data-testid="book-home" />,
+vi.mock('./Catalogue', () => ({
+  Catalogue: () => <div data-testid="catalogue" />,
 }))
 vi.mock('./Stickers', () => ({
   Stickers: () => <div data-testid="stickers" />,
@@ -71,7 +71,7 @@ describe('game play routes', () => {
     expect(screen.getByTestId('game-frame').dataset.game).toBe('flag-friends')
   })
 
-  it('Back from game navigates to book', () => {
+  it('Back from game navigates to catalogue', () => {
     window.location.hash = '#/play/hedgehog-post'
     render(<App />)
     fireEvent.click(screen.getByTestId('back-btn'))
@@ -98,14 +98,14 @@ describe('quest and expedition routes', () => {
     expect(screen.getByTestId('game-frame').dataset.game).toBe('flag-friends')
   })
 
-  it('Back from quest navigates to book', () => {
+  it('Back from quest navigates to catalogue', () => {
     window.location.hash = '#/quest/puppy-spots'
     render(<App />)
     fireEvent.click(screen.getByTestId('back-btn'))
     expect(window.location.hash).toBe('#/')
   })
 
-  it('Back from expedition navigates to book', () => {
+  it('Back from expedition navigates to catalogue', () => {
     window.location.hash = '#/expedition/flag-friends'
     render(<App />)
     fireEvent.click(screen.getByTestId('back-btn'))
@@ -114,83 +114,83 @@ describe('quest and expedition routes', () => {
 })
 
 // ============================================================
-// 3. Invalid game routes render book
+// 3. Invalid game routes render catalogue
 // ============================================================
 
 describe('invalid game routes', () => {
-  it('#/play/unknown-game renders BookHome', () => {
+  it('#/play/unknown-game renders Catalogue', () => {
     window.location.hash = '#/play/unknown-game'
     render(<App />)
-    expect(screen.getByTestId('book-home')).toBeTruthy()
+    expect(screen.getByTestId('catalogue')).toBeTruthy()
     expect(screen.queryByTestId('game-frame')).toBeNull()
   })
 
-  it('#/quest/unknown-game renders BookHome', () => {
+  it('#/quest/unknown-game renders Catalogue', () => {
     window.location.hash = '#/quest/unknown-game'
     render(<App />)
-    expect(screen.getByTestId('book-home')).toBeTruthy()
+    expect(screen.getByTestId('catalogue')).toBeTruthy()
     expect(screen.queryByTestId('game-frame')).toBeNull()
   })
 
-  it('#/expedition/unknown-game renders BookHome', () => {
+  it('#/expedition/unknown-game renders Catalogue', () => {
     window.location.hash = '#/expedition/unknown-game'
     render(<App />)
-    expect(screen.getByTestId('book-home')).toBeTruthy()
+    expect(screen.getByTestId('catalogue')).toBeTruthy()
     expect(screen.queryByTestId('game-frame')).toBeNull()
   })
 })
 
 // ============================================================
-// 4. Legacy routes render book
+// 4. Legacy routes render catalogue
 // ============================================================
 
-describe('legacy routes fallback to book', () => {
-  it('#/adventure renders BookHome', () => {
+describe('legacy routes fallback to catalogue', () => {
+  it('#/adventure renders Catalogue', () => {
     window.location.hash = '#/adventure'
     render(<App />)
-    expect(screen.getByTestId('book-home')).toBeTruthy()
+    expect(screen.getByTestId('catalogue')).toBeTruthy()
   })
 
-  it('#/explore renders BookHome', () => {
+  it('#/explore renders Catalogue', () => {
     window.location.hash = '#/explore'
     render(<App />)
-    expect(screen.getByTestId('book-home')).toBeTruthy()
+    expect(screen.getByTestId('catalogue')).toBeTruthy()
   })
 
-  it('#/map renders BookHome', () => {
+  it('#/map renders Catalogue', () => {
     window.location.hash = '#/map'
     render(<App />)
-    expect(screen.getByTestId('book-home')).toBeTruthy()
+    expect(screen.getByTestId('catalogue')).toBeTruthy()
   })
 
-  it('#/games renders BookHome', () => {
+  it('#/games renders Catalogue', () => {
     window.location.hash = '#/games'
     render(<App />)
-    expect(screen.getByTestId('book-home')).toBeTruthy()
+    expect(screen.getByTestId('catalogue')).toBeTruthy()
   })
 })
 
 // ============================================================
-// 5. Unknown routes render book
+// 5. Unknown routes render catalogue
 // ============================================================
 
 describe('unknown routes', () => {
-  it('#/ renders BookHome', () => {
+  it('#/ renders Catalogue', () => {
     window.location.hash = '#/'
     render(<App />)
-    expect(screen.getByTestId('book-home')).toBeTruthy()
+    expect(screen.getByTestId('catalogue')).toBeTruthy()
   })
 
-  it('#/unknown renders BookHome', () => {
+  it('#/unknown renders Catalogue', () => {
     window.location.hash = '#/unknown'
     render(<App />)
-    expect(screen.getByTestId('book-home')).toBeTruthy()
+    expect(screen.getByTestId('catalogue')).toBeTruthy()
   })
 
-  it('empty hash renders BookHome', () => {
+  it('empty hash renders Catalogue', () => {
     window.location.hash = ''
     render(<App />)
-    expect(screen.getByTestId('book-home')).toBeTruthy()
+    expect(screen.getByTestId('catalogue')).toBeTruthy()
   })
 })
 
@@ -217,14 +217,14 @@ describe('privacy and stickers routes', () => {
 // ============================================================
 
 describe('app routing CSS classes for scrollable/fullscreen', () => {
-  it('BookHome launcher uses app-full (scroll locked)', () => {
+  it('Catalogue launcher uses app-full (scroll locked)', () => {
     window.location.hash = '#/'
     const { container } = render(<App />)
     const main = container.querySelector('main')
     expect(main?.className).toMatch(/app-full/)
   })
 
-  it('legacy/unknown routes use app-full (book fallback)', () => {
+  it('legacy/unknown routes use app-full (catalogue fallback)', () => {
     window.location.hash = '#/adventure'
     const { container } = render(<App />)
     const main = container.querySelector('main')

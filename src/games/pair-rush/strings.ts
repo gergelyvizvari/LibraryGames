@@ -4,6 +4,7 @@ const strings: GameStrings = {
   en: {
     title: 'Pair Rush',
     say: 'Find the pairs!',
+    preview: 'Flip the cards to find pairs of animals.',
     howTo: 'Flip two cards to find matching animals. Clear the board and a bigger one appears. How many can you clear?',
     aliases: 'memory, matching cards, pairs, concentration',
     score: 'Score',
@@ -20,6 +21,7 @@ const strings: GameStrings = {
   hu: {
     title: 'Párkereső',
     say: 'Keresd meg a párokat!',
+    preview: 'Fordíts fel két lapot, és keresd meg az állatpárokat!',
     howTo: 'Fordíts fel két kártyát, és keresd meg az egyforma állatokat. Ha kiürül a tábla, jön egy nagyobb. Hányat tudsz kiüríteni?',
     aliases: 'memória, memóriajáték, párosító, kártyák, párkereső',
     score: 'Pont',

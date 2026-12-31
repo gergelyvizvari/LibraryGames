@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Feed the Monster',
+    preview: 'Pick cookies whose numbers add up to the number on the tummy.',
     howTo: 'The monster is hungry for exactly the number on its belly. Tap number cookies to feed it until it is full. Too much and it will not eat it! Feed every monster to finish the stage.',
     aliases: 'addition, number bonds, sums, adding up',
     feed: 'I would like exactly {n}!',
@@ -22,6 +23,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Etesd a szörnyet!',
+    preview: 'A sütik számait összeadva kapd meg a pocakon lévő számot!',
     howTo: 'A szörny pontosan annyit akar enni, amennyi a hasán áll. Koppints a számos sütikre, amíg jóllakik. Ha túl sokat adsz, nem eszi meg! Etess meg minden szörnyet, és kész a szakasz.',
     aliases: 'összeadás, számpárok, pótlás, számolás',
     feed: 'Pontosan ennyit kérek: {n}!',

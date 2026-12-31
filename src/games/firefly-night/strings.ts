@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Firefly Night',
+    preview: 'Catch the fireflies while they glow.',
     howTo: 'Fireflies glow on and off in the night meadow. Tap one while it glows to put it in your jar, and let the sleeping ones rest.',
     aliases: 'reaction, tap fast, catch, quick fingers',
     say: 'Catch the fireflies while they glow!',
@@ -19,6 +20,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Fénybogarak',
+    preview: 'Kapd el a szentjánosbogarakat, amíg világítanak!',
     howTo: 'Az éjszakai réten szentjánosbogarak villannak fel és alszanak ki. Koppints rájuk, amíg világítanak, és tedd őket az üvegbe. Az alvókat hagyd pihenni!',
     aliases: 'reakció, gyorsaság, elkapós, ügyesség',
     say: 'Kapd el a bogarakat, amíg világítanak!',

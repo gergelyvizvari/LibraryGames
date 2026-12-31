@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Clock Catch',
+    preview: 'Read the clock and pick the right time.',
     howTo: 'Look at the clock. The short hand shows the hour, the long hand the minutes. Tap the time it shows!',
     aliases: 'telling time, clock, hours, minutes',
     score: 'Score',
@@ -20,6 +21,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Óraleső',
+    preview: 'Olvasd le az órát, és válaszd ki a pontos időt!',
     howTo: 'Nézd meg az órát! A kis mutató az órát mutatja, a nagy a perceket. Koppints a jó időre!',
     aliases: 'óra, időmérés, hány óra van, percek, órák',
     score: 'Pont',

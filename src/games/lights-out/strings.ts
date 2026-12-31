@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'Lights Out',
+    preview: 'Tap as soon as all five lights go out.',
     howTo: 'Five red lights switch on. When they ALL go out, tap as fast as you can! Tap too early and you start that go again.',
     aliases: 'reaction time, start lights, race start, quick tap',
     waitForIt: 'Wait for it…',
@@ -24,6 +25,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Lámpaoltás',
+    preview: 'Koppints, amint mind az öt lámpa kialszik!',
     howTo: 'Öt piros lámpa kigyullad. Amikor MIND kialszik, koppints, amilyen gyorsan csak tudsz! Ha túl korán koppintasz, újra kell kezdened azt a kört.',
     aliases: 'reakcióidő, rajtlámpa, verseny, rajt, gyorsaság',
     waitForIt: 'Várj még…',

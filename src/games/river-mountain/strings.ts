@@ -3,6 +3,7 @@ import type { GameStrings } from '../../i18n'
 const strings: GameStrings = {
   en: {
     title: 'River & Mountain Hunt',
+    preview: 'Find rivers, mountains and seas on a map of Europe.',
     howTo: 'A river, a mountain range or a sea of Europe pops up. Find it on the blind map and tap it! Blue lines are rivers, brown ones are mountains.',
     aliases: 'rivers, mountains, seas, Europe map, geography quiz',
     score: 'Score',
@@ -30,6 +31,7 @@ const strings: GameStrings = {
   },
   hu: {
     title: 'Folyók és hegyek',
+    preview: 'Keress folyókat, hegyeket és tengereket Európa térképén!',
     howTo: 'Felbukkan Európa egyik folyója, hegysége vagy tengere. Keresd meg a vaktérképen, és koppints rá! A kék vonalak a folyók, a barnák a hegyek.',
     aliases: 'folyók, hegységek, tengerek, Európa térkép, földrajz kvíz',
     score: 'Pont',

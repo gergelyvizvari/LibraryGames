@@ -1,5 +1,9 @@
 const en = {
   appName: 'Library Games',
+  'catalogue.all': 'All games',
+  'catalogue.board': 'My game board',
+  'catalogue.choose': 'Choose a game',
+  'catalogue.empty': 'Tap the heart on a game to save it here.',
   todaysGame: 'Daily challenge',
   new: 'New',
   all: 'All',

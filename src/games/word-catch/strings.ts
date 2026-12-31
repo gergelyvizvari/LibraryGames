@@ -4,6 +4,7 @@ const strings: GameStrings = {
   en: {
     title: 'Word Catch',
     say: 'Which word is the picture?',
+    preview: 'Pick the word that matches the falling picture.',
     howTo: 'Pictures fall from the sky. Tap the word that matches the picture before it lands!',
     aliases: 'vocabulary, picture words, reading words',
     score: 'Score',
@@ -20,6 +21,7 @@ const strings: GameStrings = {
   hu: {
     title: 'Szófogó',
     say: 'Melyik szó illik a képhez?',
+    preview: 'Válaszd ki a hulló képhez illő szót!',
     howTo: 'Képek hullanak az égből. Koppints a képhez illő szóra, mielőtt leér!',
     aliases: 'szókincs, képes szavak, szóolvasás',
     score: 'Pont',
